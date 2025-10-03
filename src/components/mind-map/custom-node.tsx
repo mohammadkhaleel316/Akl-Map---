@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useCallback, KeyboardEvent } from 'react';
+import { useState, useCallback, KeyboardEvent, useEffect, useRef } from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -14,12 +14,11 @@ interface CustomNodeProps extends NodeProps {
     deleteNode: (nodeId: string) => void;
 }
 
-
 function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteNode }: CustomNodeProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [label, setLabel] = useState(data.label);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
-
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const onBlur = useCallback(() => {
     setIsEditing(false);
@@ -38,10 +37,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
   
   const handleEditClick = () => {
     setIsPopoverOpen(false);
-    // Use a timeout to ensure the popover closes before entering editing mode
-    setTimeout(() => {
-      setIsEditing(true);
-    }, 0);
+    setIsEditing(true);
   };
   
   const handleAddClick = () => {
@@ -54,6 +50,13 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
     deleteNode(id);
   }
 
+  useEffect(() => {
+    if (isEditing && textareaRef.current) {
+      textareaRef.current.focus();
+      textareaRef.current.select();
+    }
+  }, [isEditing]);
+
 
   return (
     <>
@@ -63,11 +66,11 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
       >
         {isEditing ? (
           <Textarea
+            ref={textareaRef}
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             onBlur={onBlur}
             onKeyDown={onKeyDown}
-            autoFocus
             className="w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
           />
         ) : (
