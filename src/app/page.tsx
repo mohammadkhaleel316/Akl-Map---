@@ -134,7 +134,7 @@ function Home() {
                         <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
                             حوّل أفكارك إلى خرائط ذهنية مذهلة
                         </h1>
-                        <p className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
+                        <p className="text-lg text-muted-foreground mb-6 max-w-md mx-auto">
                             ابدأ بفكرة أو موضوع، أو الصق نصًا، ودع الذكاء الاصطناعي يبني لك خريطة ذهنية متكاملة في ثوانٍ.
                         </p>
                         <Button size="lg" className="font-bold" onClick={() => setOpen(true)}>
