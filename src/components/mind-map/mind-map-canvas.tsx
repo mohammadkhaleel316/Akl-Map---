@@ -30,8 +30,6 @@ export default function MindMapCanvas({
       onNodesChange={onNodesChange}
       onEdgesChange={onEdgesChange}
       onInit={onInit}
-      fitView
-      fitViewOptions={{ padding: 0.2 }}
       style={{ backgroundColor }}
       proOptions={{ hideAttribution: true }}
       nodeOrigin={[0.5, 0.5]}
