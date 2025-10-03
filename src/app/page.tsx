@@ -3,12 +3,12 @@
 
 import type { ReactFlowInstance } from '@xyflow/react';
 import { ReactFlowProvider } from '@xyflow/react';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import AppHeader from '@/components/header';
 import InputSection from '@/components/mind-map/input-section';
 import MindMapCanvas from '@/components/mind-map/mind-map-canvas';
 import Toolbar from '@/components/mind-map/toolbar';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   SidebarProvider,
   Sidebar,
@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/sidebar';
 import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
-import { BrainCircuit } from 'lucide-react';
+import { BrainCircuit, Palette, Share2, Sparkles } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { useToast } from '@/hooks/use-toast';
 
@@ -51,12 +51,6 @@ function Home() {
       });
     }
   };
-  
-  useEffect(() => {
-    if (reactFlowInstance && nodes.length > 0 && !isLoading) {
-      reactFlowInstance.fitView();
-    }
-  }, [reactFlowInstance, nodes, isLoading]);
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
@@ -87,15 +81,56 @@ function Home() {
                )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <Card className="max-w-md text-center bg-background/80 backdrop-blur-sm">
-                  <CardContent className="p-6">
-                    <h2 className="text-2xl font-headline font-bold mb-2">مرحباً بك في Akl Map</h2>
-                    <p className="text-muted-foreground">
-                      حوّل أفكارك إلى خرائط ذهنية مذهلة. ابدأ بكتابة موضوع أو نص في الشريط الجانبي.
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none p-4">
+                <div className="text-center max-w-4xl mx-auto">
+                    <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
+                        حوّل أفكارك إلى خرائط ذهنية مذهلة
+                    </h1>
+                    <p className="text-lg md:text-xl text-muted-foreground mb-12">
+                        ابدأ بكتابة موضوع أو نص في الشريط الجانبي ودع الذكاء الاصطناعي يبدع لك.
                     </p>
-                  </CardContent>
-                </Card>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <Card className="bg-background/80 backdrop-blur-sm">
+                            <CardHeader className="items-center">
+                                <div className="p-3 bg-primary/10 rounded-full mb-2">
+                                    <Sparkles className="w-8 h-8 text-primary"/>
+                                </div>
+                                <CardTitle className="font-headline text-xl">إنشاء ذكي</CardTitle>
+                            </CardHeader>
+                            <CardContent className="text-center text-muted-foreground text-sm">
+                                <p>
+                                    فقط اكتب فكرتك أو الصق نصًا، وسيقوم الذكاء الاصطناعي بتحليلها وتنظيمها في خريطة ذهنية متكاملة تلقائيًا.
+                                </p>
+                            </CardContent>
+                        </Card>
+                         <Card className="bg-background/80 backdrop-blur-sm">
+                            <CardHeader className="items-center">
+                                 <div className="p-3 bg-accent/10 rounded-full mb-2">
+                                    <Palette className="w-8 h-8 text-accent"/>
+                                </div>
+                                <CardTitle className="font-headline text-xl">تخصيص إبداعي</CardTitle>
+                            </CardHeader>
+                            <CardContent className="text-center text-muted-foreground text-sm">
+                                <p>
+                                    تحكم كامل في شكل ومظهر خريطتك. غير الألوان، الأشكال، الخطوط، وأنماط الاتصال لتناسب رؤيتك.
+                                </p>
+                            </CardContent>
+                        </Card>
+                         <Card className="bg-background/80 backdrop-blur-sm">
+                            <CardHeader className="items-center">
+                                 <div className="p-3 bg-green-500/10 rounded-full mb-2">
+                                    <Share2 className="w-8 h-8 text-green-500"/>
+                                </div>
+                                <CardTitle className="font-headline text-xl">تصدير ومشاركة</CardTitle>
+                            </CardHeader>
+                            <CardContent className="text-center text-muted-foreground text-sm">
+                                <p>
+                                    صدر خريطتك الذهنية كصورة PNG أو ملف PDF عالي الجودة بضغطة زر لمشاركتها مع فريقك أو العالم.
+                                </p>
+                            </CardContent>
+                        </Card>
+                    </div>
+                </div>
               </div>
             )}
             {isLoading && (
