@@ -52,6 +52,11 @@ function Home() {
     }
   };
   
+  useEffect(() => {
+    if (reactFlowInstance && nodes.length > 0 && !isLoading) {
+      reactFlowInstance.fitView();
+    }
+  }, [reactFlowInstance, nodes, isLoading]);
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
@@ -131,7 +136,3 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
-
-    
-
-    
