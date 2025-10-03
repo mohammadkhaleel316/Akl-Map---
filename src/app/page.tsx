@@ -17,9 +17,10 @@ import {
 } from '@/components/ui/sidebar';
 import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
-import { Download, Palette, Sparkles } from 'lucide-react';
+import { Download, Palette, Sparkles, BrainCircuit } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { useToast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
 
 function Home() {
   const { 
@@ -84,7 +85,19 @@ function Home() {
                 <div className="relative w-full max-w-5xl h-full flex items-center justify-center">
                     
                     {/* Feature Cards */}
-                    <Card className="pointer-events-auto absolute top-[10%] left-[5%] w-full max-w-[240px] bg-card shadow-lg transform -rotate-3 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
+                    <Card className="pointer-events-auto absolute top-[15%] left-[8%] w-full max-w-[200px] bg-card shadow-lg transform -rotate-3 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
+                        <CardHeader className="items-center pb-2">
+                            <div className="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-full mb-2">
+                                <Sparkles className="w-5 h-5 text-yellow-600 dark:text-yellow-400"/>
+                            </div>
+                            <CardTitle className="font-headline text-base">هيكلة ذكية فورية</CardTitle>
+                        </CardHeader>
+                        <CardContent className="text-center text-xs leading-relaxed px-4 pb-4 text-muted-foreground">
+                            يقوم الذكاء الاصطناعي بتحليل فكرتك وتنظيمها تلقائيًا في هيكل منطقي ومتكامل.
+                        </CardContent>
+                    </Card>
+
+                    <Card className="pointer-events-auto absolute top-[10%] right-[5%] w-full max-w-[200px] bg-card shadow-lg transform rotate-2 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
                         <CardHeader className="items-center pb-2">
                             <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-2">
                                 <Palette className="w-5 h-5 text-blue-600 dark:text-blue-400"/>
@@ -95,20 +108,8 @@ function Home() {
                              اسحب وأفلت العُقد، غيّر الألوان والأشكال، ونسّق الخطوط لتصميم خريطتك المثالية.
                         </CardContent>
                     </Card>
-
-                    <Card className="pointer-events-auto absolute top-[15%] right-[8%] w-full max-w-[240px] bg-card shadow-lg transform rotate-2 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
-                        <CardHeader className="items-center pb-2">
-                             <div className="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-full mb-2">
-                                <Sparkles className="w-5 h-5 text-yellow-600 dark:text-yellow-400"/>
-                            </div>
-                            <CardTitle className="font-headline text-base">هيكلة ذكية فورية</CardTitle>
-                        </CardHeader>
-                        <CardContent className="text-center text-xs leading-relaxed px-4 pb-4 text-muted-foreground">
-                            يقوم الذكاء الاصطناعي بتحليل فكرتك وتنظيمها تلقائيًا في هيكل منطقي ومتكامل.
-                        </CardContent>
-                    </Card>
                     
-                    <Card className="pointer-events-auto absolute bottom-[15%] left-[20%] w-full max-w-[240px] bg-card shadow-lg transform rotate-3 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
+                    <Card className="pointer-events-auto absolute bottom-[15%] right-[20%] w-full max-w-[200px] bg-card shadow-lg transform rotate-3 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
                         <CardHeader className="items-center pb-2">
                              <div className="p-2 bg-green-100 dark:bg-green-900/50 rounded-full mb-2">
                                 <Download className="w-5 h-5 text-green-600 dark:text-green-400"/>
@@ -125,7 +126,13 @@ function Home() {
                         <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
                             حوّل أفكارك إلى خرائط ذهنية مذهلة
                         </h1>
-                         <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} inlineLayout />
+                        <p className="text-lg text-muted-foreground mb-8">
+                            ابدأ بفكرة أو موضوع، أو الصق نصًا، ودع الذكاء الاصطناعي يبني لك خريطة ذهنية متكاملة في ثوانٍ.
+                        </p>
+                        <Button size="lg" className="font-bold" onClick={() => setOpen(true)}>
+                            <Sparkles className="ml-2 h-5 w-5"/>
+                            ابدأ الآن
+                        </Button>
                     </div>
                 </div>
               </div>
@@ -168,5 +175,3 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
-
-    

@@ -25,10 +25,9 @@ const formSchema = z.object({
 type InputSectionProps = {
   onGenerate: (data: z.infer<typeof formSchema>) => void;
   isLoading: boolean;
-  inlineLayout?: boolean;
 };
 
-export default function InputSection({ onGenerate, isLoading, inlineLayout = false }: InputSectionProps) {
+export default function InputSection({ onGenerate, isLoading }: InputSectionProps) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -45,13 +44,13 @@ export default function InputSection({ onGenerate, isLoading, inlineLayout = fal
   const content = (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 h-full flex flex-col">
-        <div className={cn("space-y-4", inlineLayout ? "flex-shrink" : "flex-1")}>
+        <div className="space-y-4 flex-1">
           <FormField
             control={form.control}
             name="inputType"
             render={({ field }) => (
               <FormItem className="space-y-2">
-                <FormLabel className={cn("font-headline", inlineLayout && "sr-only")}>نوع الإدخال</FormLabel>
+                <FormLabel className="font-headline">نوع الإدخال</FormLabel>
                 <FormControl>
                   <RadioGroup
                     onValueChange={field.onChange}
@@ -119,16 +118,6 @@ export default function InputSection({ onGenerate, isLoading, inlineLayout = fal
       </form>
     </Form>
   );
-
-  if (inlineLayout) {
-    return (
-        <Card className='p-6 bg-card/80 backdrop-blur-sm border-border/50'>
-            <CardContent className='p-0'>
-                {content}
-            </CardContent>
-        </Card>
-    )
-  }
 
   return (
     <div className="flex flex-col h-full">
