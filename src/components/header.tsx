@@ -3,7 +3,6 @@ import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
-import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 type AppHeaderProps = {
@@ -13,7 +12,6 @@ type AppHeaderProps = {
 };
 
 export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
-  const { nodes } = useStore();
   const { open, toggleSidebar } = useSidebar();
   
   return (
@@ -22,7 +20,7 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
          <TooltipProvider>
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={toggleSidebar} className={cn(nodes.length === 0 && 'invisible')}>
+              <Button variant="ghost" size="icon" onClick={toggleSidebar}>
                 {open ? <PanelRightOpen /> : <PanelLeftOpen />}
                 <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
               </Button>
