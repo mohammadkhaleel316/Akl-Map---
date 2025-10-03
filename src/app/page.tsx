@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/sidebar';
 import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
-import { Download, Palette, WandSparkles } from 'lucide-react';
+import { BrainCircuit, Download, Palette, WandSparkles } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { useToast } from '@/hooks/use-toast';
 
@@ -140,26 +140,9 @@ function Home() {
             {isLoading && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-background/50 backdrop-blur-sm z-30">
                 <div className="flex flex-col items-center gap-4">
-                  <div className="relative w-24 h-24">
-                      <svg className="w-full h-full text-primary/20" fill="none" viewBox="0 0 101 89" xmlns="http://www.w3.org/2000/svg"><path d="M42.5 28.5C42.5 21.0441 48.5441 15 56 15C63.4559 15 69.5 21.0441 69.5 28.5M42.5 28.5C42.5 35.9559 36.4559 42 29 42C21.5441 42 15.5 35.9559 15.5 28.5C15.5 21.0441 21.5441 15 29 15C36.4559 15 42.5 21.0441 42.5 28.5ZM42.5 28.5H69.5M69.5 28.5C69.5 35.9559 75.5441 42 83 42C90.4559 42 96.5 35.9559 96.5 28.5C96.5 21.0441 90.4559 15 83 15C75.5441 15 69.5 21.0441 69.5 28.5ZM29 42V54.5M29 54.5H19.5L14.75 64M29 54.5H38.5L43.25 64M83 42V54.5M83 54-5H73.5L68.75 64M83 54.5H92.5L97.25 64M56 15C56 8.5 50.5 3 44 3C37.5 3 32 8.5 32 15C32 21.5 37.5 27 44 27C50.5 27 56 21.5 56 15ZM56 28.5V47M56 47C56 59 46 63 46 63M56 47C56 59 66 63 66 63M46 63V71M46 71L41.5 86.5M46 71L50.5 86.5M66 63V71M66 71L61.5 86.5M66 71L70.5 86.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      <div className="absolute inset-0 overflow-hidden">
-                          <div className="h-full w-full bg-primary animate-pulse" style={{ clipPath: 'inset(100% 0 0 0)', animation: 'fill-up 2s ease-in-out infinite' }}>
-                             <svg className="w-full h-full text-primary-foreground" fill="none" viewBox="0 0 101 89" xmlns="http://www.w3.org/2000/svg"><path d="M42.5 28.5C42.5 21.0441 48.5441 15 56 15C63.4559 15 69.5 21.0441 69.5 28.5M42.5 28.5C42.5 35.9559 36.4559 42 29 42C21.5441 42 15.5 35.9559 15.5 28.5C15.5 21.0441 21.5441 15 29 15C36.4559 15 42.5 21.0441 42.5 28.5ZM42.5 28.5H69.5M69.5 28.5C69.5 35.9559 75.5441 42 83 42C90.4559 42 96.5 35.9559 96.5 28.5C96.5 21.0441 90.4559 15 83 15C75.5441 15 69.5 21.0441 69.5 28.5ZM29 42V54.5M29 54.5H19.5L14.75 64M29 54.5H38.5L43.25 64M83 42V54.5M83 54-5H73.5L68.75 64M83 54.5H92.5L97.25 64M56 15C56 8.5 50.5 3 44 3C37.5 3 32 8.5 32 15C32 21.5 37.5 27 44 27C50.5 27 56 21.5 56 15ZM56 28.5V47M56 47C56 59 46 63 46 63M56 47C56 59 66 63 66 63M46 63V71M46 71L41.5 86.5M46 71L50.5 86.5M66 63V71M66 71L61.5 86.5M66 71L70.5 86.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                          </div>
-                      </div>
-                  </div>
+                  <BrainCircuit className="h-20 w-20 text-primary animate-pulse" />
                   <p className="font-headline text-lg">...الذكاء الاصطناعي يفكر</p>
                 </div>
-                 <style jsx>{`
-                    @keyframes fill-up {
-                      0% {
-                        clip-path: inset(100% 0 0 0);
-                      }
-                      100% {
-                        clip-path: inset(0 0 0 0);
-                      }
-                    }
-                `}</style>
               </div>
             )}
           </div>
