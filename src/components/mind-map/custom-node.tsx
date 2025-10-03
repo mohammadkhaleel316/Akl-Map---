@@ -23,20 +23,17 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
     setIsEditing(true);
   };
 
-  const handleBlur = useCallback(() => {
+  const handleBlur = () => {
     setIsEditing(false);
     updateNodeLabel(id, label);
-  }, [id, label, updateNodeLabel]);
+  };
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         handleBlur();
       }
-    },
-    [handleBlur]
-  );
+  };
   
   const handleAddClick = (e: React.MouseEvent) => {
     e.stopPropagation();
