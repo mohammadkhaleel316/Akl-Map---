@@ -1,8 +1,11 @@
+import { PanelLeftOpen } from "lucide-react";
 import Logo from "./logo";
-import { SidebarTrigger, useSidebar } from "./ui/sidebar";
+import { useSidebar } from "./ui/sidebar";
+import { Button } from "./ui/button";
 
 export default function AppHeader() {
-  const { open } = useSidebar();
+  const { open, toggleSidebar } = useSidebar();
+  
   return (
     <header className="grid grid-cols-3 h-16 items-center border-b px-4 shrink-0">
       <div className="flex items-center justify-start">
@@ -15,7 +18,12 @@ export default function AppHeader() {
         </h1>
       </div>
       <div className="flex items-center justify-end">
-        {/* The sidebar trigger will be handled by the button on the sidebar itself */}
+        {!open && (
+           <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+             <PanelLeftOpen />
+             <span className="sr-only">Open sidebar</span>
+           </Button>
+        )}
       </div>
     </header>
   );

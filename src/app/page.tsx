@@ -2,7 +2,7 @@
 'use client';
 
 import type { Edge, Node, OnEdgesChange, OnNodesChange, ReactFlowInstance } from '@xyflow/react';
-import { applyEdgeChanges, applyNodeChanges } from '@xyflow/react';
+import { applyEdgeChanges, applyNodeChanges, ReactFlowProvider } from '@xyflow/react';
 import { useCallback, useState } from 'react';
 import { generateMindMapFromInput } from '@/ai/flows/generate-mind-map-from-input';
 import AppHeader from '@/components/header';
@@ -18,9 +18,8 @@ import {
   SidebarContent,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { ReactFlowProvider } from '@xyflow/react';
 import { Button } from '@/components/ui/button';
-import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { PanelLeftOpen } from 'lucide-react';
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
@@ -42,16 +41,20 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
 
 const SidebarToggle = () => {
     const { toggleSidebar, open } = useSidebar();
-    return (
-        <Button 
-            variant="ghost" 
-            size="icon"
-            className="absolute top-1/2 -translate-y-1/2 -left-10 z-20 bg-background hover:bg-muted rounded-r-none rounded-l-md border-r-0 border"
-            onClick={toggleSidebar}
-        >
-            {open ? <PanelLeftClose /> : <PanelLeftOpen />}
-        </Button>
-    )
+    
+    if (open) {
+        return (
+            <Button 
+                variant="ghost" 
+                size="icon"
+                className="absolute top-1/2 -translate-y-1/2 -left-10 z-20 bg-background hover:bg-muted rounded-r-none rounded-l-md border-r-0 border"
+                onClick={toggleSidebar}
+            >
+                <PanelLeftOpen className="rotate-180" />
+            </Button>
+        )
+    }
+    return null;
 }
 
 function Home() {
@@ -61,7 +64,7 @@ function Home() {
   const [isLocked, setIsLocked] = useState(false);
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const { toast } = useToast();
-  const { open } = useSidebar();
+  const { setOpen } = useSidebar();
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
@@ -75,6 +78,7 @@ function Home() {
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
     setIsLoading(true);
+    setOpen(false);
     setNodes([]);
     setEdges([]);
 
@@ -152,7 +156,6 @@ function Home() {
   );
 }
 
-// Wrap Home component with SidebarProvider
 const HomePageWrapper = () => (
     <SidebarProvider defaultOpen={true}>
         <Home />
