@@ -16,8 +16,11 @@ import {
   SidebarContent,
   SidebarHeader,
   SidebarRail,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { Controls } from '@xyflow/react';
+import { Button } from '@/components/ui/button';
+import { PanelRight } from 'lucide-react';
 
 // A simple grid layout function as a fallback if the AI doesn't provide positions
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
@@ -37,6 +40,21 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
 
   return { nodes: nodesWithPositions, edges };
 };
+
+const SidebarToggle = () => {
+    const { toggleSidebar, open } = useSidebar();
+    if (open) return null;
+    return (
+        <Button 
+            variant="ghost" 
+            size="icon"
+            className="absolute top-1/2 right-4 -translate-y-1/2 z-20"
+            onClick={toggleSidebar}
+        >
+            <PanelRight />
+        </Button>
+    )
+}
 
 export default function Home() {
   const [nodes, setNodes] = useState<Node[]>([]);
@@ -76,7 +94,7 @@ export default function Home() {
       <div className="flex flex-col h-screen w-screen bg-background text-foreground">
         <AppHeader />
         <main className="flex flex-1 overflow-hidden">
-          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
+          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="icon">
             <SidebarRail />
             <SidebarContent className="p-4">
               <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
@@ -91,7 +109,8 @@ export default function Home() {
                 setEdges={setEdges}
                 setReactFlowInstance={setReactFlowInstance}
               />
-              <Controls className="absolute top-4 right-4 z-10" />
+              <Controls className="absolute top-4 left-4 z-10" />
+              {nodes.length > 0 && <SidebarToggle />}
               {nodes.length === 0 && !isLoading && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <Card className="max-w-md text-center bg-background/80 backdrop-blur-sm">

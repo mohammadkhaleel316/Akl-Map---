@@ -1,7 +1,8 @@
 import Logo from "./logo";
-import { SidebarTrigger } from "./ui/sidebar";
+import { SidebarTrigger, useSidebar } from "./ui/sidebar";
 
 export default function AppHeader() {
+  const { open } = useSidebar();
   return (
     <header className="flex h-16 items-center justify-between border-b px-4 shrink-0">
       <div className="flex items-center gap-3">
@@ -13,6 +14,11 @@ export default function AppHeader() {
       <div className="md:hidden">
         <SidebarTrigger />
       </div>
+      {open && (
+        <div className="hidden md:block">
+            <SidebarTrigger />
+        </div>
+      )}
     </header>
   );
 }
