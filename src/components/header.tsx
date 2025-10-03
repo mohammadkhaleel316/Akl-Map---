@@ -27,9 +27,10 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
                 size="icon" 
                 onClick={toggleSidebar}
                 className={cn(
-                    !open && 'animate-pulse bg-primary/20 ring-2 ring-primary/50'
+                    !open && 'relative'
                 )}
                >
+                 {!open && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/50 opacity-75"></span>}
                 {open ? <PanelRightOpen /> : <PanelLeftOpen />}
                 <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
               </Button>
@@ -80,4 +81,5 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
     </header>
   );
 }
+
 
