@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Edge, Node, ReactFlowInstance } from '@xyflow/react';
@@ -18,7 +19,7 @@ import {
   SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Controls } from '@xyflow/react';
+import { Controls, ReactFlowProvider } from '@xyflow/react';
 import { Button } from '@/components/ui/button';
 import { PanelRight } from 'lucide-react';
 
@@ -102,48 +103,50 @@ export default function Home() {
           </Sidebar>
           <SidebarInset>
             <div className="flex-1 relative h-full">
-              <MindMapCanvas
-                nodes={nodes}
-                edges={edges}
-                onNodesChange={(changes) => setNodes(nds => {
-                  let newNodes = [...nds];
-                  changes.forEach(change => {
-                    if (change.type === 'position' && change.position) {
-                      const node = newNodes.find(n => n.id === change.id);
-                      if (node) {
-                        node.position = change.position;
-                        node.positionAbsolute = { x: change.position.x, y: change.position.y };
+              <ReactFlowProvider>
+                <MindMapCanvas
+                  nodes={nodes}
+                  edges={edges}
+                  onNodesChange={(changes) => setNodes(nds => {
+                    let newNodes = [...nds];
+                    changes.forEach(change => {
+                      if (change.type === 'position' && change.position) {
+                        const node = newNodes.find(n => n.id === change.id);
+                        if (node) {
+                          node.position = change.position;
+                          node.positionAbsolute = { x: change.position.x, y: change.position.y };
+                        }
+                      } else if (change.type === 'dimensions') {
+                        const node = newNodes.find(n => n.id === change.id);
+                        if (node && change.dimensions) {
+                          node.width = change.dimensions.width;
+                          node.height = change.dimensions.height;
+                        }
+                      } else if (change.type === 'select') {
+                        const node = newNodes.find(n => n.id === change.id);
+                        if (node) {
+                          node.selected = change.selected;
+                        }
                       }
-                    } else if (change.type === 'dimensions') {
-                      const node = newNodes.find(n => n.id === change.id);
-                      if (node && change.dimensions) {
-                        node.width = change.dimensions.width;
-                        node.height = change.dimensions.height;
+                    });
+                    return newNodes;
+                  })}
+                  onEdgesChange={(changes) => setEdges(eds => {
+                    let newEdges = [...eds];
+                     changes.forEach(change => {
+                      if (change.type === 'select') {
+                        const edge = newEdges.find(e => e.id === change.id);
+                        if (edge) {
+                          edge.selected = change.selected;
+                        }
                       }
-                    } else if (change.type === 'select') {
-                      const node = newNodes.find(n => n.id === change.id);
-                      if (node) {
-                        node.selected = change.selected;
-                      }
-                    }
-                  });
-                  return newNodes;
-                })}
-                onEdgesChange={(changes) => setEdges(eds => {
-                  let newEdges = [...eds];
-                   changes.forEach(change => {
-                    if (change.type === 'select') {
-                      const edge = newEdges.find(e => e.id === change.id);
-                      if (edge) {
-                        edge.selected = change.selected;
-                      }
-                    }
-                  });
-                  return newEdges;
-                })}
-                onInit={setReactFlowInstance}
-              />
-              <Controls className="absolute top-4 left-4 z-10" />
+                    });
+                    return newEdges;
+                  })}
+                  onInit={setReactFlowInstance}
+                />
+                <Controls className="absolute top-4 left-4 z-10" />
+              </ReactFlowProvider>
               {nodes.length > 0 && <SidebarToggle />}
               {nodes.length === 0 && !isLoading && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

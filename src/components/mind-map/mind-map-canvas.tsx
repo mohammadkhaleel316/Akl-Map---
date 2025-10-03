@@ -1,3 +1,4 @@
+
 'use client';
 
 import '@xyflow/react/dist/style.css';
@@ -5,8 +6,6 @@ import {
   Background,
   MiniMap,
   ReactFlow,
-  useNodesState,
-  useEdgesState,
   type Edge,
   type Node,
   type ReactFlowInstance,
@@ -14,7 +13,6 @@ import {
   type OnEdgesChange,
 } from '@xyflow/react';
 import type { Dispatch, SetStateAction } from 'react';
-import { Controls } from '@xyflow/react';
 
 type MindMapCanvasProps = {
   nodes: Node[];
