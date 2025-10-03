@@ -1,26 +1,15 @@
-import { PanelLeftOpen, PanelRightOpen, Wrench } from "lucide-react";
+import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
 import Logo from "./logo";
 import { useSidebar } from "./ui/sidebar";
 import { Button } from "./ui/button";
 
-type AppHeaderProps = {
-  onToggleToolbar: () => void;
-};
-
-export default function AppHeader({ onToggleToolbar }: AppHeaderProps) {
+export default function AppHeader() {
   const { open, toggleSidebar } = useSidebar();
   
   return (
     <header className="grid grid-cols-3 h-16 items-center border-b px-4 shrink-0">
       <div className="flex items-center justify-start gap-2">
-        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
-          <span className="sr-only">{open ? 'Close' : 'Open'} sidebar</span>
-        </Button>
-        <Button variant="ghost" size="icon" onClick={onToggleToolbar}>
-            <Wrench />
-            <span className="sr-only">Toggle Toolbar</span>
-        </Button>
+        {/* Placeholder for potential left-side content */}
       </div>
       <div className="flex items-center justify-center gap-3">
         <Logo className="h-8 w-8 text-primary" />
@@ -29,7 +18,10 @@ export default function AppHeader({ onToggleToolbar }: AppHeaderProps) {
         </h1>
       </div>
       <div className="flex items-center justify-end">
-        {/* Placeholder for potential right-side content */}
+        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
+          <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
+        </Button>
       </div>
     </header>
   );

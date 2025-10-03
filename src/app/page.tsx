@@ -17,6 +17,9 @@ import {
   SidebarContent,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { Button } from '@/components/ui/button';
+import { Wrench } from 'lucide-react';
+import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
@@ -85,7 +88,7 @@ function Home() {
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
-      <AppHeader onToggleToolbar={() => setIsToolbarVisible(v => !v)} />
+      <AppHeader />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
@@ -103,9 +106,25 @@ function Home() {
                 onInit={setReactFlowInstance}
                 isLocked={isLocked}
               />
-              {isToolbarVisible && (
+               {isToolbarVisible ? (
                  <Toolbar reactFlowInstance={reactFlowInstance} isLocked={isLocked} onLockToggle={() => setIsLocked(l => !l)} />
-              )}
+               ) : (
+                <div className="absolute top-4 left-4 z-10">
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button variant="ghost" size="icon" onClick={() => setIsToolbarVisible(true)} className="bg-card border shadow-lg">
+                          <Wrench />
+                          <span className="sr-only">إظهار شريط الأدوات</span>
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent side="right">
+                        <p>إظهار شريط الأدوات</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                </div>
+               )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -134,7 +153,7 @@ function Home() {
 }
 
 const HomePageWrapper = () => (
-    <SidebarProvider defaultOpen={true}>
+    <SidebarProvider defaultOpen={false}>
         <Home />
     </SidebarProvider>
 );
