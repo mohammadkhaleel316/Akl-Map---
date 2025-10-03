@@ -152,7 +152,7 @@ function Home() {
         onToggleToolbar={toggleToolbar}
       >
         <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-          {open ? <PanelRightOpen /> : <PanelLeftOpen />}
+          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
           <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
         </Button>
       </AppHeader>
