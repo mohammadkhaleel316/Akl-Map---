@@ -14,7 +14,7 @@ export const exportAsImage = (reactFlowInstance: ReactFlowInstance | null, backg
     return;
   }
   
-  toPng(viewport, { cacheBust: true, pixelRatio: 3, backgroundColor })
+  toPng(viewport, { cacheBust: true, pixelRatio: 5, backgroundColor })
     .then((dataUrl) => {
       const a = document.createElement('a');
       a.href = dataUrl;
@@ -36,7 +36,7 @@ export const exportAsPdf = (reactFlowInstance: ReactFlowInstance | null, backgro
     return;
   }
   
-  toPng(viewport, { cacheBust: true, pixelRatio: 3, backgroundColor })
+  toPng(viewport, { cacheBust: true, pixelRatio: 5, backgroundColor })
     .then((dataUrl) => {
       const { width, height } = viewport.getBoundingClientRect();
       const pdf = new jsPDF({
