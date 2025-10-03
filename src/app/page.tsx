@@ -23,7 +23,7 @@ import { Button } from '@/components/ui/button';
 import { PanelRightOpen, PanelRightClose } from 'lucide-react';
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
-  if (nodes.every(node => node.position)) {
+  if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
     return { nodes, edges };
   }
 
@@ -46,7 +46,7 @@ const SidebarToggle = () => {
         <Button 
             variant="ghost" 
             size="icon"
-            className="absolute top-1/2 -translate-y-1/2 right-0 z-20 bg-background hover:bg-muted rounded-r-none rounded-l-md border-r-0 border"
+            className="absolute top-1/2 -translate-y-1/2 right-full z-20 bg-background hover:bg-muted rounded-r-none rounded-l-md border-r-0 border"
             onClick={toggleSidebar}
         >
             {open ? <PanelRightClose /> : <PanelRightOpen />}
@@ -54,13 +54,14 @@ const SidebarToggle = () => {
     )
 }
 
-export default function Home() {
+function Home() {
   const [nodes, setNodes] = useState<Node[]>([]);
   const [edges, setEdges] = useState<Edge[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const { toast } = useToast();
+  const { open } = useSidebar();
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
@@ -99,53 +100,63 @@ export default function Home() {
   };
 
   return (
-    <SidebarProvider defaultOpen={true}>
-      <div className="flex flex-col h-screen w-screen bg-background text-foreground">
-        <AppHeader />
-        <main className="flex flex-1 overflow-hidden">
+    <div className="flex flex-col h-screen w-screen bg-background text-foreground">
+      <AppHeader />
+      <main className="flex flex-1 overflow-hidden">
+        <div className="relative">
           <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
-            <SidebarContent className="p-4">
-              <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
-            </SidebarContent>
-             <SidebarToggle />
+              <SidebarContent className="p-4">
+                <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
+              </SidebarContent>
           </Sidebar>
-          <SidebarInset>
-            <div className="flex-1 relative h-full">
-              <ReactFlowProvider>
-                <MindMapCanvas
-                  nodes={nodes}
-                  edges={edges}
-                  onNodesChange={onNodesChange}
-                  onEdgesChange={onEdgesChange}
-                  onInit={setReactFlowInstance}
-                  isLocked={isLocked}
-                />
-                 <Toolbar reactFlowInstance={reactFlowInstance} isLocked={isLocked} onLockToggle={() => setIsLocked(l => !l)} />
-              </ReactFlowProvider>
-              {nodes.length === 0 && !isLoading && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <Card className="max-w-md text-center bg-background/80 backdrop-blur-sm">
-                    <CardContent className="p-6">
-                      <h2 className="text-2xl font-headline font-bold mb-2">مرحباً بك في Akl Map</h2>
-                      <p className="text-muted-foreground">
-                        حوّل أفكارك إلى خرائط ذهنية مذهلة. ابدأ بكتابة موضوع أو نص في الشريط الجانبي.
-                      </p>
-                    </CardContent>
-                  </Card>
+          <SidebarToggle />
+        </div>
+
+        <SidebarInset>
+          <div className="flex-1 relative h-full">
+            <ReactFlowProvider>
+              <MindMapCanvas
+                nodes={nodes}
+                edges={edges}
+                onNodesChange={onNodesChange}
+                onEdgesChange={onEdgesChange}
+                onInit={setReactFlowInstance}
+                isLocked={isLocked}
+              />
+                <Toolbar reactFlowInstance={reactFlowInstance} isLocked={isLocked} onLockToggle={() => setIsLocked(l => !l)} />
+            </ReactFlowProvider>
+            {nodes.length === 0 && !isLoading && (
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <Card className="max-w-md text-center bg-background/80 backdrop-blur-sm">
+                  <CardContent className="p-6">
+                    <h2 className="text-2xl font-headline font-bold mb-2">مرحباً بك في Akl Map</h2>
+                    <p className="text-muted-foreground">
+                      حوّل أفكارك إلى خرائط ذهنية مذهلة. ابدأ بكتابة موضوع أو نص في الشريط الجانبي.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+            {isLoading && (
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-background/50">
+                <div className="flex flex-col items-center gap-4">
+                  <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                  <p className="font-headline text-lg">...الذكاء الاصطناعي يفكر</p>
                 </div>
-              )}
-              {isLoading && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-background/50">
-                  <div className="flex flex-col items-center gap-4">
-                    <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-                    <p className="font-headline text-lg">...الذكاء الاصطناعي يفكر</p>
-                  </div>
-                </div>
-              )}
-            </div>
-          </SidebarInset>
-        </main>
-      </div>
-    </SidebarProvider>
+              </div>
+            )}
+          </div>
+        </SidebarInset>
+      </main>
+    </div>
   );
 }
+
+// Wrap Home component with SidebarProvider
+const HomePageWrapper = () => (
+    <SidebarProvider defaultOpen={true}>
+        <Home />
+    </SidebarProvider>
+)
+
+export default HomePageWrapper;
