@@ -36,8 +36,8 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
         </Button>
       </div>
       
-      <div className="flex items-center justify-center gap-2 flex-1 min-w-0">
-        <BrainCircuit className="h-10 w-10 text-primary drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]" />
+      <div className="flex items-center justify-center gap-1 flex-1 min-w-0">
+        <BrainCircuit className="h-10 w-10 text-primary drop-shadow" />
         <div className="flex flex-col items-start leading-none">
           <h1 className="text-xl font-bold font-headline truncate">
             Akl Map
