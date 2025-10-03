@@ -72,8 +72,8 @@ export default function AppHeader({ onExportImage, onExportPdf, onToggleToolbar,
             <Tooltip>
                 <TooltipTrigger asChild>
                 <Button variant="outline" size="sm" onClick={onToggleToolbar} disabled={isMapEmpty}>
-                    <Settings className="h-4 w-4" />
-                    <span className="hidden sm:inline ml-2">الأدوات</span>
+                    <Settings className="h-4 w-4 ml-1" />
+                    الأدوات
                 </Button>
                 </TooltipTrigger>
                 <TooltipContent>
