@@ -30,7 +30,7 @@ function Home() {
   const { toast } = useToast();
 
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
-  const [isToolbarOpen, setToolbarOpen] = useState(true);
+  const [isToolbarOpen, setToolbarOpen] = useState(false);
 
   // useMemo is essential here to prevent re-renders of the whole canvas
   const nodeTypes = useMemo(() => ({
@@ -54,8 +54,10 @@ function Home() {
   
   // Open toolbar by default if there are nodes, but allow user to close it.
   useEffect(() => {
-    if (nodes.length > 0 && !isToolbarOpen) {
+    if (nodes.length > 0) {
       setToolbarOpen(true);
+    } else {
+      setToolbarOpen(false);
     }
   }, [nodes.length]);
 
@@ -84,7 +86,8 @@ function Home() {
               )}
                {isToolbarOpen && nodes.length > 0 && (
                 <Toolbar 
-                    reactFlowInstance={reactFlowInstance} 
+                    reactFlowInstance={reactFlowInstance}
+                    onClose={() => setToolbarOpen(false)}
                 />
                )}
             </ReactFlowProvider>
