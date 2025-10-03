@@ -23,14 +23,16 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
   const [label, setLabel] = useState(data.label);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   
-  const contrastingColor = getTextColorForBackground(backgroundColor);
+  const textColor = getTextColorForBackground(backgroundColor);
+  const nodeBgColor = textColor === 'white' ? 'rgba(0, 0, 0, 0.4)' : 'rgba(255, 255, 255, 0.7)';
+
   const nodeStyles = {
-    backgroundColor: contrastingColor === 'white' ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.7)',
-    color: backgroundColor,
+    backgroundColor: nodeBgColor,
+    color: textColor,
     borderColor: backgroundColor,
   };
   const textAreaStyle = {
-    color: backgroundColor,
+    color: textColor,
   }
 
   const handleEditClick = (e: MouseEvent) => {
@@ -82,10 +84,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
       <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="!bg-stone-400" />
       <div
         style={nodeStyles}
-        className={cn(
-            "px-4 py-2 shadow-md rounded-md border-2 w-full h-full flex items-center justify-center text-center backdrop-blur-sm",
-            isEditing ? "" : "cursor-move"
-        )}
+        className="px-4 py-2 shadow-md rounded-md border-2 w-full h-full flex items-center justify-center text-center backdrop-blur-sm"
       >
         {isEditing ? (
           <Textarea
@@ -99,7 +98,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
             style={textAreaStyle}
           />
         ) : (
-          <div className="nodrag w-full h-full">{label}</div>
+          <div className="w-full h-full">{label}</div>
         )}
       </div>
 
@@ -133,5 +132,3 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
 }
 
 export default CustomNode;
-
-    

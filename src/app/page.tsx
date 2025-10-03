@@ -135,7 +135,7 @@ function Home() {
   }, [nodes]);
 
   const nodeTypes = useMemo(() => ({
-      custom: (props: any) => (
+    custom: (props: any) => (
         <CustomNode
             {...props}
             updateNodeLabel={updateNodeLabel}
@@ -153,8 +153,11 @@ function Home() {
   );
   
   const onEdgesChange: OnEdgesChange = useCallback(
-    (changes: EdgeChange[]) => setEdges((eds) => applyEdgeChanges(changes, eds)),
-    []
+    (changes: EdgeChange[]) => {
+      if(isLocked) return;
+      setEdges((eds) => applyEdgeChanges(changes, eds))
+    },
+    [isLocked]
   );
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
