@@ -15,15 +15,6 @@ type AppHeaderProps = {
 
 export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
   const { open, toggleSidebar } = useSidebar();
-  const [isPulsing, setIsPulsing] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsPulsing(false);
-    }, 5000); // Stop pulsing after 5 seconds
-
-    return () => clearTimeout(timer);
-  }, []);
   
   return (
     <header className="flex h-16 items-center justify-between border-b px-4 shrink-0 z-20 bg-background/80 backdrop-blur-sm">
@@ -36,7 +27,7 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
                 size="icon" 
                 onClick={toggleSidebar}
                 className={cn(
-                    isPulsing && !open && 'animate-pulse bg-primary/20 ring-2 ring-primary/50'
+                    !open && 'animate-pulse bg-primary/20 ring-2 ring-primary/50'
                 )}
                >
                 {open ? <PanelRightOpen /> : <PanelLeftOpen />}
@@ -89,3 +80,4 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
     </header>
   );
 }
+
