@@ -4,7 +4,6 @@
 import '@xyflow/react/dist/style.css';
 import {
   Background,
-  MiniMap,
   ReactFlow,
   type Edge,
   type Node,
@@ -58,7 +57,6 @@ export default function MindMapCanvas({
       panOnDrag={!isLocked}
       nodeTypes={nodeTypes}
     >
-      <MiniMap />
       <Background variant="dots" gap={12} size={1} />
     </ReactFlow>
   );
