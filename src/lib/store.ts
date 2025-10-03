@@ -35,9 +35,14 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     const processedNodes = new Set<string>();
 
     const getSubtreeHeight = (id: string): number => {
-        const childIds = childrenMap.get(id) || [];
-        if (childIds.length === 0) return 120; // Height for a single node
-        return childIds.map(childId => getSubtreeHeight(childId)).reduce((sum, h) => sum + h, 0);
+        const children = childrenMap.get(id) || [];
+        if (children.length === 0) {
+            return 120; // Base height for a leaf node
+        }
+        // Add a bit of randomness to the spacing for a more organic look
+        const randomFactor = 0.8 + Math.random() * 0.4; // between 0.8 and 1.2
+        const childrenHeight = children.map(getSubtreeHeight).reduce((sum, h) => sum + h, 0);
+        return childrenHeight * randomFactor;
     };
 
     const layout = (nodeId: string, x: number, y: number, level = 0) => {
@@ -48,19 +53,26 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
         const children = childrenMap.get(nodeId) || [];
         const totalChildren = children.length;
         
-        const subtreeHeight = getSubtreeHeight(nodeId);
-        const nodeX = level * 250;
+        // Define horizontal distance based on level
+        const xSpacing = level === 0 ? 300 : 220; // More space for first level
+        const nodeX = x;
         let nodeY = y;
         
         if (totalChildren > 0) {
+            const subtreeHeight = getSubtreeHeight(nodeId);
             let currentY = y - (subtreeHeight / 2);
+
             children.forEach((childId) => {
                 const childSubtreeHeight = getSubtreeHeight(childId);
                 const childY = currentY + childSubtreeHeight / 2;
-                layout(childId, nodeX + 250, childY, level + 1);
+                layout(childId, nodeX + xSpacing, childY, level + 1);
                 currentY += childSubtreeHeight;
             });
-            const childPositions = children.map(cid => layoutedNodes.find(n => n.id === cid)?.position.y || 0).filter(p => p !== 0);
+            
+            const childPositions = children
+                .map(cid => layoutedNodes.find(n => n.id === cid)?.position.y)
+                .filter((p): p is number => p !== undefined);
+
             if(childPositions.length > 0) {
                 nodeY = (Math.min(...childPositions) + Math.max(...childPositions)) / 2;
             }
@@ -69,11 +81,14 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
         layoutedNodes.push({ ...node, position: { x: nodeX, y: nodeY } });
     };
 
-    roots.forEach((root, index) => {
-        const totalHeight = getSubtreeHeight(root.id);
-        layout(root.id, 0, (totalHeight / 2) + (index * (totalHeight + 100)));
+    let totalYOffset = 0;
+    roots.forEach((root) => {
+        const subtreeHeight = getSubtreeHeight(root.id);
+        layout(root.id, 0, totalYOffset + subtreeHeight / 2);
+        totalYOffset += subtreeHeight + 100; // Add spacing between different root trees
     });
     
+    // Position any nodes that weren't part of a tree structure
     nodes.forEach(node => {
       if (!processedNodes.has(node.id)) {
            layoutedNodes.push({
