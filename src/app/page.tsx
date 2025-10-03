@@ -130,7 +130,7 @@ function Home() {
 
 
                     {/* Main Welcome Message & Input */}
-                    <div className="pointer-events-auto text-center max-w-xl mx-auto z-10 w-full pt-16 relative">
+                    <div className="pointer-events-auto text-center max-w-lg mx-auto z-10 w-full pt-16 relative">
                         <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
                             حوّل أفكارك إلى خرائط ذهنية مذهلة
                         </h1>
@@ -183,3 +183,5 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
+
+    
