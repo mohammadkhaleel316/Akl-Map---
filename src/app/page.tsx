@@ -3,7 +3,7 @@
 
 import type { ReactFlowInstance } from '@xyflow/react';
 import { ReactFlowProvider } from '@xyflow/react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import AppHeader from '@/components/header';
 import InputSection from '@/components/mind-map/input-section';
 import MindMapCanvas from '@/components/mind-map/mind-map-canvas';
@@ -33,7 +33,6 @@ function Home() {
 
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
 
-  // useMemo is essential here to prevent re-renders of the whole canvas
   const nodeTypes = useMemo(() => ({
     custom: CustomNode,
   }), []);
@@ -82,53 +81,60 @@ function Home() {
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none p-4">
-                <div className="text-center max-w-4xl mx-auto">
-                    <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
-                        حوّل أفكارك إلى خرائط ذهنية مذهلة
-                    </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground mb-12">
-                        ابدأ بكتابة موضوع أو نص في الشريط الجانبي ودع الذكاء الاصطناعي يبدع لك.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <Card className="bg-background/80 backdrop-blur-sm">
-                            <CardHeader className="items-center">
-                                <div className="p-3 bg-primary/10 rounded-full mb-2">
-                                    <Sparkles className="w-8 h-8 text-primary"/>
-                                </div>
-                                <CardTitle className="font-headline text-xl">إنشاء ذكي</CardTitle>
-                            </CardHeader>
-                            <CardContent className="text-center text-muted-foreground text-sm">
-                                <p>
-                                    فقط اكتب فكرتك أو الصق نصًا، وسيقوم الذكاء الاصطناعي بتحليلها وتنظيمها في خريطة ذهنية متكاملة تلقائيًا.
-                                </p>
-                            </CardContent>
-                        </Card>
-                         <Card className="bg-background/80 backdrop-blur-sm">
-                            <CardHeader className="items-center">
-                                 <div className="p-3 bg-accent/10 rounded-full mb-2">
-                                    <Palette className="w-8 h-8 text-accent"/>
-                                </div>
-                                <CardTitle className="font-headline text-xl">تخصيص إبداعي</CardTitle>
-                            </CardHeader>
-                            <CardContent className="text-center text-muted-foreground text-sm">
-                                <p>
-                                    تحكم كامل في شكل ومظهر خريطتك. غير الألوان، الأشكال، الخطوط، وأنماط الاتصال لتناسب رؤيتك.
-                                </p>
-                            </CardContent>
-                        </Card>
-                         <Card className="bg-background/80 backdrop-blur-sm">
-                            <CardHeader className="items-center">
-                                 <div className="p-3 bg-green-500/10 rounded-full mb-2">
-                                    <Share2 className="w-8 h-8 text-green-500"/>
-                                </div>
-                                <CardTitle className="font-headline text-xl">تصدير ومشاركة</CardTitle>
-                            </CardHeader>
-                            <CardContent className="text-center text-muted-foreground text-sm">
-                                <p>
-                                    صدر خريطتك الذهنية كصورة PNG أو ملف PDF عالي الجودة بضغطة زر لمشاركتها مع فريقك أو العالم.
-                                </p>
-                            </CardContent>
-                        </Card>
+                <div className="relative w-full h-full flex items-center justify-center">
+                    
+                    {/* Sticky Notes */}
+                    <Card className="absolute top-1/4 left-1/4 max-w-xs bg-yellow-200/90 text-yellow-900 shadow-lg transform -rotate-12 transition-transform hover:scale-105 hover:rotate-0 z-10">
+                        <CardHeader className="items-center pb-2">
+                            <div className="p-3 bg-primary/10 rounded-full mb-2">
+                                <Sparkles className="w-8 h-8 text-primary"/>
+                            </div>
+                            <CardTitle className="font-headline text-xl">إنشاء ذكي</CardTitle>
+                        </CardHeader>
+                        <CardContent className="text-center text-sm">
+                            <p>
+                                فقط اكتب فكرتك أو الصق نصًا، وسيقوم الذكاء الاصطناعي بتحليلها وتنظيمها في خريطة ذهنية متكاملة تلقائيًا.
+                            </p>
+                        </CardContent>
+                    </Card>
+
+                    <Card className="absolute bottom-1/4 right-1/4 max-w-xs bg-blue-200/90 text-blue-900 shadow-lg transform rotate-12 transition-transform hover:scale-105 hover:rotate-0 z-10">
+                        <CardHeader className="items-center pb-2">
+                             <div className="p-3 bg-accent/10 rounded-full mb-2">
+                                <Palette className="w-8 h-8 text-accent"/>
+                            </div>
+                            <CardTitle className="font-headline text-xl">تخصيص إبداعي</CardTitle>
+                        </CardHeader>
+                        <CardContent className="text-center text-sm">
+                            <p>
+                                تحكم كامل في شكل ومظهر خريطتك. غير الألوان، الأشكال، الخطوط، وأنماط الاتصال لتناسب رؤيتك.
+                            </p>
+                        </CardContent>
+                    </Card>
+                    
+                    <Card className="absolute top-1/3 right-[15%] max-w-xs bg-green-200/90 text-green-900 shadow-lg transform rotate-6 transition-transform hover:scale-105 hover:rotate-0 z-10">
+                        <CardHeader className="items-center pb-2">
+                             <div className="p-3 bg-green-500/10 rounded-full mb-2">
+                                <Share2 className="w-8 h-8 text-green-500"/>
+                            </div>
+                            <CardTitle className="font-headline text-xl">تصدير ومشاركة</CardTitle>
+                        </CardHeader>
+                        <CardContent className="text-center text-sm">
+                            <p>
+                                صدر خريطتك الذهنية كصورة PNG أو ملف PDF عالي الجودة بضغطة زر لمشاركتها مع فريقك أو العالم.
+                            </p>
+                        </CardContent>
+                    </Card>
+
+                    {/* Main Welcome Message */}
+                    <div className="text-center max-w-2xl mx-auto z-0">
+                        <BrainCircuit className="w-24 h-24 text-primary/30 mx-auto mb-4" />
+                        <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
+                            حوّل أفكارك إلى خرائط ذهنية مذهلة
+                        </h1>
+                        <p className="text-lg md:text-xl text-muted-foreground">
+                            ابدأ بكتابة موضوع أو نص في الشريط الجانبي ودع الذكاء الاصطناعي يبدع لك.
+                        </p>
                     </div>
                 </div>
               </div>
