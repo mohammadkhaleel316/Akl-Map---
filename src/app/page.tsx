@@ -52,6 +52,13 @@ function Home() {
     }
   };
   
+  useEffect(() => {
+    if (reactFlowInstance && nodes.length > 0) {
+      setTimeout(() => {
+        reactFlowInstance.fitView({ duration: 300 });
+      }, 100);
+    }
+  }, [nodes, reactFlowInstance, isLoading]);
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
