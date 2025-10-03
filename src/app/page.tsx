@@ -36,6 +36,14 @@ function Home() {
     custom: CustomNode,
   }), []);
 
+  useEffect(() => {
+    if (reactFlowInstance && nodes.length > 0 && !isLoading) {
+      setTimeout(() => {
+        reactFlowInstance.fitView({ duration: 300 });
+      }, 100);
+    }
+  }, [nodes, isLoading, reactFlowInstance]);
+
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
     try {
       await generateMap(data);
