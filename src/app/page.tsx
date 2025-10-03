@@ -55,7 +55,6 @@ function Home() {
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground dot-pattern">
        <AppHeader
-        isMapEmpty={nodes.length === 0}
         onExportImage={() => exportAsImage(reactFlowInstance, backgroundColor)}
         onExportPdf={() => exportAsPdf(reactFlowInstance, backgroundColor)}
       />
@@ -177,3 +176,5 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
+
+    
