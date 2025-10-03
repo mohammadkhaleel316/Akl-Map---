@@ -14,7 +14,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   SidebarProvider,
   Sidebar,
-  SidebarInset,
   SidebarContent,
   useSidebar,
 } from '@/components/ui/sidebar';
@@ -93,8 +92,7 @@ function Home() {
             </SidebarContent>
         </Sidebar>
 
-        <SidebarInset>
-          <div className="flex-1 relative h-full">
+        <div className="flex-1 relative h-full">
             <ReactFlowProvider>
               <MindMapCanvas
                 nodes={nodes}
@@ -127,7 +125,6 @@ function Home() {
               </div>
             )}
           </div>
-        </SidebarInset>
       </main>
     </div>
   );
