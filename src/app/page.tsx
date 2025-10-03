@@ -102,7 +102,7 @@ function Home() {
         />
     ),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [addNode, deleteNode]);
+  }), [addNode, deleteNode, updateNodeLabel]);
 
 
   const onNodesChange: OnNodesChange = useCallback(
