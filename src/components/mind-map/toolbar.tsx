@@ -1,6 +1,6 @@
 'use client';
 
-import { Download, FileJson, FileText, Image as ImageIcon } from 'lucide-react';
+import { FileJson, FileText, Image as ImageIcon, Maximize, Minimize, Lock, Unlock } from 'lucide-react';
 import type { ReactFlowInstance } from '@xyflow/react';
 
 import { Button } from '@/components/ui/button';
