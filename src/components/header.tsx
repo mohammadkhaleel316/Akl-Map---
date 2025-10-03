@@ -12,7 +12,7 @@ type AppHeaderProps = {
 
 export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
 
-  const { open: isSidebarOpen, toggleSidebar } = useSidebar();
+  const { open, setOpen } = useSidebar();
   
   return (
     <header className="flex h-16 items-center justify-between border-b px-4 shrink-0">
@@ -20,19 +20,19 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
          <TooltipProvider>
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={toggleSidebar} className="md:hidden">
-                {isSidebarOpen ? <PanelRightOpen /> : <PanelLeftOpen />}
-                <span className="sr-only">{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
+              <Button variant="ghost" size="icon" onClick={() => setOpen(!open)} className="md:hidden">
+                {open ? <PanelRightOpen /> : <PanelLeftOpen />}
+                <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</p>
+              <p>{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
-         <Button variant="ghost" size="icon" onClick={toggleSidebar} className="hidden md:flex">
-            {isSidebarOpen ? <PanelRightOpen /> : <PanelLeftOpen />}
-            <span className="sr-only">{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
+         <Button variant="ghost" size="icon" onClick={() => setOpen(!open)} className="hidden md:flex">
+            {open ? <PanelRightOpen /> : <PanelLeftOpen />}
+            <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
         </Button>
       </div>
       
