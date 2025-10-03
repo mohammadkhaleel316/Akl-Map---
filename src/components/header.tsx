@@ -17,7 +17,7 @@ export default function AppHeader({ onExportImage, onExportPdf, onToggleToolbar,
   const { open: isSidebarOpen, toggleSidebar } = useSidebar();
   
   return (
-    <header className="grid grid-cols-3 h-24 sm:h-16 items-center border-b px-4 shrink-0">
+    <header className="grid grid-cols-3 h-16 items-center border-b px-4 shrink-0">
       <div className="flex items-center justify-start gap-2">
          <TooltipProvider>
            <Tooltip>
@@ -40,7 +40,7 @@ export default function AppHeader({ onExportImage, onExportPdf, onToggleToolbar,
         </h1>
       </div>
       <div className="flex items-center justify-end">
-        <div className="flex flex-col sm:flex-row items-center gap-2">
+        <div className="flex flex-row items-center gap-2">
             <TooltipProvider>
             <Tooltip>
                 <TooltipTrigger asChild>
