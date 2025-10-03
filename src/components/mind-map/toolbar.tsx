@@ -1,7 +1,7 @@
 
 'use client';
 
-import { FileText, Image as ImageIcon, Plus, Minus, Expand, Lock, Unlock } from 'lucide-react';
+import { FileText, Image as ImageIcon, Plus, Minus, Expand, Lock, Unlock, X } from 'lucide-react';
 import type { ReactFlowInstance } from '@xyflow/react';
 
 import { Button } from '@/components/ui/button';
@@ -17,9 +17,10 @@ type ToolbarProps = {
   reactFlowInstance: ReactFlowInstance | null;
   isLocked: boolean;
   onLockToggle: () => void;
+  onClose: () => void;
 };
 
-export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: ToolbarProps) {
+export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle, onClose }: ToolbarProps) {
 
   const onImageExport = () => {
     exportAsImage(reactFlowInstance);
@@ -47,6 +48,20 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
     <div className="absolute top-4 left-4 z-10">
       <TooltipProvider>
         <div className="flex flex-col items-center gap-2 rounded-lg bg-card border p-2 shadow-lg">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={onClose}>
+                <X className="h-5 w-5" />
+                <span className="sr-only">إغلاق</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="right">
+              <p>إغلاق شريط الأدوات</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <div className="w-6 h-px bg-border my-1"></div>
+
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" onClick={onZoomIn} disabled={isDisabled}>

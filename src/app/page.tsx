@@ -107,7 +107,12 @@ function Home() {
                 isLocked={isLocked}
               />
                {isToolbarVisible ? (
-                 <Toolbar reactFlowInstance={reactFlowInstance} isLocked={isLocked} onLockToggle={() => setIsLocked(l => !l)} />
+                 <Toolbar 
+                    reactFlowInstance={reactFlowInstance} 
+                    isLocked={isLocked} 
+                    onLockToggle={() => setIsLocked(l => !l)}
+                    onClose={() => setIsToolbarVisible(false)}
+                 />
                ) : (
                 <div className="absolute top-4 left-4 z-10">
                   <TooltipProvider>
