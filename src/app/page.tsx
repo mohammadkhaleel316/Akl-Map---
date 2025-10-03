@@ -1,7 +1,7 @@
 
 'use client';
 
-import type { Edge, Node, OnEdgesChange, OnNodesChange, ReactFlowInstance } from '@xyflow/react';
+import type { Edge, Node, OnEdgesChange, OnNodesChange, ReactFlowInstance, NodeChange, EdgeChange, XYPosition } from '@xyflow/react';
 import { applyEdgeChanges, applyNodeChanges, ReactFlowProvider } from '@xyflow/react';
 import { useCallback, useState } from 'react';
 import { generateMindMapFromInput } from '@/ai/flows/generate-mind-map-from-input';
@@ -17,9 +17,7 @@ import {
   SidebarContent,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Button } from '@/components/ui/button';
-import { Wrench } from 'lucide-react';
-import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import NodeToolbar from '@/components/mind-map/node-toolbar';
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
@@ -43,25 +41,47 @@ function Home() {
   const [nodes, setNodes] = useState<Node[]>([]);
   const [edges, setEdges] = useState<Edge[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [isLocked, setIsLocked] = useState(false);
-  const [isToolbarVisible, setIsToolbarVisible] = useState(false);
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
+  const [selectedNode, setSelectedNode] = useState<Node | null>(null);
+
   const { toast } = useToast();
   const { setOpen } = useSidebar();
 
   const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
-    [setNodes]
+    (changes) => {
+      // Update selectedNode when a node is selected or its position changes
+      const selectChange = changes.find(change => change.type === 'select' && change.selected);
+      if (selectChange) {
+        const nodeId = (selectChange as { id: string }).id;
+        setSelectedNode(nodes.find(node => node.id === nodeId) || null);
+      } else if (changes.some(change => change.type === 'select' && !change.selected)) {
+        setSelectedNode(null);
+      }
+      
+      const positionChange = changes.find(change => change.type === 'position');
+      if (positionChange && selectedNode) {
+          const newPosition = (positionChange as {position: XYPosition}).position;
+          if (newPosition) {
+            setSelectedNode(prev => prev ? {...prev, position: newPosition} : null);
+          }
+      }
+
+      setNodes((nds) => applyNodeChanges(changes, nds));
+    },
+    [setNodes, nodes, selectedNode]
   );
+  
   const onEdgesChange: OnEdgesChange = useCallback(
-    (changes) => setEdges((eds) => applyEdgeChanges(changes, eds)),
+    (changes: EdgeChange[]) => {
+      setEdges((eds) => applyEdgeChanges(changes, eds));
+    },
     [setEdges]
   );
-
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
     setIsLoading(true);
     setOpen(false);
+    setSelectedNode(null);
     setNodes([]);
     setEdges([]);
 
@@ -86,6 +106,25 @@ function Home() {
     }
   };
 
+  const addNode = () => {
+    const newNodeId = (nodes.length + 1).toString();
+    const newNode: Node = {
+      id: newNodeId,
+      data: { label: 'عقدة جديدة' },
+      position: {
+        x: Math.random() * 500,
+        y: Math.random() * 500,
+      },
+    };
+    setNodes(nds => [...nds, newNode]);
+  };
+  
+  const deleteNode = (nodeId: string) => {
+    setNodes(nds => nds.filter(node => node.id !== nodeId));
+    setEdges(eds => eds.filter(edge => edge.source !== nodeId && edge.target !== nodeId));
+    setSelectedNode(null);
+  };
+
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
       <AppHeader />
@@ -104,31 +143,17 @@ function Home() {
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
                 onInit={setReactFlowInstance}
-                isLocked={isLocked}
+                onPaneClick={() => setSelectedNode(null)}
               />
-               {isToolbarVisible ? (
-                 <Toolbar 
-                    reactFlowInstance={reactFlowInstance} 
-                    isLocked={isLocked} 
-                    onLockToggle={() => setIsLocked(l => !l)}
-                    onClose={() => setIsToolbarVisible(false)}
-                 />
-               ) : (
-                <div className="absolute top-4 left-4 z-10">
-                  <TooltipProvider>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button variant="ghost" size="icon" onClick={() => setIsToolbarVisible(true)} className="bg-card border shadow-lg">
-                          <Wrench />
-                          <span className="sr-only">إظهار شريط الأدوات</span>
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent side="right">
-                        <p>إظهار شريط الأدوات</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </div>
+               <Toolbar 
+                  reactFlowInstance={reactFlowInstance} 
+                  onAddNode={addNode}
+               />
+               {selectedNode && (
+                <NodeToolbar
+                  node={selectedNode}
+                  onDelete={() => deleteNode(selectedNode.id)}
+                />
                )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
