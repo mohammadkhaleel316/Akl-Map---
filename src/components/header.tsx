@@ -8,10 +8,11 @@ import { Separator } from "./ui/separator";
 type AppHeaderProps = {
   onExportImage: () => void;
   onExportPdf: () => void;
+  onToggleToolbar: () => void;
   isMapEmpty: boolean;
 };
 
-export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
+export default function AppHeader({ onExportImage, onExportPdf, onToggleToolbar, isMapEmpty }: AppHeaderProps) {
 
   const { open: isSidebarOpen, toggleSidebar } = useSidebar();
   
@@ -39,6 +40,20 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
         </h1>
       </div>
       <div className="flex items-center justify-end gap-2">
+         <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={onToggleToolbar} disabled={isMapEmpty}>
+                <Settings className="h-5 w-5" />
+                <span className="sr-only">إظهار/إخفاء الأدوات</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>إظهار/إخفاء الأدوات</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+        <Separator orientation="vertical" className="h-6 mx-2" />
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>

@@ -24,12 +24,10 @@ import { useState } from 'react';
 
 type ToolbarProps = {
   reactFlowInstance: ReactFlowInstance | null;
-  onClose: () => void;
 };
 
 export default function Toolbar({ 
     reactFlowInstance, 
-    onClose, 
 }: ToolbarProps) {
 
   const { 
@@ -67,20 +65,7 @@ export default function Toolbar({
   return (
     <div className="absolute top-4 left-4 z-10">
       <TooltipProvider>
-        <div className="flex flex-col items-center gap-2 rounded-lg bg-card border p-2 shadow-lg">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onClose}>
-                <X className="h-5 w-5" />
-                <span className="sr-only">إغلاق</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="right">
-              <p>إغلاق</p>
-            </TooltipContent>
-          </Tooltip>
-
-          <div className="w-full h-px bg-border my-1"></div>
+        <div className="flex items-center gap-2 rounded-lg bg-card border p-2 shadow-lg">
           
           <Tooltip>
             <TooltipTrigger asChild>
@@ -89,7 +74,7 @@ export default function Toolbar({
                 <span className="sr-only">{isLocked ? 'فتح القفل' : 'قفل'}</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>{isLocked ? 'فتح القفل' : 'قفل الحركة'}</p>
             </TooltipContent>
           </Tooltip>
@@ -104,11 +89,11 @@ export default function Toolbar({
                   </Button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
-              <TooltipContent side="right">
+              <TooltipContent side="bottom">
                 <p>تغيير شكل العقد</p>
               </TooltipContent>
             </Tooltip>
-            <DropdownMenuContent side="right">
+            <DropdownMenuContent side="bottom">
               <DropdownMenuItem onClick={() => setAllNodesShape('rectangle')}>مستطيل</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllNodesShape('circle')}>دائرة</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllNodesShape('diamond')}>معين</DropdownMenuItem>
@@ -125,11 +110,11 @@ export default function Toolbar({
                   </Button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
-              <TooltipContent side="right">
+              <TooltipContent side="bottom">
                 <p>تغيير نمط الخطوط</p>
               </TooltipContent>
             </Tooltip>
-            <DropdownMenuContent side="right">
+            <DropdownMenuContent side="bottom">
               <DropdownMenuItem onClick={() => setAllEdgesType('default')}>منحني (Bezier)</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllEdgesType('straight')}>مستقيم</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllEdgesType('step')}>متدرج</DropdownMenuItem>
@@ -141,7 +126,7 @@ export default function Toolbar({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <div className="w-full h-px bg-border my-1"></div>
+          <div className="w-px h-full bg-border mx-1"></div>
 
           <Tooltip>
             <TooltipTrigger asChild>
@@ -150,7 +135,7 @@ export default function Toolbar({
                 <span className="sr-only">تكبير</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>تكبير</p>
             </TooltipContent>
           </Tooltip>
@@ -162,7 +147,7 @@ export default function Toolbar({
                 <span className="sr-only">تصغير</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>تصغير</p>
             </TooltipContent>
           </Tooltip>
@@ -174,12 +159,12 @@ export default function Toolbar({
                 <span className="sr-only">ملائمة الشاشة</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>ملائمة الشاشة</p>
             </TooltipContent>
           </Tooltip>
 
-          <div className="w-full h-px bg-border my-1"></div>
+          <div className="w-px h-full bg-border mx-1"></div>
 
           <Tooltip>
             <TooltipTrigger asChild>
@@ -196,7 +181,7 @@ export default function Toolbar({
                 </label>
               </div>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>لون الخلفية</p>
             </TooltipContent>
           </Tooltip>
