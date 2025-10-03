@@ -1,5 +1,5 @@
 
-import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from "lucide-react";
+import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown, ArrowLeft } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
@@ -30,6 +30,11 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
+        {!open && (
+            <div className="relative animate-pulse">
+                <ArrowLeft className="h-6 w-6 text-primary animate-bounce-horizontal"/>
+            </div>
+        )}
       </div>
       
       <div className="flex items-center justify-center flex-1 min-w-0">

@@ -17,10 +17,9 @@ import {
 } from '@/components/ui/sidebar';
 import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
-import { Download, Palette, Sparkles, WandSparkles } from 'lucide-react';
+import { Download, Palette, WandSparkles } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { useToast } from '@/hooks/use-toast';
-import { Button } from '@/components/ui/button';
 
 function Home() {
   const { 
@@ -29,7 +28,7 @@ function Home() {
     generateMap
   } = useStore();
   const { toast } = useToast();
-  const { open, setOpen } = useSidebar();
+  const { setOpen } = useSidebar();
 
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
 
@@ -88,7 +87,7 @@ function Home() {
                )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
-              <div className="absolute inset-0 p-4 flex justify-center items-center">
+              <div className="absolute inset-0 flex justify-center items-center p-4">
                   {/* Feature Cards */}
                   <Card className="absolute top-0 left-[2%] w-full max-w-[180px] bg-card/80 backdrop-blur-sm shadow-lg transform -rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20 hover:-rotate-1">
                       <CardHeader className="items-center pb-2 px-4">
@@ -135,10 +134,6 @@ function Home() {
                       <p className="text-lg text-muted-foreground mb-6 max-w-md mx-auto">
                           ابدأ بفكرة أو موضوع، أو الصق نصًا، ودع الذكاء الاصطناعي يبني لك خريطة ذهنية متكاملة في ثوانٍ.
                       </p>
-                      <Button size="lg" className="font-bold" onClick={() => setOpen(true)}>
-                          <Sparkles className="ml-2 h-5 w-5"/>
-                          ابدأ الآن
-                      </Button>
                   </div>
               </div>
             )}
@@ -180,5 +175,3 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
-
-    
