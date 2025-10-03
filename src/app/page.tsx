@@ -3,7 +3,7 @@
 
 import type { ReactFlowInstance } from '@xyflow/react';
 import { ReactFlowProvider } from '@xyflow/react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import AppHeader from '@/components/header';
 import InputSection from '@/components/mind-map/input-section';
 import MindMapCanvas from '@/components/mind-map/mind-map-canvas';
@@ -24,10 +24,7 @@ function Home() {
   const { 
     nodes, 
     isLoading,
-    isLocked, 
     backgroundColor,
-    toggleLock,
-    setBackgroundColor,
     generateMap
   } = useStore();
   const { toast } = useToast();
@@ -35,6 +32,7 @@ function Home() {
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const [isToolbarOpen, setToolbarOpen] = useState(false);
 
+  // useMemo is essential here to prevent re-renders of the whole canvas
   const nodeTypes = useMemo(() => ({
     custom: CustomNode,
   }), []);
@@ -53,15 +51,20 @@ function Home() {
   };
   
   const toggleToolbar = () => setToolbarOpen(prev => !prev);
+  
+  // Open toolbar by default if there are nodes
+  useEffect(() => {
+    if (nodes.length > 0) {
+      setToolbarOpen(true);
+    }
+  }, [nodes.length]);
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
        <AppHeader
-        isToolbarOpen={isToolbarOpen}
-        onToggleToolbar={toggleToolbar}
+        isMapEmpty={nodes.length === 0}
         onExportImage={() => exportAsImage(reactFlowInstance, backgroundColor)}
         onExportPdf={() => exportAsPdf(reactFlowInstance, backgroundColor)}
-        isMapEmpty={nodes.length === 0}
       />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
@@ -82,10 +85,6 @@ function Home() {
                 <Toolbar 
                     reactFlowInstance={reactFlowInstance} 
                     onClose={toggleToolbar}
-                    onToggleLock={toggleLock}
-                    isLocked={isLocked}
-                    onBackgroundColorChange={setBackgroundColor}
-                    backgroundColor={backgroundColor}
                 />
                )}
             </ReactFlowProvider>

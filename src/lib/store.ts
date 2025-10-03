@@ -83,6 +83,9 @@ type RFState = {
   updateNodeLabel: (nodeId: string, label: string) => void;
   updateNodeColor: (nodeId: string, color: string) => void;
   updateNodeSize: (nodeId: string, increment: number) => void;
+  setAllNodesShape: (shape: string) => void;
+  setAllEdgesType: (type: 'default' | 'straight' | 'step' | 'smoothstep') => void;
+  toggleAllEdgesAnimation: (animated: boolean) => void;
   addNode: (parentNodeId: string) => void;
   deleteNode: (nodeId: string) => void;
   toggleLock: () => void;
@@ -135,19 +138,40 @@ export const useStore = create<RFState>((set, get) => ({
         if (node.id === nodeId) {
           const currentWidth = typeof node.style?.width === 'number' ? node.style.width : 180;
           const newWidth = Math.max(100, currentWidth + increment);
-          const currentPosition = node.position || { x: 0, y: 0 };
-          const newX = currentPosition.x - increment / 2;
-
+          
           return {
             ...node,
             style: { ...node.style, width: newWidth },
-            position: { x: newX, y: currentPosition.y }
           };
         }
         return node;
       }),
     });
   },
+    setAllNodesShape: (shape: string) => {
+        set({
+        nodes: get().nodes.map((node) => ({
+            ...node,
+            data: { ...node.data, shape: shape },
+        })),
+        });
+    },
+    setAllEdgesType: (type) => {
+        set({
+            edges: get().edges.map((edge) => ({
+                ...edge,
+                type: type,
+            })),
+        });
+    },
+    toggleAllEdgesAnimation: (animated) => {
+        set({
+            edges: get().edges.map((edge) => ({
+                ...edge,
+                animated: animated,
+            })),
+        });
+    },
   addNode: (parentNodeId) => {
     const parentNode = get().nodes.find(node => node.id === parentNodeId);
     if (!parentNode || !parentNode.position) return;
@@ -159,6 +183,7 @@ export const useStore = create<RFState>((set, get) => ({
       data: {
         label: 'عقدة جديدة',
         color: parentNode.data.color,
+        shape: parentNode.data.shape || 'rectangle',
       },
       style: { width: parentNode.style?.width || 180 },
       position: {
@@ -172,6 +197,7 @@ export const useStore = create<RFState>((set, get) => ({
       source: parentNodeId,
       target: newNodeId,
       animated: true,
+      type: get().edges[0]?.type || 'default'
     };
 
     set({ nodes: [...get().nodes, newNode], edges: [...get().edges, newEdge] });
@@ -193,7 +219,7 @@ export const useStore = create<RFState>((set, get) => ({
           ...node,
           type: 'custom',
           style: { width: 180, minHeight: 50 },
-          data: { ...node.data, color: '#ffffff' }
+          data: { ...node.data, color: '#ffffff', shape: 'rectangle' }
         }));
         const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithDefaults, result.edges);
         set({
@@ -211,3 +237,4 @@ export const useStore = create<RFState>((set, get) => ({
     }
   },
 }));
+

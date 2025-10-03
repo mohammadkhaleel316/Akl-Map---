@@ -1,19 +1,17 @@
 
-import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from "lucide-react";
+import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown, Settings } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
 import { Separator } from "./ui/separator";
 
 type AppHeaderProps = {
-  onToggleToolbar: () => void;
-  isToolbarOpen: boolean;
   onExportImage: () => void;
   onExportPdf: () => void;
   isMapEmpty: boolean;
 };
 
-export default function AppHeader({ onToggleToolbar, onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
+export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
 
   const { open: isSidebarOpen, toggleSidebar } = useSidebar();
   
@@ -62,19 +60,6 @@ export default function AppHeader({ onToggleToolbar, onExportImage, onExportPdf,
             </TooltipTrigger>
             <TooltipContent>
               <p>تصدير كملف PDF</p>
-            </TooltipContent>
-          </Tooltip>
-
-          <Separator orientation="vertical" className="h-6 mx-2" />
-
-           <Tooltip>
-            <TooltipTrigger asChild>
-               <Button variant="ghost" onClick={onToggleToolbar}>
-                الأدوات
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>فتح/إغلاق شريط الأدوات</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
