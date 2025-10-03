@@ -11,6 +11,7 @@ import {
   type ReactFlowInstance,
   type OnNodesChange,
   type OnEdgesChange,
+  type NodeTypes,
 } from '@xyflow/react';
 import type { Dispatch, SetStateAction } from 'react';
 
@@ -22,6 +23,7 @@ type MindMapCanvasProps = {
   onInit: Dispatch<SetStateAction<ReactFlowInstance | null>>;
   onPaneClick?: () => void;
   isLocked: boolean;
+  nodeTypes?: NodeTypes;
 };
 
 export default function MindMapCanvas({
@@ -32,6 +34,7 @@ export default function MindMapCanvas({
   onInit,
   onPaneClick,
   isLocked,
+  nodeTypes,
 }: MindMapCanvasProps) {
 
   return (
@@ -51,6 +54,7 @@ export default function MindMapCanvas({
       nodesConnectable={!isLocked}
       elementsSelectable={!isLocked}
       panOnDrag={!isLocked}
+      nodeTypes={nodeTypes}
     >
       <MiniMap />
       <Background variant="dots" gap={12} size={1} />

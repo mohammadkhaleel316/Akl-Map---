@@ -3,7 +3,7 @@
 
 import type { Edge, Node, OnEdgesChange, OnNodesChange, ReactFlowInstance, NodeChange, EdgeChange, XYPosition } from '@xyflow/react';
 import { applyEdgeChanges, applyNodeChanges, ReactFlowProvider } from '@xyflow/react';
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useMemo } from 'react';
 import { generateMindMapFromInput } from '@/ai/flows/generate-mind-map-from-input';
 import AppHeader from '@/components/header';
 import InputSection from '@/components/mind-map/input-section';
@@ -20,6 +20,8 @@ import {
 import NodeToolbar from '@/components/mind-map/node-toolbar';
 import { Button } from '@/components/ui/button';
 import { PanelLeftOpen, PanelRightOpen, Wrench } from 'lucide-react';
+import CustomNode from '@/components/mind-map/custom-node';
+
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
@@ -51,6 +53,22 @@ function Home() {
 
   const { toast } = useToast();
   const { open, toggleSidebar } = useSidebar();
+  
+  const updateNodeLabel = (nodeId: string, label: string) => {
+    setNodes((nds) =>
+      nds.map((node) => {
+        if (node.id === nodeId) {
+          return { ...node, data: { ...node.data, label } };
+        }
+        return node;
+      })
+    );
+  };
+  
+  const nodeTypes = useMemo(() => ({
+      custom: (props: any) => <CustomNode {...props} data={{ ...props.data, updateNodeLabel }} />,
+  }), []);
+
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => {
@@ -60,34 +78,37 @@ function Home() {
         const selectionChange = changes.find(
           (change) => change.type === 'select'
         );
-  
+
         if (selectionChange) {
-          if (selectionChange.selected) {
-            const node = nextNodes.find((n) => n.id === selectionChange.id);
-            setSelectedNode(node || null);
-          } else if (selectedNode?.id === selectionChange.id) {
-            // Deselecting the currently selected node
-            const anyOtherNodeSelected = changes.some(
-              (c) => c.type === 'select' && c.id !== selectionChange.id && c.selected
-            );
-            if (!anyOtherNodeSelected) {
-              setSelectedNode(null);
-            }
-          }
-        } else {
-            // If there's a position change on the selected node, update its state
-            const positionChange = changes.find(
-              (change) =>
-                change.type === 'position' &&
-                change.id === selectedNode?.id &&
-                'position' in change &&
-                change.position
-            );
-    
-            if (positionChange && 'position' in positionChange && positionChange.position) {
-                setSelectedNode((sn) => (sn ? { ...sn, position: positionChange.position! } : null));
-            }
+           const nodeId = selectionChange.id;
+           const isSelecting = selectionChange.selected;
+   
+           if (isSelecting) {
+             const node = nextNodes.find((n) => n.id === nodeId);
+             setSelectedNode(node || null);
+           } else if (selectedNode?.id === nodeId) {
+             // Deselecting the currently selected node
+             const anyOtherNodeSelected = nextNodes.some(
+               (n) => n.selected
+             );
+             if (!anyOtherNodeSelected) {
+               setSelectedNode(null);
+             }
+           }
         }
+    
+        const positionChange = changes.find(
+          (change) =>
+            change.type === 'position' &&
+            change.id === selectedNode?.id &&
+            'position' in change &&
+            change.position
+        );
+
+        if (positionChange && 'position' in positionChange && positionChange.position) {
+            setSelectedNode((sn) => (sn ? { ...sn, position: positionChange.position! } : null));
+        }
+
         return nextNodes;
       });
     },
@@ -111,7 +132,8 @@ function Home() {
     try {
       const result = await generateMindMapFromInput(data);
       if (result.nodes && result.edges) {
-        const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(result.nodes, result.edges);
+        const nodesWithTypes = result.nodes.map(node => ({ ...node, type: 'custom' }));
+        const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithTypes, result.edges);
         setNodes(layoutedNodes);
         setEdges(layoutedEdges.map(edge => ({ ...edge, animated: true })));
       } else {
@@ -142,6 +164,7 @@ function Home() {
     const newNodeId = `${Date.now()}`;
     const newNode: Node = {
       id: newNodeId,
+      type: 'custom',
       data: { label: 'عقدة جديدة' },
       position: {
         x: parentNode.position.x,
@@ -194,6 +217,7 @@ function Home() {
                 onInit={setReactFlowInstance}
                 onPaneClick={onPaneClick}
                 isLocked={isLocked}
+                nodeTypes={nodeTypes}
               />
                {isToolbarOpen && (
                 <Toolbar 
@@ -244,5 +268,3 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
-
-    
