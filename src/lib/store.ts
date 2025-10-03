@@ -15,56 +15,82 @@ import { generateMindMapFromInput } from '@/ai/flows/generate-mind-map-from-inpu
 
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
-  if (nodes.length === 0) return { nodes: [], edges: [] };
+    if (nodes.length === 0) return { nodes: [], edges: [] };
 
-  const nodeMap = new Map(nodes.map(n => [n.id, { ...n, data: { ...n.data }, children: [] as string[] }]));
-  const parentMap = new Map<string, string>();
+    const nodeMap = new Map(nodes.map(n => [n.id, { ...n, data: { ...n.data }, children: [] as string[] }]));
+    const parentMap = new Map<string, string>();
+    const childrenMap = new Map<string, string[]>();
 
-  edges.forEach(edge => {
-    parentMap.set(edge.target, edge.source);
-    const sourceNode = nodeMap.get(edge.source);
-    if (sourceNode) {
-      sourceNode.children.push(edge.target);
-    }
-  });
-
-  const roots = nodes.filter(n => !parentMap.has(n.id));
-
-  const layoutedNodes: Node[] = [];
-  const processedNodes = new Set<string>();
-
-  const layout = (nodeId: string, x: number, y: number, level = 0) => {
-    const node = nodeMap.get(nodeId);
-    if (!node || processedNodes.has(nodeId)) return;
-
-    processedNodes.add(nodeId);
-    layoutedNodes.push({ ...node, position: { x, y } });
-
-    const children = node.children || [];
-    const totalChildren = children.length;
-    
-    const ySpacing = 120;
-    const xOffset = x + 250;
-    const yStart = y - ((totalChildren - 1) * ySpacing) / 2;
-
-    children.forEach((childId, index) => {
-        const childY = yStart + (index * ySpacing);
-        layout(childId, xOffset, childY, level + 1);
+    edges.forEach(edge => {
+        parentMap.set(edge.target, edge.source);
+        if (!childrenMap.has(edge.source)) {
+            childrenMap.set(edge.source, []);
+        }
+        childrenMap.get(edge.source)!.push(edge.target);
     });
-  };
 
-  roots.forEach((rootNode, index) => {
-    layout(rootNode.id, 0, index * 400); 
-  });
-  
-  nodes.forEach(node => {
+    const roots = nodes.filter(n => !parentMap.has(n.id));
+
+    const layoutedNodes: Node[] = [];
+    const processedNodes = new Set<string>();
+
+    const layout = (nodeId: string, x: number, y: number, level = 0, parentY = 0) => {
+        const node = nodeMap.get(nodeId);
+        if (!node || processedNodes.has(nodeId)) return;
+        processedNodes.add(nodeId);
+
+        const children = childrenMap.get(nodeId) || [];
+        const totalChildren = children.length;
+        
+        // Calculate total subtree height to center the parent
+        const getSubtreeHeight = (id: string): number => {
+            const childIds = childrenMap.get(id) || [];
+            if (childIds.length === 0) return 120; // Height for a single node
+            return childIds.map(getSubtreeHeight).reduce((sum, h) => sum + h, 0);
+        };
+        
+        const subtreeHeight = getSubtreeHeight(nodeId);
+        const nodeX = level * 250;
+        let nodeY = y;
+        
+        if (totalChildren > 0) {
+            let currentY = y - (subtreeHeight / 2);
+            children.forEach((childId) => {
+                const childSubtreeHeight = getSubtreeHeight(childId);
+                const childY = currentY + childSubtreeHeight / 2;
+                layout(childId, nodeX + 250, childY, level + 1, nodeY);
+                currentY += childSubtreeHeight;
+            });
+            // Center the parent node relative to its children
+            const firstChild = nodeMap.get(children[0]);
+            const lastChild = nodeMap.get(children[children.length - 1]);
+            if (firstChild && firstChild.position && lastChild && lastChild.position) {
+                 nodeY = (firstChild.position.y + lastChild.position.y) / 2;
+            } else if (children.length > 0) {
+                 const childPositions = children.map(cid => layoutedNodes.find(n => n.id === cid)?.position.y || 0).filter(p => p !== 0);
+                 if(childPositions.length > 0) {
+                    nodeY = (Math.min(...childPositions) + Math.max(...childPositions)) / 2;
+                 }
+            }
+        }
+        
+        layoutedNodes.push({ ...node, position: { x: nodeX, y: nodeY } });
+    };
+
+    roots.forEach((root, index) => {
+        const totalHeight = getSubtreeHeight(root.id);
+        layout(root.id, 0, (totalHeight / 2) + (index * (totalHeight + 100)));
+    });
+    
+    // Position any remaining orphan nodes
+    nodes.forEach(node => {
       if (!processedNodes.has(node.id)) {
            layoutedNodes.push({
               ...node,
               position: { x: Math.random() * 400 - 200, y: Math.random() * 400 - 200 },
           });
       }
-  });
+    });
 
   return { nodes: layoutedNodes, edges };
 };
@@ -94,7 +120,7 @@ type RFState = {
 };
 
 const defaultEdgeStyle = {
-    stroke: '#000',
+    stroke: '#6b7280',
     strokeWidth: 2,
 };
 
@@ -202,7 +228,7 @@ export const useStore = create<RFState>((set, get) => ({
       source: parentNodeId,
       target: newNodeId,
       animated: true,
-      type: get().edges[0]?.type || 'default',
+      type: get().edges[0]?.type || 'smoothstep',
       style: defaultEdgeStyle
     };
 
@@ -230,7 +256,7 @@ export const useStore = create<RFState>((set, get) => ({
         const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithDefaults, result.edges);
         set({
             nodes: layoutedNodes,
-            edges: layoutedEdges.map(edge => ({ ...edge, animated: true, style: defaultEdgeStyle })),
+            edges: layoutedEdges.map(edge => ({ ...edge, type: 'smoothstep', animated: true, style: defaultEdgeStyle })),
         });
       } else {
         throw new Error('لم يتمكن الذكاء الاصطناعي من إنشاء الخريطة. حاول مرة أخرى.');
@@ -243,3 +269,5 @@ export const useStore = create<RFState>((set, get) => ({
     }
   },
 }));
+
+    

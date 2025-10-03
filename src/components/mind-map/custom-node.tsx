@@ -123,3 +123,5 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
 }
 
 export default CustomNode;
+
+    
