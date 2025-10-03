@@ -31,13 +31,21 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
 
   const nodeMap = new Map(nodes.map(n => [n.id, n]));
   const childrenMap = new Map<string, string[]>();
+  const parentMap = new Map<string, string>();
   edges.forEach(edge => {
     if (!childrenMap.has(edge.source)) childrenMap.set(edge.source, []);
     childrenMap.get(edge.source)!.push(edge.target);
+    parentMap.set(edge.target, edge.source);
   });
   
-  const rootNode = nodes.find(n => !edges.some(e => e.target === n.id));
-  if (!rootNode) { // Fallback if no clear root is found
+  let rootNode = nodes.find(n => !parentMap.has(n.id));
+  
+  // If no clear root, pick the first node as a fallback
+  if (!rootNode && nodes.length > 0) {
+      rootNode = nodes[0];
+  }
+
+  if (!rootNode) { // If still no root, use grid layout
       const { nodes: layoutedNodes } = getGridLayout(nodes);
       return { nodes: layoutedNodes, edges };
   }
@@ -46,7 +54,7 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     const node = nodeMap.get(nodeId);
     if (!node) return [];
 
-    const layouted: Node[] = [{ ...node, position: { x, y } }];
+    const layouted: Node[] = [{ ...node, position: { x, y }, style: { width: 180, minHeight: 50 } }];
     const children = childrenMap.get(nodeId) || [];
     const radius = 250 + level * 50;
     const angleStep = children.length > 1 ? (2 * Math.PI) / children.length : 0;
@@ -63,7 +71,16 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
   
   const finalNodes = layout(rootNode.id, 0, 0, 0);
   const finalNodeMap = new Map(finalNodes.map(n => [n.id, n]));
-  const allLayoutedNodes = nodes.map(n => finalNodeMap.get(n.id) || n);
+  
+  // Ensure all nodes from the original list are included and positioned
+  const allLayoutedNodes = nodes.map(n => {
+    const layoutedNode = finalNodeMap.get(n.id);
+    if (layoutedNode) {
+      return layoutedNode;
+    }
+    // If a node was not part of the tree (e.g. disconnected), place it somewhere
+    return { ...n, position: n.position || { x: Math.random() * 400, y: Math.random() * 400 }};
+  });
 
 
   return { nodes: allLayoutedNodes, edges };
@@ -146,7 +163,7 @@ function Home() {
         />
     ),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), []);
+  }), [addNode, deleteNode, updateNodeLabel]);
 
 
   const onNodesChange: OnNodesChange = useCallback(
@@ -258,3 +275,5 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
+
+    
