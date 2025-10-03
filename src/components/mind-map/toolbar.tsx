@@ -63,7 +63,7 @@ export default function Toolbar({
   const isDisabled = !reactFlowInstance || reactFlowInstance.getNodes().length === 0;
 
   return (
-    <div className="absolute top-4 left-4 z-10">
+    <div className="absolute top-2 left-2 z-10">
       <TooltipProvider>
         <div className="grid grid-cols-4 gap-1 rounded-lg bg-card border p-1 shadow-lg">
           
