@@ -23,12 +23,13 @@ export default function AppHeader({ onToggleToolbar, onExportImage, onExportPdf,
          <TooltipProvider>
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" onClick={onToggleToolbar}>
-                الأدوات
+              <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+                {isSidebarOpen ? <PanelRightOpen /> : <PanelLeftOpen />}
+                <span className="sr-only">{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>فتح/إغلاق شريط الأدوات</p>
+              <p>{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
@@ -68,13 +69,12 @@ export default function AppHeader({ onToggleToolbar, onExportImage, onExportPdf,
 
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-                {isSidebarOpen ? <PanelRightOpen /> : <PanelLeftOpen />}
-                <span className="sr-only">{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
+               <Button variant="ghost" onClick={onToggleToolbar}>
+                الأدوات
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</p>
+              <p>فتح/إغلاق شريط الأدوات</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
