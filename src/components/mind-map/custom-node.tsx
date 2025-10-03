@@ -6,7 +6,7 @@ import { Handle, Position, NodeProps } from '@xyflow/react';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2, Pencil } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 
 interface CustomNodeProps extends NodeProps {
     updateNodeLabel: (nodeId: string, label: string) => void;
@@ -18,7 +18,6 @@ interface CustomNodeProps extends NodeProps {
 function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteNode }: CustomNodeProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [label, setLabel] = useState(data.label);
-  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
   const onBlur = useCallback(() => {
     setIsEditing(false);
@@ -35,15 +34,15 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
     [onBlur]
   );
   
-  const handleEditClick = () => {
+  const handleDoubleClick = () => {
     setIsEditing(true);
-    setIsPopoverOpen(false);
   };
 
   return (
     <>
       <Handle type="target" position={Position.Top} isConnectable={isConnectable} />
       <div
+        onDoubleClick={handleDoubleClick}
         className="px-4 py-2 shadow-md rounded-md border-2 border-stone-400 bg-card w-[180px] min-h-[50px] flex items-center justify-center"
       >
         {isEditing ? (
@@ -60,7 +59,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
         )}
       </div>
 
-      <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
+      <Popover>
         <PopoverTrigger asChild>
           <div className="nodrag nopan">
             <Handle
@@ -73,9 +72,6 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
         </PopoverTrigger>
         <PopoverContent className="w-auto p-1" side="bottom">
           <div className="flex items-center gap-1">
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleEditClick}>
-              <Pencil className="h-4 w-4" />
-            </Button>
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => addNode(id)}>
               <Plus className="h-4 w-4" />
             </Button>
