@@ -1,7 +1,7 @@
 
 'use client';
 
-import { FileText, Image as ImageIcon, Expand, X } from 'lucide-react';
+import { Expand, Plus, X } from 'lucide-react';
 import type { ReactFlowInstance } from '@xyflow/react';
 
 import { Button } from '@/components/ui/button';
@@ -11,22 +11,14 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 
 type ToolbarProps = {
   reactFlowInstance: ReactFlowInstance | null;
   onClose: () => void;
+  onAddNode: () => void;
 };
 
-export default function Toolbar({ reactFlowInstance, onClose }: ToolbarProps) {
-
-  const onImageExport = () => {
-    exportAsImage(reactFlowInstance);
-  }
-
-  const onPdfExport = () => {
-    exportAsPdf(reactFlowInstance);
-  }
+export default function Toolbar({ reactFlowInstance, onClose, onAddNode }: ToolbarProps) {
 
   const onFitView = () => {
     reactFlowInstance?.fitView({ duration: 300 });
@@ -54,6 +46,18 @@ export default function Toolbar({ reactFlowInstance, onClose }: ToolbarProps) {
 
           <Tooltip>
             <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={onAddNode}>
+                <Plus className="h-5 w-5" />
+                <span className="sr-only">إضافة عقدة</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="right">
+              <p>إضافة عقدة</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" onClick={onFitView} disabled={isDisabled}>
                 <Expand className="h-5 w-5" />
                 <span className="sr-only">ملائمة الشاشة</span>
@@ -64,31 +68,6 @@ export default function Toolbar({ reactFlowInstance, onClose }: ToolbarProps) {
             </TooltipContent>
           </Tooltip>
 
-          <div className="w-full h-px bg-border my-1"></div>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onImageExport} disabled={isDisabled}>
-                <ImageIcon className="h-5 w-5" />
-                <span className="sr-only">تصدير كـ PNG</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="right">
-              <p>تصدير كـ PNG</p>
-            </TooltipContent>
-          </Tooltip>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onPdfExport} disabled={isDisabled}>
-                <FileText className="h-5 w-5" />
-                <span className="sr-only">تصدير كـ PDF</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="right">
-              <p>تصدير كـ PDF</p>
-            </TooltipContent>
-          </Tooltip>
         </div>
       </TooltipProvider>
     </div>
