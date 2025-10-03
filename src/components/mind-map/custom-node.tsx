@@ -19,6 +19,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
   const nodeColor = data.color || '#ffffff';
   const nodeShape = data.shape || 'rectangle';
   const fontSize = data.fontSize || 14;
+  const rotation = data.rotation || 0;
   
   const textColor = getTextColorForBackground(nodeColor);
 
@@ -30,6 +31,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
     minHeight: style?.minHeight || 'auto',
     height: nodeShape === 'circle' || nodeShape === 'diamond' ? (style?.width || 180) : 'auto',
     fontSize: `${fontSize}px`,
+    transform: `rotate(${rotation}deg)`,
   };
 
   const shapeClasses = {
@@ -126,5 +128,3 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
 }
 
 export default CustomNode;
-
-    

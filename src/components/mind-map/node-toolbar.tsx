@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2, Pencil, Palette, ZoomIn, ZoomOut } from 'lucide-react';
+import { Plus, Trash2, Pencil, Palette, ZoomIn, ZoomOut, RotateCcw, RotateCw } from 'lucide-react';
 import { MouseEvent } from 'react';
 import { useStore } from '@/lib/store';
 
@@ -18,7 +18,7 @@ export default function NodeToolbar({
   currentColor,
 }: NodeToolbarProps) {
     
-  const { addNode, deleteNode, updateNodeColor, updateNodeFontSize } = useStore();
+  const { addNode, deleteNode, updateNodeColor, updateNodeFontSize, updateNodeRotation } = useStore();
   const stopPropagation = (e: MouseEvent) => e.stopPropagation();
 
   return (
@@ -51,6 +51,12 @@ export default function NodeToolbar({
       </Button>
       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateNodeFontSize(nodeId, -2)}>
         <ZoomOut className="h-4 w-4" />
+      </Button>
+      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateNodeRotation(nodeId, -15)}>
+        <RotateCcw className="h-4 w-4" />
+      </Button>
+      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateNodeRotation(nodeId, 15)}>
+        <RotateCw className="h-4 w-4" />
       </Button>
       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => deleteNode(nodeId)}>
         <Trash2 className="h-4 w-4 text-destructive" />

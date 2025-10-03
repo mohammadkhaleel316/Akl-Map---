@@ -100,6 +100,7 @@ type RFState = {
   updateNodeLabel: (nodeId: string, label: string) => void;
   updateNodeColor: (nodeId: string, color: string) => void;
   updateNodeFontSize: (nodeId: string, increment: number) => void;
+  updateNodeRotation: (nodeId: string, increment: number) => void;
   setAllNodesShape: (shape: string) => void;
   setAllEdgesType: (type: 'default' | 'straight' | 'step' | 'smoothstep') => void;
   toggleAllEdgesAnimation: (animated: boolean) => void;
@@ -166,30 +167,41 @@ export const useStore = create<RFState>((set, get) => ({
         }),
     });
   },
-    setAllNodesShape: (shape: string) => {
-        set({
-        nodes: get().nodes.map((node) => ({
-            ...node,
-            data: { ...node.data, shape: shape },
-        })),
-        });
-    },
-    setAllEdgesType: (type) => {
-        set({
-            edges: get().edges.map((edge) => ({
-                ...edge,
-                type: type,
-            })),
-        });
-    },
-    toggleAllEdgesAnimation: (animated) => {
-        set({
-            edges: get().edges.map((edge) => ({
-                ...edge,
-                animated: animated,
-            })),
-        });
-    },
+  updateNodeRotation: (nodeId, increment) => {
+    set({
+      nodes: get().nodes.map((node) => {
+        if (node.id === nodeId) {
+          const currentRotation = node.data.rotation || 0;
+          return { ...node, data: { ...node.data, rotation: currentRotation + increment } };
+        }
+        return node;
+      }),
+    });
+  },
+  setAllNodesShape: (shape: string) => {
+      set({
+      nodes: get().nodes.map((node) => ({
+          ...node,
+          data: { ...node.data, shape: shape },
+      })),
+      });
+  },
+  setAllEdgesType: (type) => {
+      set({
+          edges: get().edges.map((edge) => ({
+              ...edge,
+              type: type,
+          })),
+      });
+  },
+  toggleAllEdgesAnimation: (animated) => {
+      set({
+          edges: get().edges.map((edge) => ({
+              ...edge,
+              animated: animated,
+          })),
+      });
+  },
   addNode: (parentNodeId) => {
     const parentNode = get().nodes.find(node => node.id === parentNodeId);
     if (!parentNode || !parentNode.position) return;
@@ -203,6 +215,7 @@ export const useStore = create<RFState>((set, get) => ({
         color: parentNode.data.color,
         shape: parentNode.data.shape || 'rectangle',
         fontSize: parentNode.data.fontSize || 14,
+        rotation: 0,
       },
       style: { width: parentNode.style?.width || 180, minHeight: 50 },
       position: {
@@ -239,7 +252,7 @@ export const useStore = create<RFState>((set, get) => ({
           ...node,
           type: 'custom',
           style: { width: 180, minHeight: 50 },
-          data: { ...node.data, color: '#ffffff', shape: 'rectangle', fontSize: 14 }
+          data: { ...node.data, color: '#ffffff', shape: 'rectangle', fontSize: 14, rotation: 0 }
         }));
         const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithDefaults, result.edges);
         set({
