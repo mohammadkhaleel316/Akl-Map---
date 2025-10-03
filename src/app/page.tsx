@@ -88,7 +88,7 @@ function Home() {
                )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
-              <div className="absolute inset-0 flex justify-center p-4 pt-20">
+              <div className="absolute inset-0 flex justify-center p-4">
                 <div className="relative w-full max-w-5xl h-full">
                     
                      {/* Feature Cards */}
