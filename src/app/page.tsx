@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/sidebar';
 import NodeToolbar from '@/components/mind-map/node-toolbar';
 import { Button } from '@/components/ui/button';
-import { Wrench } from 'lucide-react';
+import { PanelLeftOpen, PanelRightOpen, Wrench } from 'lucide-react';
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
@@ -46,9 +46,11 @@ function Home() {
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const [selectedNode, setSelectedNode] = useState<Node | null>(null);
   const [isToolbarOpen, setToolbarOpen] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
+
 
   const { toast } = useToast();
-  const { setOpen } = useSidebar();
+  const { open, toggleSidebar } = useSidebar();
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => {
@@ -83,7 +85,7 @@ function Home() {
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
     setIsLoading(true);
-    setOpen(false);
+    toggleSidebar();
     setSelectedNode(null);
     setNodes([]);
     setEdges([]);
@@ -108,19 +110,6 @@ function Home() {
       setIsLoading(false);
     }
   };
-
-  const addNode = () => {
-    const newNodeId = (nodes.length + 1).toString();
-    const newNode: Node = {
-      id: newNodeId,
-      data: { label: 'عقدة جديدة' },
-      position: {
-        x: Math.random() * 500,
-        y: Math.random() * 500,
-      },
-    };
-    setNodes(nds => [...nds, newNode]);
-  };
   
   const deleteNode = (nodeId: string) => {
     setNodes(nds => nds.filter(node => node.id !== nodeId));
@@ -129,13 +118,23 @@ function Home() {
   };
   
   const toggleToolbar = () => setToolbarOpen(prev => !prev);
+  const onToggleLock = () => setIsLocked((prev) => !prev);
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
       <AppHeader
         reactFlowInstance={reactFlowInstance}
         hasNodes={nodes.length > 0}
-      />
+      >
+        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
+          <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
+        </Button>
+        <Button variant="ghost" size="icon" onClick={toggleToolbar}>
+          <Wrench className="h-5 w-5" />
+          <span className="sr-only">إظهار شريط الأدوات</span>
+        </Button>
+      </AppHeader>
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
@@ -152,6 +151,7 @@ function Home() {
                 onEdgesChange={onEdgesChange}
                 onInit={setReactFlowInstance}
                 onPaneClick={() => setSelectedNode(null)}
+                isLocked={isLocked}
               />
               {!isToolbarOpen && (
                 <Button variant="ghost" size="icon" onClick={toggleToolbar} className="absolute top-4 left-4 z-10 bg-card border shadow-lg">
@@ -162,11 +162,12 @@ function Home() {
                {isToolbarOpen && (
                 <Toolbar 
                     reactFlowInstance={reactFlowInstance} 
-                    onAddNode={addNode}
                     onClose={toggleToolbar}
+                    onToggleLock={onToggleLock}
+                    isLocked={isLocked}
                 />
                )}
-               {selectedNode && (
+               {selectedNode && !isLocked && (
                 <NodeToolbar
                   node={selectedNode}
                   onDelete={() => deleteNode(selectedNode.id)}

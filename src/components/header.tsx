@@ -1,19 +1,17 @@
-import { FileText, Image as ImageIcon, PanelLeftOpen, PanelRightOpen, Wrench } from "lucide-react";
+import { FileText, Image as ImageIcon } from "lucide-react";
 import Logo from "./logo";
-import { useSidebar } from "./ui/sidebar";
-import { Button } from "./ui/button";
 import type { ReactFlowInstance } from "@xyflow/react";
 import { exportAsImage, exportAsPdf } from "@/lib/mindmap-export";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
+import { Button } from "./ui/button";
 
 type AppHeaderProps = {
   reactFlowInstance: ReactFlowInstance | null;
   hasNodes: boolean;
+  children?: React.ReactNode;
 };
 
-export default function AppHeader({ reactFlowInstance, hasNodes }: AppHeaderProps) {
-  const { open, toggleSidebar } = useSidebar();
-
+export default function AppHeader({ reactFlowInstance, hasNodes, children }: AppHeaderProps) {
   const onImageExport = () => {
     exportAsImage(reactFlowInstance);
   };
@@ -24,11 +22,8 @@ export default function AppHeader({ reactFlowInstance, hasNodes }: AppHeaderProp
   
   return (
     <header className="grid grid-cols-3 h-16 items-center border-b px-4 shrink-0">
-      <div className="flex items-center justify-start">
-        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
-          <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
-        </Button>
+      <div className="flex items-center justify-start gap-2">
+        {children}
       </div>
       <div className="flex items-center justify-center gap-3">
         <Logo className="h-8 w-8 text-primary" />
