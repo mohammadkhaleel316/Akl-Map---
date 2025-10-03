@@ -59,7 +59,7 @@ function CustomNode({ id, data, isConnectable }: NodeProps) {
               type="source"
               position={Position.Bottom}
               isConnectable={isConnectable}
-              className="!w-4 !h-4 !bg-primary cursor-pointer hover:!bg-accent"
+              className="!w-3 !h-3 !bg-black cursor-pointer hover:!bg-gray-700"
             />
           </div>
         </PopoverTrigger>
