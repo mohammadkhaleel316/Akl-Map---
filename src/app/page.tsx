@@ -21,12 +21,6 @@ import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
-  // If AI provided positions, use them, but ensure they are not all at (0,0)
-  const hasAIPositions = nodes.every(node => node.position) && nodes.some(n => n.position.x !== 0 || n.position.y !== 0);
-  if (hasAIPositions) {
-    return { nodes, edges };
-  }
-  
   if (nodes.length === 0) return { nodes: [], edges: [] };
 
   const nodeMap = new Map(nodes.map(n => [n.id, n]));
@@ -42,11 +36,12 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
   const roots = nodes.filter(n => !parentMap.has(n.id));
   const rootNode = roots.length > 0 ? roots[0] : nodes[0]; // Fallback to first node if no clear root
 
-  const processedNodes = new Set<string>();
   const layoutedNodes: Node[] = [];
-  
-  const layout = (nodeId: string, x: number, y: number) => {
+  const processedNodes = new Set<string>();
+
+  const layout = (nodeId: string, x: number, y: number, level = 0) => {
     if (processedNodes.has(nodeId)) return;
+
     const node = nodeMap.get(nodeId);
     if (!node) return;
 
@@ -56,30 +51,30 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     const children = childrenMap.get(nodeId) || [];
     const totalChildren = children.length;
     
-    const xOffset = x + 250; // Horizontal spacing
-    let yOffset = y - ((totalChildren - 1) * 120) / 2; // Start y for vertical centering
-    
-    children.forEach((childId) => {
-      layout(childId, xOffset, yOffset);
-      yOffset += 120; // Vertical spacing
+    // Simple vertical tree layout
+    const xOffset = x + 250; 
+    let yStart = y - ((totalChildren - 1) * 100) / 2;
+
+    children.forEach((childId, index) => {
+        const childY = yStart + (index * 100);
+        layout(childId, xOffset, childY, level + 1);
     });
   };
-  
+
   layout(rootNode.id, 0, 0);
 
-  // Position any disconnected nodes not part of the main tree
   nodes.forEach(node => {
       if (!processedNodes.has(node.id)) {
           layoutedNodes.push({
               ...node,
-              position: { x: Math.random() * 400 - 200, y: Math.random() * 400 - 200 }
+              position: { x: Math.random() * 200, y: Math.random() * 200 }
           });
       }
   });
 
-
   return { nodes: layoutedNodes, edges };
 };
+
 
 function Home() {
   const [nodes, setNodes] = useState<Node[]>([]);
@@ -88,6 +83,8 @@ function Home() {
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const [isToolbarOpen, setToolbarOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
+  const [backgroundColor, setBackgroundColor] = useState<string>('#f0f8ff');
+
 
   const { toast } = useToast();
 
@@ -187,6 +184,7 @@ function Home() {
   
   const toggleToolbar = () => setToolbarOpen(prev => !prev);
   const onToggleLock = () => setIsLocked((prev) => !prev);
+  const handleBackgroundColorChange = (color: string) => setBackgroundColor(color);
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
@@ -214,6 +212,7 @@ function Home() {
                 onInit={setReactFlowInstance}
                 isLocked={isLocked}
                 nodeTypes={nodeTypes}
+                backgroundColor={backgroundColor}
               />
                {isToolbarOpen && (
                 <Toolbar 
@@ -221,6 +220,8 @@ function Home() {
                     onClose={toggleToolbar}
                     onToggleLock={onToggleLock}
                     isLocked={isLocked}
+                    onBackgroundColorChange={handleBackgroundColorChange}
+                    backgroundColor={backgroundColor}
                 />
                )}
             </ReactFlowProvider>

@@ -40,7 +40,9 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
 
   const handleBlur = () => {
     setIsEditing(false);
-    updateNodeLabel(id, label);
+    if (label.trim() !== data.label) {
+        updateNodeLabel(id, label);
+    }
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -66,7 +68,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
     <>
       <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="!bg-stone-400" />
       <div
-        className="px-4 py-2 shadow-md rounded-md border-2 border-stone-400 bg-card w-full h-full flex items-center justify-center text-center"
+        className="px-4 py-2 shadow-md rounded-md border-2 border-stone-400 bg-card w-full h-full flex items-center justify-center text-center nodrag"
       >
         {isEditing ? (
           <Textarea

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Expand, Lock, Unlock, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { Expand, Lock, Palette, Unlock, X, ZoomIn, ZoomOut } from 'lucide-react';
 import type { ReactFlowInstance } from '@xyflow/react';
 
 import { Button } from '@/components/ui/button';
@@ -17,9 +17,18 @@ type ToolbarProps = {
   onClose: () => void;
   onToggleLock: () => void;
   isLocked: boolean;
+  onBackgroundColorChange: (color: string) => void;
+  backgroundColor: string;
 };
 
-export default function Toolbar({ reactFlowInstance, onClose, onToggleLock, isLocked }: ToolbarProps) {
+export default function Toolbar({ 
+    reactFlowInstance, 
+    onClose, 
+    onToggleLock, 
+    isLocked, 
+    onBackgroundColorChange,
+    backgroundColor
+}: ToolbarProps) {
 
   const onFitView = () => {
     reactFlowInstance?.fitView({ duration: 300 });
@@ -101,6 +110,27 @@ export default function Toolbar({ reactFlowInstance, onClose, onToggleLock, isLo
             </TooltipContent>
           </Tooltip>
 
+          <div className="w-full h-px bg-border my-1"></div>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="relative">
+                <label htmlFor="bg-color-picker" className="cursor-pointer">
+                  <Palette className="h-5 w-5" />
+                  <input
+                    id="bg-color-picker"
+                    type="color"
+                    value={backgroundColor}
+                    onChange={(e) => onBackgroundColorChange(e.target.value)}
+                    className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
+                  />
+                </label>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent side="right">
+              <p>لون الخلفية</p>
+            </TooltipContent>
+          </Tooltip>
         </div>
       </TooltipProvider>
     </div>

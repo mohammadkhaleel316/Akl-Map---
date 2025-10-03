@@ -24,6 +24,7 @@ type MindMapCanvasProps = {
   onPaneClick?: () => void;
   isLocked: boolean;
   nodeTypes?: NodeTypes;
+  backgroundColor: string;
 };
 
 export default function MindMapCanvas({
@@ -35,6 +36,7 @@ export default function MindMapCanvas({
   onPaneClick,
   isLocked,
   nodeTypes,
+  backgroundColor,
 }: MindMapCanvasProps) {
 
   return (
@@ -47,7 +49,7 @@ export default function MindMapCanvas({
       onPaneClick={onPaneClick}
       fitView
       fitViewOptions={{ padding: 0.2 }}
-      className="bg-background"
+      style={{ backgroundColor }}
       proOptions={{ hideAttribution: true }}
       nodeOrigin={[0.5, 0.5]}
       nodesDraggable={!isLocked}
