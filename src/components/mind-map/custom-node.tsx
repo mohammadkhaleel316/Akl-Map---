@@ -61,7 +61,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
     <>
       <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="!bg-stone-400" />
       <div
-        className="px-4 py-2 shadow-md rounded-md border-2 border-stone-400 bg-card w-[180px] min-h-[50px] flex items-center justify-center text-center"
+        className="px-4 py-2 shadow-md rounded-md border-2 border-stone-400 bg-card w-full h-full flex items-center justify-center text-center"
         onDoubleClick={handleDoubleClick}
       >
         {isEditing ? (
@@ -72,22 +72,23 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
             className="nodrag w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
+            autoFocus
           />
         ) : (
-          <div className="nodrag">{label}</div>
+          <div className="w-full h-full">{label}</div>
         )}
       </div>
 
       <Popover>
         <PopoverTrigger asChild>
-          <button className="nodrag nopan absolute -bottom-[7px] left-1/2 -translate-x-1/2 w-4 h-4 flex items-center justify-center cursor-pointer">
+          <div className="nodrag nopan absolute -bottom-[7px] left-1/2 -translate-x-1/2 w-4 h-4 flex items-center justify-center cursor-pointer">
             <Handle
               type="source"
               position={Position.Bottom}
               isConnectable={isConnectable}
               className="!w-3 !h-3 !bg-black hover:!bg-gray-700 !relative !transform-none !top-auto !left-auto"
             />
-          </button>
+          </div>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-1" side="bottom">
           <div className="flex items-center gap-1">

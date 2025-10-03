@@ -21,83 +21,66 @@ import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
-  // If AI provided positions, use them.
-  if (nodes.every(node => node.position && (node.position.x !== 0 || node.position.y !== 0))) {
+  // If AI provided positions, use them, but ensure they are not all at (0,0)
+  const hasAIPositions = nodes.every(node => node.position) && nodes.some(n => n.position.x !== 0 || n.position.y !== 0);
+  if (hasAIPositions) {
     return { nodes, edges };
   }
-
-  // Fallback to auto-layout if no positions from AI
+  
   if (nodes.length === 0) return { nodes: [], edges: [] };
 
   const nodeMap = new Map(nodes.map(n => [n.id, n]));
   const childrenMap = new Map<string, string[]>();
   const parentMap = new Map<string, string>();
+
   edges.forEach(edge => {
     if (!childrenMap.has(edge.source)) childrenMap.set(edge.source, []);
     childrenMap.get(edge.source)!.push(edge.target);
     parentMap.set(edge.target, edge.source);
   });
   
-  let rootNode = nodes.find(n => !parentMap.has(n.id));
+  const roots = nodes.filter(n => !parentMap.has(n.id));
+  const rootNode = roots.length > 0 ? roots[0] : nodes[0]; // Fallback to first node if no clear root
+
+  const processedNodes = new Set<string>();
+  const layoutedNodes: Node[] = [];
   
-  // If no clear root, pick the first node as a fallback
-  if (!rootNode && nodes.length > 0) {
-      rootNode = nodes[0];
-  }
-
-  if (!rootNode) { // If still no root, use grid layout
-      const { nodes: layoutedNodes } = getGridLayout(nodes);
-      return { nodes: layoutedNodes, edges };
-  }
-
-  const layout = (nodeId: string, x: number, y: number, level: number): Node[] => {
+  const layout = (nodeId: string, x: number, y: number, level: number, parentIndex: number = 0) => {
+    if (processedNodes.has(nodeId)) return;
     const node = nodeMap.get(nodeId);
-    if (!node) return [];
+    if (!node) return;
 
-    const layouted: Node[] = [{ ...node, position: { x, y }, style: { width: 180, minHeight: 50 } }];
+    processedNodes.add(nodeId);
+    layoutedNodes.push({ ...node, position: { x, y } });
+
     const children = childrenMap.get(nodeId) || [];
-    const radius = 250 + level * 50;
-    const angleStep = children.length > 1 ? (2 * Math.PI) / children.length : 0;
-
+    const totalChildren = children.length;
+    
+    // Vertical layout for children
+    const xOffset = x + 250; 
+    let yOffset = y - ((totalChildren - 1) * 100) / 2;
+    
     children.forEach((childId, i) => {
-      const angle = angleStep * i - Math.PI / 2; // Start from top
-      const childX = x + radius * Math.cos(angle);
-      const childY = y + radius * Math.sin(angle);
-      layouted.push(...layout(childId, childX, childY, level + 1));
+      layout(childId, xOffset, yOffset, level + 1, i);
+      yOffset += 120; // Vertical spacing
     });
-
-    return layouted;
   };
   
-  const finalNodes = layout(rootNode.id, 0, 0, 0);
-  const finalNodeMap = new Map(finalNodes.map(n => [n.id, n]));
-  
-  // Ensure all nodes from the original list are included and positioned
-  const allLayoutedNodes = nodes.map(n => {
-    const layoutedNode = finalNodeMap.get(n.id);
-    if (layoutedNode) {
-      return layoutedNode;
-    }
-    // If a node was not part of the tree (e.g. disconnected), place it somewhere
-    return { ...n, position: n.position || { x: Math.random() * 400, y: Math.random() * 400 }};
+  layout(rootNode.id, 0, 0, 0);
+
+  // Position any disconnected nodes not part of the main tree
+  nodes.forEach(node => {
+      if (!processedNodes.has(node.id)) {
+          layoutedNodes.push({
+              ...node,
+              position: { x: Math.random() * 400 - 200, y: Math.random() * 400 - 200 }
+          });
+      }
   });
 
 
-  return { nodes: allLayoutedNodes, edges };
+  return { nodes: layoutedNodes, edges };
 };
-
-const getGridLayout = (nodes: Node[]) => {
-    const nodeWidth = 180;
-    const nodeHeight = 50;
-    const nodesWithPositions = nodes.map((node, i) => ({
-      ...node,
-      position: {
-        x: (i % 5) * (nodeWidth + 60),
-        y: Math.floor(i / 5) * (nodeHeight + 60)
-      },
-    }));
-    return { nodes: nodesWithPositions };
-}
 
 function Home() {
   const [nodes, setNodes] = useState<Node[]>([]);
@@ -138,7 +121,7 @@ function Home() {
       },
       position: {
         x: parentNode.position.x,
-        y: parentNode.position.y + 100, 
+        y: parentNode.position.y + 120, 
       },
     };
   
@@ -163,7 +146,7 @@ function Home() {
         />
     ),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [addNode, deleteNode, updateNodeLabel]);
+  }), []);
 
 
   const onNodesChange: OnNodesChange = useCallback(
@@ -184,7 +167,7 @@ function Home() {
     try {
       const result = await generateMindMapFromInput(data);
       if (result.nodes && result.edges) {
-        const nodesWithTypes = result.nodes.map(node => ({ ...node, type: 'custom' }));
+        const nodesWithTypes = result.nodes.map(node => ({ ...node, type: 'custom', style: { width: 180, minHeight: 50 } }));
         const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithTypes, result.edges);
         setNodes(layoutedNodes);
         setEdges(layoutedEdges.map(edge => ({ ...edge, animated: true })));
