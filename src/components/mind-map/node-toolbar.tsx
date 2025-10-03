@@ -18,18 +18,18 @@ type NodeToolbarProps = {
 };
 
 export default function NodeToolbar({ node, onDelete, onAdd }: NodeToolbarProps) {
+  // We need position, width, and height to calculate the correct position.
   if (!node.position || !node.width || !node.height) {
     return null;
   }
   
   const style = {
     position: 'absolute',
-    // We use translate to center the toolbar and move it above the node.
-    // -50% on X to center it horizontally.
-    // -100% on Y to place it right above the node.
+    // Center the toolbar horizontally and place it above the node.
     transform: `translate(-50%, -100%)`, 
-    // We add a fixed margin of 10px above the node.
+    // Calculate the top position: node's Y-center, minus half its height, minus a 10px margin.
     top: `${node.position.y - node.height / 2 - 10}px`, 
+    // Align with the node's X-center. The transform will handle the centering.
     left: `${node.position.x}px`,
     zIndex: 10,
   };
