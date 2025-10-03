@@ -1,5 +1,7 @@
 
-import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown, ArrowLeft } from "lucide-react";
+'use client';
+import { useState, useEffect } from "react";
+import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
@@ -13,6 +15,15 @@ type AppHeaderProps = {
 
 export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
   const { open, toggleSidebar } = useSidebar();
+  const [isPulsing, setIsPulsing] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsPulsing(false);
+    }, 5000); // Stop pulsing after 5 seconds
+
+    return () => clearTimeout(timer);
+  }, []);
   
   return (
     <header className="flex h-16 items-center justify-between border-b px-4 shrink-0 z-20 bg-background/80 backdrop-blur-sm">
@@ -20,7 +31,14 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
          <TooltipProvider>
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                onClick={toggleSidebar}
+                className={cn(
+                    isPulsing && !open && 'animate-pulse bg-primary/20 ring-2 ring-primary/50'
+                )}
+               >
                 {open ? <PanelRightOpen /> : <PanelLeftOpen />}
                 <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
               </Button>
@@ -30,11 +48,6 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
-        {!open && (
-            <div className="relative animate-pulse">
-                <ArrowLeft className="h-6 w-6 text-primary animate-bounce-horizontal"/>
-            </div>
-        )}
       </div>
       
       <div className="flex items-center justify-center flex-1 min-w-0">
