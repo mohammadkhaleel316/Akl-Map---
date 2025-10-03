@@ -43,6 +43,7 @@ function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const [selectedNode, setSelectedNode] = useState<Node | null>(null);
+  const [isToolbarOpen, setToolbarOpen] = useState(false);
 
   const { toast } = useToast();
   const { setOpen } = useSidebar();
@@ -124,10 +125,12 @@ function Home() {
     setEdges(eds => eds.filter(edge => edge.source !== nodeId && edge.target !== nodeId));
     setSelectedNode(null);
   };
+  
+  const toggleToolbar = () => setToolbarOpen(prev => !prev);
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
-      <AppHeader />
+      <AppHeader onToggleToolbar={toggleToolbar} />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
@@ -145,10 +148,13 @@ function Home() {
                 onInit={setReactFlowInstance}
                 onPaneClick={() => setSelectedNode(null)}
               />
-               <Toolbar 
-                  reactFlowInstance={reactFlowInstance} 
-                  onAddNode={addNode}
-               />
+               {isToolbarOpen && (
+                <Toolbar 
+                    reactFlowInstance={reactFlowInstance} 
+                    onAddNode={addNode}
+                    onClose={toggleToolbar}
+                />
+               )}
                {selectedNode && (
                 <NodeToolbar
                   node={selectedNode}

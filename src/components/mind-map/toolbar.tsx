@@ -1,9 +1,8 @@
 
 'use client';
 
-import { FileText, Image as ImageIcon, Plus, Expand, Wrench } from 'lucide-react';
+import { FileText, Image as ImageIcon, Expand, X } from 'lucide-react';
 import type { ReactFlowInstance } from '@xyflow/react';
-import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -16,11 +15,10 @@ import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 
 type ToolbarProps = {
   reactFlowInstance: ReactFlowInstance | null;
-  onAddNode: () => void;
+  onClose: () => void;
 };
 
-export default function Toolbar({ reactFlowInstance, onAddNode }: ToolbarProps) {
-  const [isMenuOpen, setMenuOpen] = useState(false);
+export default function Toolbar({ reactFlowInstance, onClose }: ToolbarProps) {
 
   const onImageExport = () => {
     exportAsImage(reactFlowInstance);
@@ -37,21 +35,23 @@ export default function Toolbar({ reactFlowInstance, onAddNode }: ToolbarProps) 
   const isDisabled = !reactFlowInstance || reactFlowInstance.getNodes().length === 0;
 
   return (
-    <div className="absolute top-4 right-4 z-10">
+    <div className="absolute top-4 left-4 z-10">
       <TooltipProvider>
-        <div className="flex items-center gap-2 rounded-lg bg-card border p-2 shadow-lg">
+        <div className="flex flex-col items-center gap-2 rounded-lg bg-card border p-2 shadow-lg">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onAddNode}>
-                <Plus className="h-5 w-5" />
-                <span className="sr-only">إضافة عقدة</span>
+              <Button variant="ghost" size="icon" onClick={onClose}>
+                <X className="h-5 w-5" />
+                <span className="sr-only">إغلاق</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
-              <p>إضافة عقدة</p>
+            <TooltipContent side="right">
+              <p>إغلاق</p>
             </TooltipContent>
           </Tooltip>
-          
+
+          <div className="w-full h-px bg-border my-1"></div>
+
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" onClick={onFitView} disabled={isDisabled}>
@@ -59,12 +59,12 @@ export default function Toolbar({ reactFlowInstance, onAddNode }: ToolbarProps) 
                 <span className="sr-only">ملائمة الشاشة</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent side="right">
               <p>ملائمة الشاشة</p>
             </TooltipContent>
           </Tooltip>
 
-          <div className="w-px h-6 bg-border mx-1"></div>
+          <div className="w-full h-px bg-border my-1"></div>
 
           <Tooltip>
             <TooltipTrigger asChild>
@@ -73,7 +73,7 @@ export default function Toolbar({ reactFlowInstance, onAddNode }: ToolbarProps) 
                 <span className="sr-only">تصدير كـ PNG</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent side="right">
               <p>تصدير كـ PNG</p>
             </TooltipContent>
           </Tooltip>
@@ -85,7 +85,7 @@ export default function Toolbar({ reactFlowInstance, onAddNode }: ToolbarProps) 
                 <span className="sr-only">تصدير كـ PDF</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent side="right">
               <p>تصدير كـ PDF</p>
             </TooltipContent>
           </Tooltip>
