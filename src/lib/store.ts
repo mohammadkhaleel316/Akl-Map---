@@ -99,7 +99,6 @@ type RFState = {
   onEdgesChange: OnEdgesChange;
   updateNodeLabel: (nodeId: string, label: string) => void;
   updateNodeColor: (nodeId: string, color: string) => void;
-  updateNodeSize: (nodeId: string, increment: number) => void;
   updateNodeFontSize: (nodeId: string, increment: number) => void;
   setAllNodesShape: (shape: string) => void;
   setAllEdgesType: (type: 'default' | 'straight' | 'step' | 'smoothstep') => void;
@@ -150,22 +149,6 @@ export const useStore = create<RFState>((set, get) => ({
       nodes: get().nodes.map((node) => {
         if (node.id === nodeId) {
           return { ...node, data: { ...node.data, color } };
-        }
-        return node;
-      }),
-    });
-  },
-  updateNodeSize: (nodeId, increment) => {
-    set({
-      nodes: get().nodes.map((node) => {
-        if (node.id === nodeId) {
-          const currentWidth = typeof node.style?.width === 'number' ? node.style.width : 180;
-          const newWidth = Math.max(100, currentWidth + increment);
-          
-          return {
-            ...node,
-            style: { ...node.style, width: newWidth },
-          };
         }
         return node;
       }),
@@ -274,5 +257,3 @@ export const useStore = create<RFState>((set, get) => ({
     }
   },
 }));
-
-    
