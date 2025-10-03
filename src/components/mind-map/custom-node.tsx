@@ -38,7 +38,10 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
   
   const handleEditClick = () => {
     setIsPopoverOpen(false);
-    setIsEditing(true);
+    // Use a timeout to ensure the popover closes before entering editing mode
+    setTimeout(() => {
+      setIsEditing(true);
+    }, 0);
   };
   
   const handleAddClick = () => {
