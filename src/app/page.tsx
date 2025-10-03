@@ -43,17 +43,18 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     if (!node || processedNodes.has(nodeId)) return;
 
     processedNodes.add(nodeId);
-    layoutedNodes.push({ ...node, position: { x, y }, style: { ...node.style, opacity: 1 } });
+    layoutedNodes.push({ ...node, position: { x, y } });
 
     const children = childrenMap.get(nodeId) || [];
     const totalChildren = children.length;
     
     // Simple vertical tree layout
-    const xOffset = x + 250; 
-    let yStart = y - ((totalChildren - 1) * 100) / 2;
+    const xOffset = x + 250;
+    const ySpacing = 100;
+    let yStart = y - ((totalChildren - 1) * ySpacing) / 2;
 
     children.forEach((childId, index) => {
-        const childY = yStart + (index * 100);
+        const childY = yStart + (index * ySpacing);
         layout(childId, xOffset, childY);
     });
   };
@@ -64,11 +65,9 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
   
   nodes.forEach(node => {
       if (!processedNodes.has(node.id)) {
-           // Position orphan nodes somewhere
            layoutedNodes.push({
               ...node,
               position: { x: Math.random() * 400 - 200, y: Math.random() * 400 - 200 },
-              style: { ...node.style, opacity: 1 }
           });
       }
   });
@@ -100,6 +99,28 @@ function Home() {
       })
     );
   }, []);
+
+  const updateNodeColor = useCallback((nodeId: string, color: string) => {
+    setNodes((nds) =>
+      nds.map((node) => {
+        if (node.id === nodeId) {
+          return { ...node, data: { ...node.data, color } };
+        }
+        return node;
+      })
+    );
+  }, []);
+  
+  const updateNodeSize = useCallback((nodeId: string, width: number) => {
+    setNodes((nds) =>
+      nds.map((node) => {
+        if (node.id === nodeId) {
+          return { ...node, style: { ...node.style, width } };
+        }
+        return node;
+      })
+    );
+  }, []);
   
   const deleteNode = useCallback((nodeId: string) => {
     setNodes(nds => nds.filter(node => node.id !== nodeId));
@@ -117,6 +138,7 @@ function Home() {
       data: { 
         label: 'عقدة جديدة',
       },
+      style: { width: parentNode.style?.width || 180 },
       position: {
         x: parentNode.position.x,
         y: parentNode.position.y + 120, 
@@ -141,10 +163,11 @@ function Home() {
             updateNodeLabel={updateNodeLabel}
             addNode={addNode}
             deleteNode={deleteNode}
-            backgroundColor={backgroundColor}
+            updateNodeColor={updateNodeColor}
+            updateNodeSize={updateNodeSize}
         />
     ),
-  }), [addNode, deleteNode, updateNodeLabel, backgroundColor]);
+  }), [addNode, deleteNode, updateNodeLabel, updateNodeColor, updateNodeSize]);
 
 
   const onNodesChange: OnNodesChange = useCallback(
@@ -168,8 +191,13 @@ function Home() {
     try {
       const result = await generateMindMapFromInput(data);
       if (result.nodes && result.edges) {
-        const nodesWithTypes = result.nodes.map(node => ({ ...node, type: 'custom', style: { width: 180, minHeight: 50, opacity: 0 } }));
-        const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithTypes, result.edges);
+        const nodesWithDefaults = result.nodes.map(node => ({ 
+            ...node, 
+            type: 'custom', 
+            style: { width: 180, minHeight: 50 },
+            data: { ...node.data, color: '#ffffff' }
+        }));
+        const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithDefaults, result.edges);
         setNodes(layoutedNodes);
         setEdges(layoutedEdges.map(edge => ({ ...edge, animated: true })));
       } else {
@@ -265,5 +293,3 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
-
-    

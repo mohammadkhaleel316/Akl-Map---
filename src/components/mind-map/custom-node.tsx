@@ -6,30 +6,31 @@ import { Handle, Position, NodeProps } from '@xyflow/react';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2, Pencil } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Plus, Trash2, Pencil, Palette, Minus } from 'lucide-react';
 import { getTextColorForBackground } from '@/lib/color-utils';
 
 interface CustomNodeProps extends NodeProps {
     updateNodeLabel: (nodeId: string, label: string) => void;
     addNode: (parentNodeId: string) => void;
     deleteNode: (nodeId: string) => void;
-    backgroundColor: string;
+    updateNodeColor: (nodeId: string, color: string) => void;
+    updateNodeSize: (nodeId: string, width: number) => void;
 }
 
-function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteNode, backgroundColor }: CustomNodeProps) {
+function CustomNode({ id, data, style, isConnectable, updateNodeLabel, addNode, deleteNode, updateNodeColor, updateNodeSize }: CustomNodeProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [label, setLabel] = useState(data.label);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   
-  const textColor = getTextColorForBackground(backgroundColor);
-  const nodeBgColor = textColor === 'white' ? 'rgba(0, 0, 0, 0.4)' : 'rgba(255, 255, 255, 0.7)';
+  const nodeColor = data.color || '#ffffff';
+  const textColor = getTextColorForBackground(nodeColor);
 
   const nodeStyles = {
-    backgroundColor: nodeBgColor,
+    backgroundColor: nodeColor,
     color: textColor,
-    borderColor: backgroundColor,
+    borderColor: textColor === 'white' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.5)',
+    width: style?.width || 180,
   };
   const textAreaStyle = {
     color: textColor,
@@ -67,6 +68,12 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
       }
   };
 
+  const handleSizeChange = (increment: number) => {
+    const currentWidth = (style?.width as number) || 180;
+    const newWidth = Math.max(100, currentWidth + increment); // min width 100
+    updateNodeSize(id, newWidth);
+  };
+
   useEffect(() => {
     setLabel(data.label);
   }, [data.label]);
@@ -84,7 +91,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
       <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="!bg-stone-400" />
       <div
         style={nodeStyles}
-        className="px-4 py-2 shadow-md rounded-md border-2 w-full h-full flex items-center justify-center text-center backdrop-blur-sm"
+        className="nodrag px-4 py-2 shadow-md rounded-md border-2 w-full h-full flex items-center justify-center text-center transition-all"
       >
         {isEditing ? (
           <Textarea
@@ -93,12 +100,12 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
             onChange={(e) => setLabel(e.target.value)}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
-            className="nodrag w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
+            className="w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
             autoFocus
             style={textAreaStyle}
           />
         ) : (
-          <div className="w-full h-full">{label}</div>
+          <div className="w-full h-full cursor-grab">{label}</div>
         )}
       </div>
 
@@ -120,6 +127,24 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
             </Button>
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleAddClick}>
               <Plus className="h-4 w-4" />
+            </Button>
+             <div className="relative">
+                <label htmlFor={`color-picker-${id}`} className="cursor-pointer h-8 w-8 flex items-center justify-center hover:bg-accent rounded-md">
+                    <Palette className="h-4 w-4" />
+                </label>
+                <input
+                    id={`color-picker-${id}`}
+                    type="color"
+                    defaultValue={nodeColor}
+                    onChange={(e) => updateNodeColor(id, e.target.value)}
+                    className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
+                />
+            </div>
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleSizeChange(20)}>
+              <Plus className="h-4 w-4" />
+            </Button>
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleSizeChange(-20)}>
+              <Minus className="h-4 w-4" />
             </Button>
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleDeleteClick}>
               <Trash2 className="h-4 w-4 text-destructive" />
