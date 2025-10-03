@@ -103,7 +103,7 @@ export default function Home() {
       <div className="flex flex-col h-screen w-screen bg-background text-foreground">
         <AppHeader />
         <main className="flex flex-1 overflow-hidden">
-          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="icon">
+          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
               <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
             </SidebarContent>
