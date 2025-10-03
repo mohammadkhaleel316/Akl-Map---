@@ -19,7 +19,6 @@ import {
 import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 
-
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.length === 0) return { nodes: [], edges: [] };
 
@@ -46,7 +45,7 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     if (!node) return;
 
     processedNodes.add(nodeId);
-    layoutedNodes.push({ ...node, position: { x, y } });
+    layoutedNodes.push({ ...node, position: { x, y }, style: { ...node.style, opacity: 1 } });
 
     const children = childrenMap.get(nodeId) || [];
     const totalChildren = children.length;
@@ -63,14 +62,17 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
 
   layout(rootNode.id, 0, 0);
 
+  // Layout any remaining orphan nodes
   nodes.forEach(node => {
       if (!processedNodes.has(node.id)) {
-          layoutedNodes.push({
+           layoutedNodes.push({
               ...node,
-              position: { x: Math.random() * 200, y: Math.random() * 200 }
+              position: { x: Math.random() * 200 - 100, y: Math.random() * 200 - 100 },
+              style: { ...node.style, opacity: 1 }
           });
       }
   });
+
 
   return { nodes: layoutedNodes, edges };
 };
@@ -163,7 +165,7 @@ function Home() {
     try {
       const result = await generateMindMapFromInput(data);
       if (result.nodes && result.edges) {
-        const nodesWithTypes = result.nodes.map(node => ({ ...node, type: 'custom', style: { width: 180, minHeight: 50 } }));
+        const nodesWithTypes = result.nodes.map(node => ({ ...node, type: 'custom', style: { width: 180, minHeight: 50, opacity: 0 } }));
         const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithTypes, result.edges);
         setNodes(layoutedNodes);
         setEdges(layoutedEdges.map(edge => ({ ...edge, animated: true })));
@@ -258,5 +260,3 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
-
-    
