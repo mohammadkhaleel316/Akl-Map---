@@ -27,19 +27,23 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
     borderColor: selected ? 'hsl(var(--primary))' : (textColor === 'white' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.5)'),
     width: style?.width || 180,
     minHeight: style?.minHeight || 'auto',
-    height: nodeShape === 'rectangle' ? (style?.minHeight || 'auto') : (style?.width || 180),
+    height: nodeShape === 'circle' || nodeShape === 'diamond' ? (style?.width || 180) : 'auto',
   };
 
   const shapeClasses = {
       rectangle: 'rounded-md',
       circle: 'rounded-full',
       diamond: 'transform rotate-45 scale-[0.707]',
+      pill: 'rounded-full',
+      parallelogram: 'transform -skew-x-12',
   }
 
   const innerShapeClasses = {
       rectangle: '',
       circle: '',
       diamond: 'transform -rotate-45 scale-[1.414]',
+      pill: '',
+      parallelogram: 'transform skew-x-12',
   }
 
   const textAreaStyle = {
@@ -84,7 +88,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
         className={cn(
             "p-2 shadow-md border-2 flex items-center justify-center text-center transition-all",
             shapeClasses[nodeShape as keyof typeof shapeClasses],
-            nodeShape !== 'rectangle' && 'aspect-square'
+            (nodeShape === 'circle' || nodeShape === 'diamond') && 'aspect-square'
         )}
         onDoubleClick={handleDoubleClick}
       >

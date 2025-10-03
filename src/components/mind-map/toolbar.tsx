@@ -133,6 +133,8 @@ export default function Toolbar({
               <DropdownMenuItem onClick={() => setAllNodesShape('rectangle')}>مستطيل</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllNodesShape('circle')}>دائرة</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllNodesShape('diamond')}>معين</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setAllNodesShape('pill')}>كبسولة</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setAllNodesShape('parallelogram')}>متوازي أضلاع</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
