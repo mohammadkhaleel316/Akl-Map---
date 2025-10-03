@@ -1,7 +1,7 @@
 
 'use client';
 
-import type { Edge, Node, OnEdgesChange, OnNodesChange, ReactFlowInstance, NodeChange, EdgeChange } from '@xyflow/react';
+import type { Edge, Node, OnEdgesChange, OnNodesChange, ReactFlowInstance, EdgeChange } from '@xyflow/react';
 import { applyEdgeChanges, applyNodeChanges, ReactFlowProvider } from '@xyflow/react';
 import { useCallback, useState, useMemo } from 'react';
 import { generateMindMapFromInput } from '@/ai/flows/generate-mind-map-from-input';
@@ -33,16 +33,14 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
   });
   
   const roots = nodes.filter(n => !parentMap.has(n.id));
-  const rootNode = roots.length > 0 ? roots[0] : nodes[0]; // Fallback to first node if no clear root
+  const rootNode = roots.length > 0 ? roots[0] : nodes[0]; 
 
   const layoutedNodes: Node[] = [];
   const processedNodes = new Set<string>();
 
-  const layout = (nodeId: string, x: number, y: number, level = 0) => {
-    if (processedNodes.has(nodeId)) return;
-
+  const layout = (nodeId: string, x: number, y: number) => {
     const node = nodeMap.get(nodeId);
-    if (!node) return;
+    if (!node || processedNodes.has(nodeId)) return;
 
     processedNodes.add(nodeId);
     layoutedNodes.push({ ...node, position: { x, y }, style: { ...node.style, opacity: 1 } });
@@ -56,18 +54,18 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
 
     children.forEach((childId, index) => {
         const childY = yStart + (index * 100);
-        layout(childId, xOffset, childY, level + 1);
+        layout(childId, xOffset, childY);
     });
   };
 
   layout(rootNode.id, 0, 0);
-
-  // Layout any remaining orphan nodes
+  
   nodes.forEach(node => {
       if (!processedNodes.has(node.id)) {
+           // Position orphan nodes somewhere
            layoutedNodes.push({
               ...node,
-              position: { x: Math.random() * 200 - 100, y: Math.random() * 200 - 100 },
+              position: { x: Math.random() * 400 - 200, y: Math.random() * 400 - 200 },
               style: { ...node.style, opacity: 1 }
           });
       }
@@ -143,7 +141,6 @@ function Home() {
             deleteNode={deleteNode}
         />
     ),
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [addNode, deleteNode, updateNodeLabel]);
 
 
@@ -206,16 +203,18 @@ function Home() {
 
         <div className="flex-1 relative h-full">
             <ReactFlowProvider>
-              <MindMapCanvas
-                nodes={nodes}
-                edges={edges}
-                onNodesChange={onNodesChange}
-                onEdgesChange={onEdgesChange}
-                onInit={setReactFlowInstance}
-                isLocked={isLocked}
-                nodeTypes={nodeTypes}
-                backgroundColor={backgroundColor}
-              />
+              {!isLoading && (
+                <MindMapCanvas
+                  nodes={nodes}
+                  edges={edges}
+                  onNodesChange={onNodesChange}
+                  onEdgesChange={onEdgesChange}
+                  onInit={setReactFlowInstance}
+                  isLocked={isLocked}
+                  nodeTypes={nodeTypes}
+                  backgroundColor={backgroundColor}
+                />
+              )}
                {isToolbarOpen && (
                 <Toolbar 
                     reactFlowInstance={reactFlowInstance} 
@@ -240,7 +239,7 @@ function Home() {
               </div>
             )}
             {isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-background/50">
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-background/50 backdrop-blur-sm">
                 <div className="flex flex-col items-center gap-4">
                   <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
                   <p className="font-headline text-lg">...الذكاء الاصطناعي يفكر</p>
