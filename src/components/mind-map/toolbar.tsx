@@ -122,7 +122,7 @@ export default function Toolbar({
                     <Share2 className="h-5 w-5" />
                     <span className="sr-only">تغيير نمط الخطوط</span>
                   </Button>
-                </DropdownMenuTrigger>
+                </DropdownMenuTrigger>              
               </TooltipTrigger>
               <TooltipContent side="right">
                 <p>تغيير نمط الخطوط</p>
