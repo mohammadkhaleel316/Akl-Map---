@@ -4,24 +4,32 @@
 import { useState, KeyboardEvent, useEffect, useRef, MouseEvent } from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
 import { Textarea } from '@/components/ui/textarea';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Button } from '@/components/ui/button';
-import { Plus, Trash2, Pencil, Palette, Minus } from 'lucide-react';
 import { getTextColorForBackground } from '@/lib/color-utils';
+import  NodeToolbar  from './node-toolbar';
 
-interface CustomNodeProps extends NodeProps {
+interface CustomNodeData {
+    label: string;
+    color: string;
     updateNodeLabel: (nodeId: string, label: string) => void;
     addNode: (parentNodeId: string) => void;
     deleteNode: (nodeId: string) => void;
     updateNodeColor: (nodeId: string, color: string) => void;
-    updateNodeSize: (nodeId: string, width: number) => void;
+    updateNodeSize: (nodeId: string, increment: number) => void;
 }
 
-function CustomNode({ id, data, style, isConnectable, updateNodeLabel, addNode, deleteNode, updateNodeColor, updateNodeSize }: CustomNodeProps) {
+
+function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<CustomNodeData>) {
   const [isEditing, setIsEditing] = useState(false);
-  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [label, setLabel] = useState(data.label);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  
+  const { 
+    updateNodeLabel,
+    addNode,
+    deleteNode,
+    updateNodeColor,
+    updateNodeSize 
+  } = data;
   
   const nodeColor = data.color || '#ffffff';
   const textColor = getTextColorForBackground(nodeColor);
@@ -29,29 +37,15 @@ function CustomNode({ id, data, style, isConnectable, updateNodeLabel, addNode, 
   const nodeStyles = {
     backgroundColor: nodeColor,
     color: textColor,
-    borderColor: textColor === 'white' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.5)',
+    borderColor: selected ? 'hsl(var(--primary))' : (textColor === 'white' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.5)'),
     width: style?.width || 180,
   };
   const textAreaStyle = {
     color: textColor,
   }
 
-  const handleEditClick = (e: MouseEvent) => {
-    e.stopPropagation();
-    setIsPopoverOpen(false);
+  const handleDoubleClick = () => {
     setIsEditing(true);
-  };
-
-  const handleAddClick = (e: MouseEvent) => {
-    e.stopPropagation();
-    addNode(id);
-    setIsPopoverOpen(false);
-  };
-
-  const handleDeleteClick = (e: MouseEvent) => {
-    e.stopPropagation();
-    deleteNode(id);
-    setIsPopoverOpen(false);
   };
 
   const handleBlur = () => {
@@ -66,12 +60,6 @@ function CustomNode({ id, data, style, isConnectable, updateNodeLabel, addNode, 
         e.preventDefault();
         handleBlur();
       }
-  };
-
-  const handleSizeChange = (increment: number) => {
-    const currentWidth = (style?.width as number) || 180;
-    const newWidth = Math.max(100, currentWidth + increment); // min width 100
-    updateNodeSize(id, newWidth);
   };
 
   useEffect(() => {
@@ -92,6 +80,7 @@ function CustomNode({ id, data, style, isConnectable, updateNodeLabel, addNode, 
       <div
         style={nodeStyles}
         className="px-4 py-2 shadow-md rounded-md border-2 w-full h-full flex items-center justify-center text-center transition-all"
+        onDoubleClick={handleDoubleClick}
       >
         {isEditing ? (
           <Textarea
@@ -108,50 +97,19 @@ function CustomNode({ id, data, style, isConnectable, updateNodeLabel, addNode, 
           <div className="w-full h-full">{label}</div>
         )}
       </div>
-
-      <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
-        <PopoverTrigger asChild>
-          <div className="nodrag nopan absolute -bottom-[7px] left-1/2 -translate-x-1/2 w-4 h-4 flex items-center justify-center cursor-pointer">
-            <Handle
-              type="source"
-              position={Position.Bottom}
-              isConnectable={isConnectable}
-              className="!w-3 !h-3 !bg-black hover:!bg-gray-700 !relative !transform-none !top-auto !left-auto"
-            />
-          </div>
-        </PopoverTrigger>
-        <PopoverContent className="w-auto p-1" side="bottom" onOpenAutoFocus={(e) => e.preventDefault()}>
-          <div className="flex items-center gap-1 nodrag">
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleEditClick}>
-              <Pencil className="h-4 w-4" />
-            </Button>
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleAddClick}>
-              <Plus className="h-4 w-4" />
-            </Button>
-             <div className="relative">
-                <label htmlFor={`color-picker-${id}`} className="cursor-pointer h-8 w-8 flex items-center justify-center hover:bg-accent rounded-md">
-                    <Palette className="h-4 w-4" />
-                </label>
-                <input
-                    id={`color-picker-${id}`}
-                    type="color"
-                    defaultValue={nodeColor}
-                    onChange={(e) => updateNodeColor(id, e.target.value)}
-                    className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
-                />
-            </div>
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleSizeChange(20)}>
-              <Plus className="h-4 w-4" />
-            </Button>
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleSizeChange(-20)}>
-              <Minus className="h-4 w-4" />
-            </Button>
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleDeleteClick}>
-              <Trash2 className="h-4 w-4 text-destructive" />
-            </Button>
-          </div>
-        </PopoverContent>
-      </Popover>
+      <Handle type="source" position={Position.Bottom} isConnectable={isConnectable} className="!bg-stone-400" />
+      
+      {selected && (
+        <NodeToolbar
+          nodeId={id}
+          onEdit={() => setIsEditing(true)}
+          onAdd={() => addNode(id)}
+          onDelete={() => deleteNode(id)}
+          onColorChange={(color) => updateNodeColor(id, color)}
+          onSizeChange={(increment) => updateNodeSize(id, increment)}
+          currentColor={nodeColor}
+        />
+      )}
     </>
   );
 }

@@ -22,14 +22,15 @@ import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.length === 0) return { nodes: [], edges: [] };
 
-  const nodeMap = new Map(nodes.map(n => [n.id, n]));
-  const childrenMap = new Map<string, string[]>();
+  const nodeMap = new Map(nodes.map(n => [n.id, { ...n, data: { ...n.data }, children: [] as string[] }]));
   const parentMap = new Map<string, string>();
 
   edges.forEach(edge => {
-    if (!childrenMap.has(edge.source)) childrenMap.set(edge.source, []);
-    childrenMap.get(edge.source)!.push(edge.target);
     parentMap.set(edge.target, edge.source);
+    const sourceNode = nodeMap.get(edge.source);
+    if (sourceNode) {
+      sourceNode.children.push(edge.target);
+    }
   });
 
   const roots = nodes.filter(n => !parentMap.has(n.id));
@@ -44,12 +45,12 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     processedNodes.add(nodeId);
     layoutedNodes.push({ ...node, position: { x, y } });
 
-    const children = childrenMap.get(nodeId) || [];
+    const children = node.children || [];
     const totalChildren = children.length;
     
     const ySpacing = 120;
-    const xOffset = x + 250; 
-    let yStart = y - ((totalChildren - 1) * ySpacing) / 2;
+    const xOffset = x + 250;
+    const yStart = y - ((totalChildren - 1) * ySpacing) / 2;
 
     children.forEach((childId, index) => {
         const childY = yStart + (index * ySpacing);
@@ -58,7 +59,7 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
   };
 
   roots.forEach((rootNode, index) => {
-    layout(rootNode.id, 0, index * 400); // Stagger multiple roots vertically
+    layout(rootNode.id, 0, index * 400); 
   });
   
   nodes.forEach(node => {
@@ -69,7 +70,6 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
           });
       }
   });
-
 
   return { nodes: layoutedNodes, edges };
 };
@@ -86,6 +86,19 @@ function Home() {
 
 
   const { toast } = useToast();
+
+  const onNodesChange: OnNodesChange = useCallback(
+    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
+    [setNodes]
+  );
+  
+  const onEdgesChange: OnEdgesChange = useCallback(
+    (changes: EdgeChange[]) => {
+      if(isLocked) return;
+      setEdges((eds) => applyEdgeChanges(changes, eds))
+    },
+    [isLocked, setEdges]
+  );
 
   const updateNodeLabel = useCallback((nodeId: string, label: string) => {
     setNodes((nds) =>
@@ -113,7 +126,10 @@ function Home() {
     setNodes((nds) =>
       nds.map((node) => {
         if (node.id === nodeId) {
-          return { ...node, style: { ...node.style, width } };
+          // Ensure width is a number and provide a default if it's not
+          const currentWidth = typeof node.style?.width === 'number' ? node.style.width : 180;
+          const newWidth = Math.max(100, currentWidth + width);
+          return { ...node, style: { ...node.style, width: newWidth } };
         }
         return node;
       })
@@ -135,6 +151,7 @@ function Home() {
       type: 'custom',
       data: { 
         label: 'عقدة جديدة',
+        color: parentNode.data.color,
       },
       style: { width: parentNode.style?.width || 180 },
       position: {
@@ -154,28 +171,18 @@ function Home() {
     setEdges(eds => [...eds, newEdge]);
   }, [nodes]);
 
-  const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
-    [setNodes]
-  );
-  
-  const onEdgesChange: OnEdgesChange = useCallback(
-    (changes: EdgeChange[]) => {
-      if(isLocked) return;
-      setEdges((eds) => applyEdgeChanges(changes, eds))
-    },
-    [isLocked, setEdges]
-  );
-
   const nodeTypes = useMemo(() => ({
     custom: (props: any) => (
         <CustomNode
             {...props}
-            updateNodeLabel={updateNodeLabel}
-            addNode={addNode}
-            deleteNode={deleteNode}
-            updateNodeColor={updateNodeColor}
-            updateNodeSize={updateNodeSize}
+            data={{
+                ...props.data,
+                updateNodeLabel,
+                addNode,
+                deleteNode,
+                updateNodeColor,
+                updateNodeSize
+            }}
         />
     ),
   }), [addNode, deleteNode, updateNodeLabel, updateNodeColor, updateNodeSize]);
