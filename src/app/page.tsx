@@ -1,8 +1,9 @@
 
 'use client';
 
-import type { Edge, Node, ReactFlowInstance } from '@xyflow/react';
-import { useState } from 'react';
+import type { Edge, Node, OnEdgesChange, OnNodesChange, ReactFlowInstance } from '@xyflow/react';
+import { applyEdgeChanges, applyNodeChanges } from '@xyflow/react';
+import { useCallback, useState } from 'react';
 import { generateMindMapFromInput } from '@/ai/flows/generate-mind-map-from-input';
 import AppHeader from '@/components/header';
 import InputSection from '@/components/mind-map/input-section';
@@ -15,15 +16,12 @@ import {
   Sidebar,
   SidebarInset,
   SidebarContent,
-  SidebarHeader,
-  SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Controls, ReactFlowProvider } from '@xyflow/react';
+import { ReactFlowProvider } from '@xyflow/react';
 import { Button } from '@/components/ui/button';
-import { PanelRight } from 'lucide-react';
+import { PanelRightOpen, PanelRightClose } from 'lucide-react';
 
-// A simple grid layout function as a fallback if the AI doesn't provide positions
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position)) {
     return { nodes, edges };
@@ -44,15 +42,14 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
 
 const SidebarToggle = () => {
     const { toggleSidebar, open } = useSidebar();
-    if (open) return null;
     return (
         <Button 
             variant="ghost" 
             size="icon"
-            className="absolute top-1/2 right-4 -translate-y-1/2 z-20"
+            className="absolute top-1/2 -translate-y-1/2 right-0 z-20 bg-background hover:bg-muted rounded-r-none rounded-l-md border-r-0 border"
             onClick={toggleSidebar}
         >
-            <PanelRight />
+            {open ? <PanelRightClose /> : <PanelRightOpen />}
         </Button>
     )
 }
@@ -63,6 +60,16 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const { toast } = useToast();
+
+  const onNodesChange: OnNodesChange = useCallback(
+    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
+    [setNodes]
+  );
+  const onEdgesChange: OnEdgesChange = useCallback(
+    (changes) => setEdges((eds) => applyEdgeChanges(changes, eds)),
+    [setEdges]
+  );
+
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
     setIsLoading(true);
@@ -95,8 +102,7 @@ export default function Home() {
       <div className="flex flex-col h-screen w-screen bg-background text-foreground">
         <AppHeader />
         <main className="flex flex-1 overflow-hidden">
-          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="icon">
-            <SidebarRail />
+          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
               <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
             </SidebarContent>
@@ -107,46 +113,13 @@ export default function Home() {
                 <MindMapCanvas
                   nodes={nodes}
                   edges={edges}
-                  onNodesChange={(changes) => setNodes(nds => {
-                    let newNodes = [...nds];
-                    changes.forEach(change => {
-                      if (change.type === 'position' && change.position) {
-                        const node = newNodes.find(n => n.id === change.id);
-                        if (node) {
-                          node.position = change.position;
-                          node.positionAbsolute = { x: change.position.x, y: change.position.y };
-                        }
-                      } else if (change.type === 'dimensions') {
-                        const node = newNodes.find(n => n.id === change.id);
-                        if (node && change.dimensions) {
-                          node.width = change.dimensions.width;
-                          node.height = change.dimensions.height;
-                        }
-                      } else if (change.type === 'select') {
-                        const node = newNodes.find(n => n.id === change.id);
-                        if (node) {
-                          node.selected = change.selected;
-                        }
-                      }
-                    });
-                    return newNodes;
-                  })}
-                  onEdgesChange={(changes) => setEdges(eds => {
-                    let newEdges = [...eds];
-                     changes.forEach(change => {
-                      if (change.type === 'select') {
-                        const edge = newEdges.find(e => e.id === change.id);
-                        if (edge) {
-                          edge.selected = change.selected;
-                        }
-                      }
-                    });
-                    return newEdges;
-                  })}
+                  onNodesChange={onNodesChange}
+                  onEdgesChange={onEdgesChange}
                   onInit={setReactFlowInstance}
                 />
+                 <Toolbar reactFlowInstance={reactFlowInstance} />
               </ReactFlowProvider>
-              {nodes.length > 0 && <SidebarToggle />}
+              <SidebarToggle />
               {nodes.length === 0 && !isLoading && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <Card className="max-w-md text-center bg-background/80 backdrop-blur-sm">
@@ -167,7 +140,6 @@ export default function Home() {
                   </div>
                 </div>
               )}
-              <Toolbar reactFlowInstance={reactFlowInstance} />
             </div>
           </SidebarInset>
         </main>

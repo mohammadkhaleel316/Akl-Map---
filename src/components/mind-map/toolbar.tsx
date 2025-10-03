@@ -1,6 +1,6 @@
 'use client';
 
-import { FileJson, FileText, Image as ImageIcon, Maximize, Minimize } from 'lucide-react';
+import { FileJson, FileText, Image as ImageIcon, Maximize, Minimize, Expand } from 'lucide-react';
 import type { ReactFlowInstance } from '@xyflow/react';
 
 import { Button } from '@/components/ui/button';
@@ -74,7 +74,7 @@ export default function Toolbar({ reactFlowInstance }: ToolbarProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" onClick={onFitView} disabled={isDisabled}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M20.994 11a8.999 8.999 0 1 0-8.999 8.999"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.5 10.5-2 2"/><path d="m21.5 10.5-2 2"/><path d="M12 12v-2"/></svg>
+                <Expand className="h-5 w-5" />
                 <span className="sr-only">ملائمة الشاشة</span>
               </Button>
             </TooltipTrigger>

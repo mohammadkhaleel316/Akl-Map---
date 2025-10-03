@@ -4,6 +4,7 @@
 import '@xyflow/react/dist/style.css';
 import {
   Background,
+  Controls,
   MiniMap,
   ReactFlow,
   type Edge,
@@ -45,6 +46,7 @@ export default function MindMapCanvas({
     >
       <MiniMap />
       <Background variant="dots" gap={12} size={1} />
+      <Controls />
     </ReactFlow>
   );
 }

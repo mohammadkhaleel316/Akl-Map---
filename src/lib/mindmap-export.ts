@@ -6,7 +6,6 @@ import { jsPDF } from 'jspdf';
 
 export const exportAsJson = (reactFlowInstance: ReactFlowInstance | null) => {
   if (!reactFlowInstance) {
-    console.error('React Flow instance not found.');
     return;
   }
 
@@ -26,13 +25,11 @@ export const exportAsJson = (reactFlowInstance: ReactFlowInstance | null) => {
 
 export const exportAsImage = (reactFlowInstance: ReactFlowInstance | null) => {
   if (!reactFlowInstance) {
-    console.error('React Flow instance not found.');
     return;
   }
 
   const viewport = document.querySelector('.react-flow__viewport') as HTMLElement;
   if (!viewport) {
-    console.error('React Flow viewport not found.');
     return;
   }
 
@@ -50,13 +47,11 @@ export const exportAsImage = (reactFlowInstance: ReactFlowInstance | null) => {
 
 export const exportAsPdf = (reactFlowInstance: ReactFlowInstance | null) => {
   if (!reactFlowInstance) {
-    console.error('React Flow instance not found.');
     return;
   }
 
   const viewport = document.querySelector('.react-flow__viewport') as HTMLElement;
    if (!viewport) {
-    console.error('React Flow viewport not found.');
     return;
   }
 
