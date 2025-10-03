@@ -88,7 +88,7 @@ function Home() {
                )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
-              <div className="absolute inset-0 flex justify-center p-4">
+              <div className="absolute inset-0 flex justify-center items-center p-4">
                 <div className="relative w-full max-w-5xl h-full">
                     
                      {/* Feature Cards */}
@@ -130,7 +130,7 @@ function Home() {
 
 
                     {/* Main Welcome Message & Input */}
-                    <div className="pointer-events-auto text-center max-w-lg mx-auto z-10 w-full pt-16 relative">
+                    <div className="pointer-events-auto text-center max-w-lg mx-auto z-10 w-full relative">
                         <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
                             حوّل أفكارك إلى خرائط ذهنية مذهلة
                         </h1>
