@@ -20,6 +20,7 @@ type MindMapCanvasProps = {
   onNodesChange: OnNodesChange;
   onEdgesChange: OnEdgesChange;
   onInit: Dispatch<SetStateAction<ReactFlowInstance | null>>;
+  isLocked: boolean;
 };
 
 export default function MindMapCanvas({
@@ -28,6 +29,7 @@ export default function MindMapCanvas({
   onNodesChange,
   onEdgesChange,
   onInit,
+  isLocked
 }: MindMapCanvasProps) {
 
   return (
@@ -42,6 +44,12 @@ export default function MindMapCanvas({
       className="bg-background"
       proOptions={{ hideAttribution: true }}
       nodeOrigin={[0.5, 0.5]}
+      nodesDraggable={!isLocked}
+      nodesConnectable={!isLocked}
+      elementsSelectable={!isLocked}
+      panOnDrag={!isLocked}
+      zoomOnScroll={!isLocked}
+      panOnScroll={!isLocked}
     >
       <MiniMap />
       <Background variant="dots" gap={12} size={1} />

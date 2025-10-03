@@ -1,6 +1,7 @@
+
 'use client';
 
-import { FileText, Image as ImageIcon, Maximize, Minimize, Expand } from 'lucide-react';
+import { FileText, Image as ImageIcon, Maximize, Minimize, Expand, Lock, Unlock } from 'lucide-react';
 import type { ReactFlowInstance } from '@xyflow/react';
 
 import { Button } from '@/components/ui/button';
@@ -14,9 +15,11 @@ import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 
 type ToolbarProps = {
   reactFlowInstance: ReactFlowInstance | null;
+  isLocked: boolean;
+  onLockToggle: () => void;
 };
 
-export default function Toolbar({ reactFlowInstance }: ToolbarProps) {
+export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: ToolbarProps) {
 
   const onImageExport = () => {
     exportAsImage(reactFlowInstance);
@@ -77,6 +80,20 @@ export default function Toolbar({ reactFlowInstance }: ToolbarProps) {
             </TooltipTrigger>
             <TooltipContent side="bottom">
               <p>ملائمة الشاشة</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <div className="h-6 w-px bg-border mx-1"></div>
+          
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={onLockToggle} disabled={isDisabled}>
+                {isLocked ? <Lock className="h-5 w-5" /> : <Unlock className="h-5 w-5" />}
+                <span className="sr-only">{isLocked ? 'إلغاء القفل' : 'قفل'}</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              <p>{isLocked ? 'إلغاء قفل التعديل' : 'قفل التعديل'}</p>
             </TooltipContent>
           </Tooltip>
 

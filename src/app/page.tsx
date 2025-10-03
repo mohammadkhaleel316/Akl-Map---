@@ -58,6 +58,7 @@ export default function Home() {
   const [nodes, setNodes] = useState<Node[]>([]);
   const [edges, setEdges] = useState<Edge[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const { toast } = useToast();
 
@@ -106,6 +107,7 @@ export default function Home() {
             <SidebarContent className="p-4">
               <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
             </SidebarContent>
+             <SidebarToggle />
           </Sidebar>
           <SidebarInset>
             <div className="flex-1 relative h-full">
@@ -116,8 +118,9 @@ export default function Home() {
                   onNodesChange={onNodesChange}
                   onEdgesChange={onEdgesChange}
                   onInit={setReactFlowInstance}
+                  isLocked={isLocked}
                 />
-                 <Toolbar reactFlowInstance={reactFlowInstance} />
+                 <Toolbar reactFlowInstance={reactFlowInstance} isLocked={isLocked} onLockToggle={() => setIsLocked(l => !l)} />
               </ReactFlowProvider>
               {nodes.length === 0 && !isLoading && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
