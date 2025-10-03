@@ -88,7 +88,7 @@ function Home() {
                )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
-              <div className="absolute inset-0 p-4">
+              <div className="absolute inset-0 p-4 flex justify-center items-center">
                   {/* Feature Cards */}
                   <Card className="absolute top-0 left-[2%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform -rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20 hover:-rotate-1">
                       <CardHeader className="items-center pb-2">
@@ -128,19 +128,17 @@ function Home() {
 
 
                   {/* Main Welcome Message & Input */}
-                  <div className="absolute inset-0 flex justify-center pt-40">
-                    <div className="pointer-events-auto text-center max-w-lg mx-auto z-10 w-full relative">
-                        <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
-                            حوّل أفكارك إلى خرائط ذهنية مذهلة
-                        </h1>
-                        <p className="text-lg text-muted-foreground mb-6 max-w-md mx-auto">
-                            ابدأ بفكرة أو موضوع، أو الصق نصًا، ودع الذكاء الاصطناعي يبني لك خريطة ذهنية متكاملة في ثوانٍ.
-                        </p>
-                        <Button size="lg" className="font-bold" onClick={() => setOpen(true)}>
-                            <Sparkles className="ml-2 h-5 w-5"/>
-                            ابدأ الآن
-                        </Button>
-                    </div>
+                  <div className="pointer-events-auto text-center max-w-lg mx-auto z-10 w-full relative">
+                      <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
+                          حوّل أفكارك إلى خرائط ذهنية مذهلة
+                      </h1>
+                      <p className="text-lg text-muted-foreground mb-6 max-w-md mx-auto">
+                          ابدأ بفكرة أو موضوع، أو الصق نصًا، ودع الذكاء الاصطناعي يبني لك خريطة ذهنية متكاملة في ثوانٍ.
+                      </p>
+                      <Button size="lg" className="font-bold" onClick={() => setOpen(true)}>
+                          <Sparkles className="ml-2 h-5 w-5"/>
+                          ابدأ الآن
+                      </Button>
                   </div>
               </div>
             )}
