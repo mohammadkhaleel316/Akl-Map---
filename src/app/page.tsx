@@ -55,8 +55,6 @@ function Home() {
   useEffect(() => {
     if (nodes.length > 0 && !isToolbarOpen) {
       setToolbarOpen(true);
-    } else if (nodes.length === 0 && isToolbarOpen) {
-      setToolbarOpen(false);
     }
   }, [nodes.length, isToolbarOpen]);
 
