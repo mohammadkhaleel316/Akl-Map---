@@ -145,7 +145,6 @@ export default function Home() {
                   })}
                   onInit={setReactFlowInstance}
                 />
-                <Controls className="absolute top-4 left-4 z-10" />
               </ReactFlowProvider>
               {nodes.length > 0 && <SidebarToggle />}
               {nodes.length === 0 && !isLoading && (
