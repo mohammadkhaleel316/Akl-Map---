@@ -8,10 +8,11 @@ import { Button } from "./ui/button";
 type AppHeaderProps = {
   reactFlowInstance: ReactFlowInstance | null;
   hasNodes: boolean;
+  onToggleToolbar: () => void;
   children?: React.ReactNode;
 };
 
-export default function AppHeader({ reactFlowInstance, hasNodes, children }: AppHeaderProps) {
+export default function AppHeader({ reactFlowInstance, hasNodes, onToggleToolbar, children }: AppHeaderProps) {
   const onImageExport = () => {
     exportAsImage(reactFlowInstance);
   };
@@ -33,6 +34,17 @@ export default function AppHeader({ reactFlowInstance, hasNodes, children }: App
       </div>
       <div className="flex items-center justify-end gap-2">
         <TooltipProvider>
+           <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={onToggleToolbar}>
+                <Wrench className="h-5 w-5" />
+                <span className="sr-only">إظهار شريط الأدوات</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>شريط الأدوات</p>
+            </TooltipContent>
+          </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" onClick={onImageExport} disabled={!hasNodes}>

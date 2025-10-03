@@ -149,6 +149,7 @@ function Home() {
       <AppHeader
         reactFlowInstance={reactFlowInstance}
         hasNodes={nodes.length > 0}
+        onToggleToolbar={toggleToolbar}
       >
         <Button variant="ghost" size="icon" onClick={toggleSidebar}>
           {open ? <PanelRightOpen /> : <PanelLeftOpen />}
@@ -173,12 +174,6 @@ function Home() {
                 onPaneClick={() => setSelectedNode(null)}
                 isLocked={isLocked}
               />
-              {!isToolbarOpen && (
-                <Button variant="ghost" size="icon" onClick={toggleToolbar} className="absolute top-4 left-4 z-10 bg-card border shadow-lg">
-                  <Wrench className="h-5 w-5" />
-                  <span className="sr-only">إظهار شريط الأدوات</span>
-                </Button>
-              )}
                {isToolbarOpen && (
                 <Toolbar 
                     reactFlowInstance={reactFlowInstance} 
