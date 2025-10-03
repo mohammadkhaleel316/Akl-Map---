@@ -153,7 +153,7 @@ function Home() {
 }
 
 const HomePageWrapper = () => (
-    <SidebarProvider defaultOpen={false}>
+    <SidebarProvider>
         <Home />
     </SidebarProvider>
 );
