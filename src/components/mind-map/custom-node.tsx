@@ -50,7 +50,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<Cust
 
   const handleBlur = () => {
     setIsEditing(false);
-    if (label.trim() !== data.label) {
+    if (label.trim() !== data.label && updateNodeLabel) {
         updateNodeLabel(id, label);
     }
   };
@@ -103,10 +103,10 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<Cust
         <NodeToolbar
           nodeId={id}
           onEdit={() => setIsEditing(true)}
-          onAdd={() => addNode(id)}
-          onDelete={() => deleteNode(id)}
-          onColorChange={(color) => updateNodeColor(id, color)}
-          onSizeChange={(increment) => updateNodeSize(id, increment)}
+          onAdd={() => addNode && addNode(id)}
+          onDelete={() => deleteNode && deleteNode(id)}
+          onColorChange={(color) => updateNodeColor && updateNodeColor(id, color)}
+          onSizeChange={(increment) => updateNodeSize && updateNodeSize(id, increment)}
           currentColor={nodeColor}
         />
       )}
@@ -115,3 +115,5 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<Cust
 }
 
 export default CustomNode;
+
+    

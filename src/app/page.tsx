@@ -18,6 +18,8 @@ import {
 } from '@/components/ui/sidebar';
 import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
+import { BrainCircuit } from 'lucide-react';
+
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.length === 0) return { nodes: [], edges: [] };
@@ -122,14 +124,21 @@ function Home() {
     );
   }, []);
   
-  const updateNodeSize = useCallback((nodeId: string, width: number) => {
+  const updateNodeSize = useCallback((nodeId: string, increment: number) => {
     setNodes((nds) =>
       nds.map((node) => {
         if (node.id === nodeId) {
-          // Ensure width is a number and provide a default if it's not
           const currentWidth = typeof node.style?.width === 'number' ? node.style.width : 180;
-          const newWidth = Math.max(100, currentWidth + width);
-          return { ...node, style: { ...node.style, width: newWidth } };
+          const newWidth = Math.max(100, currentWidth + increment);
+          // To keep the node centered, we adjust its position.
+          const currentPosition = node.position || { x: 0, y: 0 };
+          const newX = currentPosition.x - increment / 2;
+
+          return { 
+            ...node, 
+            style: { ...node.style, width: newWidth },
+            position: { x: newX, y: currentPosition.y }
+          };
         }
         return node;
       })
@@ -280,9 +289,26 @@ function Home() {
             {isLoading && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-background/50 backdrop-blur-sm">
                 <div className="flex flex-col items-center gap-4">
-                  <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                  <div className="relative w-24 h-24">
+                      <BrainCircuit className="w-full h-full text-primary/20" />
+                      <div className="absolute inset-0 overflow-hidden">
+                          <div className="h-full w-full bg-primary animate-pulse" style={{ clipPath: 'inset(100% 0 0 0)', animation: 'fill-up 2s ease-in-out infinite' }}>
+                             <BrainCircuit className="w-24 h-24 text-primary-foreground" />
+                          </div>
+                      </div>
+                  </div>
                   <p className="font-headline text-lg">...الذكاء الاصطناعي يفكر</p>
                 </div>
+                 <style jsx>{`
+                    @keyframes fill-up {
+                      0% {
+                        clip-path: inset(100% 0 0 0);
+                      }
+                      100% {
+                        clip-path: inset(0 0 0 0);
+                      }
+                    }
+                `}</style>
               </div>
             )}
           </div>
@@ -298,3 +324,5 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
+
+    
