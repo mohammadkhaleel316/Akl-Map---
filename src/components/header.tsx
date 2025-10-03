@@ -1,5 +1,5 @@
 
-import { BrainCircuit, PanelLeftOpen, PanelRightOpen, Wrench } from "lucide-react";
+import { BrainCircuit, PanelLeftOpen, PanelRightOpen } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
@@ -22,13 +22,12 @@ export default function AppHeader({ onToggleToolbar }: AppHeaderProps) {
         <TooltipProvider>
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onToggleToolbar}>
-                <Wrench className="h-5 w-5" />
-                <span className="sr-only">إظهار شريط الأدوات</span>
+              <Button variant="ghost" onClick={onToggleToolbar}>
+                الأدوات
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>شريط الأدوات</p>
+              <p>فتح/إغلاق شريط الأدوات</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
