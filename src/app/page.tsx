@@ -45,7 +45,7 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
   const processedNodes = new Set<string>();
   const layoutedNodes: Node[] = [];
   
-  const layout = (nodeId: string, x: number, y: number, level: number, parentIndex: number = 0) => {
+  const layout = (nodeId: string, x: number, y: number) => {
     if (processedNodes.has(nodeId)) return;
     const node = nodeMap.get(nodeId);
     if (!node) return;
@@ -56,17 +56,16 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     const children = childrenMap.get(nodeId) || [];
     const totalChildren = children.length;
     
-    // Vertical layout for children
-    const xOffset = x + 250; 
-    let yOffset = y - ((totalChildren - 1) * 100) / 2;
+    const xOffset = x + 250; // Horizontal spacing
+    let yOffset = y - ((totalChildren - 1) * 120) / 2; // Start y for vertical centering
     
-    children.forEach((childId, i) => {
-      layout(childId, xOffset, yOffset, level + 1, i);
+    children.forEach((childId) => {
+      layout(childId, xOffset, yOffset);
       yOffset += 120; // Vertical spacing
     });
   };
   
-  layout(rootNode.id, 0, 0, 0);
+  layout(rootNode.id, 0, 0);
 
   // Position any disconnected nodes not part of the main tree
   nodes.forEach(node => {
@@ -146,7 +145,7 @@ function Home() {
         />
     ),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), []);
+  }), [addNode, deleteNode, updateNodeLabel]);
 
 
   const onNodesChange: OnNodesChange = useCallback(
