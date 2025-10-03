@@ -34,6 +34,12 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     const layoutedNodes: Node[] = [];
     const processedNodes = new Set<string>();
 
+    const getSubtreeHeight = (id: string): number => {
+        const childIds = childrenMap.get(id) || [];
+        if (childIds.length === 0) return 120; // Height for a single node
+        return childIds.map(getSubtreeHeight).reduce((sum, h) => sum + h, 0);
+    };
+
     const layout = (nodeId: string, x: number, y: number, level = 0, parentY = 0) => {
         const node = nodeMap.get(nodeId);
         if (!node || processedNodes.has(nodeId)) return;
@@ -41,13 +47,6 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
 
         const children = childrenMap.get(nodeId) || [];
         const totalChildren = children.length;
-        
-        // Calculate total subtree height to center the parent
-        const getSubtreeHeight = (id: string): number => {
-            const childIds = childrenMap.get(id) || [];
-            if (childIds.length === 0) return 120; // Height for a single node
-            return childIds.map(getSubtreeHeight).reduce((sum, h) => sum + h, 0);
-        };
         
         const subtreeHeight = getSubtreeHeight(nodeId);
         const nodeX = level * 250;
@@ -61,12 +60,12 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
                 layout(childId, nodeX + 250, childY, level + 1, nodeY);
                 currentY += childSubtreeHeight;
             });
-            // Center the parent node relative to its children
-            const firstChild = nodeMap.get(children[0]);
-            const lastChild = nodeMap.get(children[children.length - 1]);
+            const firstChild = layoutedNodes.find(n => n.id === children[0]);
+            const lastChild = layoutedNodes.find(n => n.id === children[children.length - 1]);
+            
             if (firstChild && firstChild.position && lastChild && lastChild.position) {
                  nodeY = (firstChild.position.y + lastChild.position.y) / 2;
-            } else if (children.length > 0) {
+            } else {
                  const childPositions = children.map(cid => layoutedNodes.find(n => n.id === cid)?.position.y || 0).filter(p => p !== 0);
                  if(childPositions.length > 0) {
                     nodeY = (Math.min(...childPositions) + Math.max(...childPositions)) / 2;
