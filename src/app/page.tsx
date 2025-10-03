@@ -52,14 +52,13 @@ function Home() {
   
   const toggleToolbar = () => setToolbarOpen(prev => !prev);
   
-  // Open toolbar by default if there are nodes, but allow user to close it.
   useEffect(() => {
-    if (nodes.length > 0) {
+    if (nodes.length > 0 && !isToolbarOpen) {
       setToolbarOpen(true);
-    } else {
+    } else if (nodes.length === 0 && isToolbarOpen) {
       setToolbarOpen(false);
     }
-  }, [nodes.length]);
+  }, [nodes.length, isToolbarOpen]);
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
