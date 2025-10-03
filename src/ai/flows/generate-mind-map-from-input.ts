@@ -41,18 +41,16 @@ export async function generateMindMapFromInput(input: GenerateMindMapInput): Pro
   return generateMindMapFromInputFlow(input);
 }
 
-const prompt = ai.definePrompt(
-  {
-    name: 'generateMindMapPrompt',
-    input: {schema: GenerateMindMapInputSchema},
-    output: {schema: GenerateMindMapOutputSchema},
-    template: {
-      helpers: {
-        eq: (a: any, b: any) => a === b,
-      },
+const prompt = ai.definePrompt({
+  name: 'generateMindMapPrompt',
+  input: {schema: GenerateMindMapInputSchema},
+  output: {schema: GenerateMindMapOutputSchema},
+  template: {
+    helpers: {
+      eq: (a: any, b: any) => a === b,
     },
   },
-  `You are an expert in creating mind maps. Create a detailed mind map structure based on the following input. Return the output exclusively in JSON format with 'nodes' and 'edges' keys, compatible with the React Flow library. Make sure to include positions for each node to create a visually appealing layout.\n\nHere is an example of the desired JSON structure:\n  {
+  prompt: `You are an expert in creating mind maps. Create a detailed mind map structure based on the following input. Return the output exclusively in JSON format with 'nodes' and 'edges' keys, compatible with the React Flow library. Make sure to include positions for each node to create a visually appealing layout.\n\nHere is an example of the desired JSON structure:\n  {
     "nodes": [
       {
         "id": "1",
@@ -74,8 +72,8 @@ const prompt = ai.definePrompt(
   {{else}}
   The input is a text: {{{input}}}.
   Analyze the text, extract the main idea and sub-ideas, and organize them into a mind map structure.
-  {{/if}}`
-);
+  {{/if}}`,
+});
 
 
 const generateMindMapFromInputFlow = ai.defineFlow(
