@@ -31,14 +31,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  experimental: {
-    // This is to allow cross-origin requests from the development environment.
-    allowedDevOrigins: [
-        '*.cloudworkstations.dev',
-        '*.firebase.studio',
-        '*.web.app',
-    ],
-  },
+  // This is to allow cross-origin requests from the development environment.
+  allowedDevOrigins: [
+      '*.cloudworkstations.dev',
+      '*.firebase.studio',
+      '*.web.app',
+  ],
+  experimental: {},
 };
 
 export default nextConfig;
