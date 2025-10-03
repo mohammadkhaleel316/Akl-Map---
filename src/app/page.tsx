@@ -85,42 +85,42 @@ function Home() {
                 <div className="relative w-full h-full flex items-center justify-center">
                     
                     {/* Sticky Notes */}
-                    <Card className="absolute top-[20%] left-[15%] max-w-[240px] bg-yellow-200/90 text-yellow-900 shadow-xl transform -rotate-12 transition-all duration-300 hover:scale-110 hover:rotate-[-5deg] hover:z-20 z-10">
+                    <Card className="absolute top-[20%] left-[15%] max-w-[200px] bg-yellow-200/90 text-yellow-900 shadow-xl transform -rotate-12 transition-all duration-300 hover:scale-110 hover:rotate-[-5deg] hover:z-20 z-10">
                         <CardHeader className="items-center pb-2">
                             <div className="p-2 bg-yellow-400/20 rounded-full mb-2">
-                                <Sparkles className="w-6 h-6 text-yellow-700"/>
+                                <Sparkles className="w-5 h-5 text-yellow-700"/>
                             </div>
-                            <CardTitle className="font-headline text-lg">إنشاء ذكي</CardTitle>
+                            <CardTitle className="font-headline text-base">إنشاء ذكي</CardTitle>
                         </CardHeader>
-                        <CardContent className="text-center text-xs px-4 pb-4">
+                        <CardContent className="text-center text-xs px-3 pb-3">
                             <p>
                                 فقط اكتب فكرتك أو الصق نصًا، وسيقوم الذكاء الاصطناعي بتحليلها وتنظيمها في خريطة ذهنية متكاملة.
                             </p>
                         </CardContent>
                     </Card>
 
-                    <Card className="absolute bottom-[20%] right-[15%] max-w-[240px] bg-blue-200/90 text-blue-900 shadow-xl transform rotate-12 transition-all duration-300 hover:scale-110 hover:rotate-[5deg] hover:z-20 z-10">
+                    <Card className="absolute bottom-[20%] right-[15%] max-w-[200px] bg-blue-200/90 text-blue-900 shadow-xl transform rotate-12 transition-all duration-300 hover:scale-110 hover:rotate-[5deg] hover:z-20 z-10">
                         <CardHeader className="items-center pb-2">
                              <div className="p-2 bg-blue-400/20 rounded-full mb-2">
-                                <Palette className="w-6 h-6 text-blue-700"/>
+                                <Palette className="w-5 h-5 text-blue-700"/>
                             </div>
-                            <CardTitle className="font-headline text-lg">تخصيص إبداعي</CardTitle>
+                            <CardTitle className="font-headline text-base">تخصيص إبداعي</CardTitle>
                         </CardHeader>
-                        <CardContent className="text-center text-xs px-4 pb-4">
+                        <CardContent className="text-center text-xs px-3 pb-3">
                             <p>
                                 تحكم كامل في شكل ومظهر خريطتك. غير الألوان، الأشكال، وأنماط الاتصال لتناسب رؤيتك.
                             </p>
                         </CardContent>
                     </Card>
                     
-                    <Card className="absolute top-[55%] left-[25%] max-w-[240px] bg-green-200/90 text-green-900 shadow-xl transform rotate-6 transition-all duration-300 hover:scale-110 hover:rotate-0 hover:z-20 z-10">
+                    <Card className="absolute top-[55%] left-[25%] max-w-[200px] bg-green-200/90 text-green-900 shadow-xl transform rotate-6 transition-all duration-300 hover:scale-110 hover:rotate-0 hover:z-20 z-10">
                         <CardHeader className="items-center pb-2">
                              <div className="p-2 bg-green-400/20 rounded-full mb-2">
-                                <Share2 className="w-6 h-6 text-green-700"/>
+                                <Share2 className="w-5 h-5 text-green-700"/>
                             </div>
-                            <CardTitle className="font-headline text-lg">تصدير ومشاركة</CardTitle>
+                            <CardTitle className="font-headline text-base">تصدير ومشاركة</CardTitle>
                         </CardHeader>
-                        <CardContent className="text-center text-xs px-4 pb-4">
+                        <CardContent className="text-center text-xs px-3 pb-3">
                             <p>
                                 صدر خريطتك الذهنية كصورة PNG أو ملف PDF عالي الجودة بضغطة زر لمشاركتها مع فريقك.
                             </p>
