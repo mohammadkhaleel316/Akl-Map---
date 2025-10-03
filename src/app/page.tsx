@@ -32,13 +32,13 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     parentMap.set(edge.target, edge.source);
   });
   
-  const roots = nodes.filter(n => !parentMap.has(n.id));
-  const rootNode = roots.length > 0 ? roots[0] : nodes[0]; 
+  let rootNode = nodes.find(n => !parentMap.has(n.id));
+  if (!rootNode) rootNode = nodes.length > 0 ? nodes[0] : undefined;
 
   const layoutedNodes: Node[] = [];
   const processedNodes = new Set<string>();
 
-  const layout = (nodeId: string, x: number, y: number) => {
+  const layout = (nodeId: string, x: number, y: number, isRoot = false) => {
     const node = nodeMap.get(nodeId);
     if (!node || processedNodes.has(nodeId)) return;
 
@@ -58,7 +58,9 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     });
   };
 
-  layout(rootNode.id, 0, 0);
+  if(rootNode){
+    layout(rootNode.id, 0, 0, true);
+  }
   
   nodes.forEach(node => {
       if (!processedNodes.has(node.id)) {
@@ -139,9 +141,10 @@ function Home() {
             updateNodeLabel={updateNodeLabel}
             addNode={addNode}
             deleteNode={deleteNode}
+            backgroundColor={backgroundColor}
         />
     ),
-  }), [addNode, deleteNode, updateNodeLabel]);
+  }), [addNode, deleteNode, updateNodeLabel, backgroundColor]);
 
 
   const onNodesChange: OnNodesChange = useCallback(

@@ -13,8 +13,10 @@ export const exportAsImage = (reactFlowInstance: ReactFlowInstance | null) => {
   if (!viewport) {
     return;
   }
+  
+  const backgroundColor = viewport.style.backgroundColor;
 
-  toPng(viewport, { cacheBust: true, pixelRatio: 2 })
+  toPng(viewport, { cacheBust: true, pixelRatio: 2, backgroundColor })
     .then((dataUrl) => {
       const a = document.createElement('a');
       a.href = dataUrl;
@@ -35,15 +37,18 @@ export const exportAsPdf = (reactFlowInstance: ReactFlowInstance | null) => {
    if (!viewport) {
     return;
   }
+  
+  const backgroundColor = viewport.style.backgroundColor;
 
-  toPng(viewport, { cacheBust: true, pixelRatio: 2 })
+  toPng(viewport, { cacheBust: true, pixelRatio: 2, backgroundColor })
     .then((dataUrl) => {
+      const { width, height } = viewport.getBoundingClientRect();
       const pdf = new jsPDF({
-        orientation: 'landscape',
+        orientation: width > height ? 'landscape' : 'portrait',
         unit: 'px',
-        format: [viewport.offsetWidth, viewport.offsetHeight]
+        format: [width, height]
       });
-      pdf.addImage(dataUrl, 'PNG', 0, 0, viewport.offsetWidth, viewport.offsetHeight);
+      pdf.addImage(dataUrl, 'PNG', 0, 0, width, height);
       pdf.save('akl-map.pdf');
     })
     .catch((err) => {
