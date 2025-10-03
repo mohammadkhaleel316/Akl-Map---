@@ -99,3 +99,4 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
 }
 
 export default CustomNode;
+
