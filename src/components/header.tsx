@@ -9,7 +9,10 @@ export default function AppHeader() {
   return (
     <header className="grid grid-cols-3 h-16 items-center border-b px-4 shrink-0">
       <div className="flex items-center justify-start gap-2">
-        {/* Placeholder for potential left-side content */}
+         <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
+          <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
+        </Button>
       </div>
       <div className="flex items-center justify-center gap-3">
         <Logo className="h-8 w-8 text-primary" />
@@ -18,10 +21,7 @@ export default function AppHeader() {
         </h1>
       </div>
       <div className="flex items-center justify-end">
-        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
-          <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
-        </Button>
+        {/* Placeholder for potential right-side content */}
       </div>
     </header>
   );

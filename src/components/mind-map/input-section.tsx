@@ -8,8 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
-import { BrainCircuit, PanelLeftOpen } from 'lucide-react';
-import { useSidebar } from '../ui/sidebar';
+import { BrainCircuit } from 'lucide-react';
 
 const formSchema = z.object({
   inputType: z.enum(['topic', 'text'], {
@@ -33,7 +32,6 @@ export default function InputSection({ onGenerate, isLoading }: InputSectionProp
       input: '',
     },
   });
-  const { toggleSidebar } = useSidebar();
 
 
   function onSubmit(values: z.infer<typeof formSchema>) {
@@ -42,12 +40,6 @@ export default function InputSection({ onGenerate, isLoading }: InputSectionProp
 
   return (
     <div className="flex flex-col h-full">
-       <div className="flex justify-end mb-4">
-        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-          <PanelLeftOpen />
-          <span className="sr-only">إغلاق الشريط الجانبي</span>
-        </Button>
-      </div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 h-full flex flex-col">
           <div className="space-y-4 flex-1">
