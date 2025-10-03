@@ -1,4 +1,4 @@
-import { PanelLeftOpen } from "lucide-react";
+import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
 import Logo from "./logo";
 import { useSidebar } from "./ui/sidebar";
 import { Button } from "./ui/button";
@@ -22,6 +22,12 @@ export default function AppHeader() {
            <Button variant="ghost" size="icon" onClick={toggleSidebar}>
              <PanelLeftOpen />
              <span className="sr-only">Open sidebar</span>
+           </Button>
+        )}
+        {open && (
+           <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+             <PanelRightOpen />
+             <span className="sr-only">Close sidebar</span>
            </Button>
         )}
       </div>

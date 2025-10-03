@@ -18,8 +18,6 @@ import {
   SidebarContent,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Button } from '@/components/ui/button';
-import { PanelLeftOpen } from 'lucide-react';
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
@@ -38,24 +36,6 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
 
   return { nodes: nodesWithPositions, edges };
 };
-
-const SidebarToggle = () => {
-    const { toggleSidebar, open } = useSidebar();
-    
-    if (open) {
-        return (
-            <Button 
-                variant="ghost" 
-                size="icon"
-                className="absolute top-1/2 -translate-y-1/2 -left-10 z-20 bg-background hover:bg-muted rounded-r-none rounded-l-md border-r-0 border"
-                onClick={toggleSidebar}
-            >
-                <PanelLeftOpen className="rotate-180" />
-            </Button>
-        )
-    }
-    return null;
-}
 
 function Home() {
   const [nodes, setNodes] = useState<Node[]>([]);
@@ -107,14 +87,11 @@ function Home() {
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
       <AppHeader />
       <main className="flex flex-1 overflow-hidden">
-        <div className="relative">
-          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
-              <SidebarContent className="p-4">
-                <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
-              </SidebarContent>
-          </Sidebar>
-          <SidebarToggle />
-        </div>
+        <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
+            <SidebarContent className="p-4">
+              <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
+            </SidebarContent>
+        </Sidebar>
 
         <SidebarInset>
           <div className="flex-1 relative h-full">
