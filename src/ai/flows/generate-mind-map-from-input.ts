@@ -18,8 +18,22 @@ const GenerateMindMapInputSchema = z.object({
 export type GenerateMindMapInput = z.infer<typeof GenerateMindMapInputSchema>;
 
 const GenerateMindMapOutputSchema = z.object({
-  nodes: z.array(z.any()).describe('The nodes of the mind map.'),
-  edges: z.array(z.any()).describe('The edges of the mind map.'),
+  nodes: z.array(z.object({
+    id: z.string(),
+    data: z.object({
+      label: z.string(),
+    }),
+    position: z.object({
+      x: z.number(),
+      y: z.number(),
+    }).optional(),
+  })).describe('The nodes of the mind map.'),
+  edges: z.array(z.object({
+    id: z.string(),
+    source: z.string(),
+    target: z.string(),
+    animated: z.boolean().optional(),
+  })).describe('The edges of the mind map.'),
 });
 export type GenerateMindMapOutput = z.infer<typeof GenerateMindMapOutputSchema>;
 
