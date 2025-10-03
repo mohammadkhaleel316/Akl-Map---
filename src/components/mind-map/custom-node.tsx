@@ -19,28 +19,38 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
   const [label, setLabel] = useState(data.label);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const onBlur = useCallback(() => {
+  const handleDoubleClick = () => {
+    setIsEditing(true);
+  };
+
+  const handleBlur = useCallback(() => {
     setIsEditing(false);
     updateNodeLabel(id, label);
   }, [id, label, updateNodeLabel]);
 
-  const onKeyDown = useCallback(
+  const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLTextAreaElement>) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
-        onBlur();
+        handleBlur();
       }
     },
-    [onBlur]
+    [handleBlur]
   );
   
-  const handleAddClick = () => {
+  const handleAddClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
     addNode(id);
-  }
+  };
 
-  const handleDeleteClick = () => {
+  const handleDeleteClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
     deleteNode(id);
-  }
+  };
+
+  useEffect(() => {
+    setLabel(data.label);
+  }, [data.label]);
 
   useEffect(() => {
     if (isEditing && textareaRef.current) {
@@ -52,23 +62,22 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
 
   return (
     <>
-      <Handle type="target" position={Position.Top} isConnectable={isConnectable} />
+      <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="!bg-stone-400" />
       <div
-        className="px-4 py-2 shadow-md rounded-md border-2 border-stone-400 bg-card w-[180px] min-h-[50px] flex items-center justify-center"
-        onDoubleClick={() => setIsEditing(true)}
+        className="px-4 py-2 shadow-md rounded-md border-2 border-stone-400 bg-card w-[180px] min-h-[50px] flex items-center justify-center text-center"
+        onDoubleClick={handleDoubleClick}
       >
         {isEditing ? (
           <Textarea
             ref={textareaRef}
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            onBlur={onBlur}
-            onKeyDown={onKeyDown}
-            className="w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
-            autoFocus
+            onBlur={handleBlur}
+            onKeyDown={handleKeyDown}
+            className="nodrag w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
           />
         ) : (
-          <div className="text-center">{label}</div>
+          <div className="nodrag">{label}</div>
         )}
       </div>
 
