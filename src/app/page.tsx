@@ -90,38 +90,38 @@ function Home() {
             {nodes.length === 0 && !isLoading && (
               <div className="absolute inset-0 p-4 flex justify-center items-center">
                   {/* Feature Cards */}
-                  <Card className="absolute top-0 left-[2%] w-full max-w-[200px] bg-card/80 backdrop-blur-sm shadow-lg transform -rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20 hover:-rotate-1">
-                      <CardHeader className="items-center pb-2">
-                          <div className="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-full mb-2">
-                              <WandSparkles className="w-6 h-6 text-yellow-600 dark:text-yellow-400"/>
+                  <Card className="absolute top-0 left-[2%] w-full max-w-[180px] bg-card/80 backdrop-blur-sm shadow-lg transform -rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20 hover:-rotate-1">
+                      <CardHeader className="items-center pb-2 px-4">
+                          <div className="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-full mb-1">
+                              <WandSparkles className="w-5 h-5 text-yellow-600 dark:text-yellow-400"/>
                           </div>
-                          <CardTitle className="font-headline text-lg text-center">هيكلة ذكية فورية</CardTitle>
+                          <CardTitle className="font-headline text-base text-center">هيكلة ذكية فورية</CardTitle>
                       </CardHeader>
-                      <CardContent className="text-center text-sm leading-relaxed px-4 pb-4 text-muted-foreground">
+                      <CardContent className="text-center text-xs leading-relaxed px-3 pb-3 text-muted-foreground">
                           يقوم الذكاء الاصطناعي بتحليل فكرتك وتنظيمها تلقائيًا في هيكل منطقي ومتكامل.
                       </CardContent>
                   </Card>
 
-                  <Card className="absolute top-0 right-[2%] w-full max-w-[200px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-2 transition-transform duration-300 hover:scale-105 hover:z-20 hover:rotate-0">
-                      <CardHeader className="items-center pb-2">
-                          <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-2">
-                              <Palette className="w-6 h-6 text-blue-600 dark:text-blue-400"/>
+                  <Card className="absolute top-0 right-[2%] w-full max-w-[180px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-2 transition-transform duration-300 hover:scale-105 hover:z-20 hover:rotate-0">
+                      <CardHeader className="items-center pb-2 px-4">
+                          <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-1">
+                              <Palette className="w-5 h-5 text-blue-600 dark:text-blue-400"/>
                           </div>
-                          <CardTitle className="font-headline text-lg text-center">تحكم إبداعي كامل</CardTitle>
+                          <CardTitle className="font-headline text-base text-center">تحكم إبداعي كامل</CardTitle>
                       </CardHeader>
-                      <CardContent className="text-center text-sm leading-relaxed px-4 pb-4 text-muted-foreground">
+                      <CardContent className="text-center text-xs leading-relaxed px-3 pb-3 text-muted-foreground">
                             اسحب وأفلت العُقد، غيّر الألوان والأشكال، ونسّق الخطوط لتصميم خريطتك المثالية.
                       </CardContent>
                   </Card>
                   
-                  <Card className="absolute bottom-[5%] left-[5%] w-full max-w-[200px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20 hover:rotate-1">
-                      <CardHeader className="items-center pb-2">
-                            <div className="p-2 bg-green-100 dark:bg-green-900/50 rounded-full mb-2">
-                              <Download className="w-6 h-6 text-green-600 dark:text-green-400"/>
+                  <Card className="absolute bottom-[5%] left-[5%] w-full max-w-[180px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20 hover:rotate-1">
+                      <CardHeader className="items-center pb-2 px-4">
+                            <div className="p-2 bg-green-100 dark:bg-green-900/50 rounded-full mb-1">
+                              <Download className="w-5 h-5 text-green-600 dark:text-green-400"/>
                           </div>
-                          <CardTitle className="font-headline text-lg text-center">تصدير بجودة احترافية</CardTitle>
+                          <CardTitle className="font-headline text-base text-center">تصدير بجودة احترافية</CardTitle>
                       </CardHeader>
-                      <CardContent className="text-center text-sm leading-relaxed px-4 pb-4 text-muted-foreground">
+                      <CardContent className="text-center text-xs leading-relaxed px-3 pb-3 text-muted-foreground">
                           حمّل عملك النهائي كصورة PNG واضحة أو ملف PDF جاهز للطباعة بجودة فائقة.
                       </CardContent>
                   </Card>
