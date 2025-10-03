@@ -31,14 +31,13 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     childrenMap.get(edge.source)!.push(edge.target);
     parentMap.set(edge.target, edge.source);
   });
-  
-  let rootNode = nodes.find(n => !parentMap.has(n.id));
-  if (!rootNode) rootNode = nodes.length > 0 ? nodes[0] : undefined;
+
+  const roots = nodes.filter(n => !parentMap.has(n.id));
 
   const layoutedNodes: Node[] = [];
   const processedNodes = new Set<string>();
 
-  const layout = (nodeId: string, x: number, y: number, isRoot = false) => {
+  const layout = (nodeId: string, x: number, y: number, level = 0) => {
     const node = nodeMap.get(nodeId);
     if (!node || processedNodes.has(nodeId)) return;
 
@@ -48,20 +47,19 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     const children = childrenMap.get(nodeId) || [];
     const totalChildren = children.length;
     
-    // Simple vertical tree layout
-    const xOffset = x + 250;
-    const ySpacing = 100;
+    const ySpacing = 120;
+    const xOffset = x + 250; 
     let yStart = y - ((totalChildren - 1) * ySpacing) / 2;
 
     children.forEach((childId, index) => {
         const childY = yStart + (index * ySpacing);
-        layout(childId, xOffset, childY);
+        layout(childId, xOffset, childY, level + 1);
     });
   };
 
-  if(rootNode){
-    layout(rootNode.id, 0, 0, true);
-  }
+  roots.forEach((rootNode, index) => {
+    layout(rootNode.id, 0, index * 400); // Stagger multiple roots vertically
+  });
   
   nodes.forEach(node => {
       if (!processedNodes.has(node.id)) {
@@ -156,6 +154,19 @@ function Home() {
     setEdges(eds => [...eds, newEdge]);
   }, [nodes]);
 
+  const onNodesChange: OnNodesChange = useCallback(
+    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
+    [setNodes]
+  );
+  
+  const onEdgesChange: OnEdgesChange = useCallback(
+    (changes: EdgeChange[]) => {
+      if(isLocked) return;
+      setEdges((eds) => applyEdgeChanges(changes, eds))
+    },
+    [isLocked, setEdges]
+  );
+
   const nodeTypes = useMemo(() => ({
     custom: (props: any) => (
         <CustomNode
@@ -169,19 +180,6 @@ function Home() {
     ),
   }), [addNode, deleteNode, updateNodeLabel, updateNodeColor, updateNodeSize]);
 
-
-  const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
-    []
-  );
-  
-  const onEdgesChange: OnEdgesChange = useCallback(
-    (changes: EdgeChange[]) => {
-      if(isLocked) return;
-      setEdges((eds) => applyEdgeChanges(changes, eds))
-    },
-    [isLocked]
-  );
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
     setIsLoading(true);

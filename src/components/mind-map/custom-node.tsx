@@ -91,7 +91,7 @@ function CustomNode({ id, data, style, isConnectable, updateNodeLabel, addNode, 
       <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="!bg-stone-400" />
       <div
         style={nodeStyles}
-        className="nodrag px-4 py-2 shadow-md rounded-md border-2 w-full h-full flex items-center justify-center text-center transition-all"
+        className="px-4 py-2 shadow-md rounded-md border-2 w-full h-full flex items-center justify-center text-center transition-all"
       >
         {isEditing ? (
           <Textarea
@@ -100,12 +100,12 @@ function CustomNode({ id, data, style, isConnectable, updateNodeLabel, addNode, 
             onChange={(e) => setLabel(e.target.value)}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
-            className="w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
+            className="nodrag w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
             autoFocus
             style={textAreaStyle}
           />
         ) : (
-          <div className="w-full h-full cursor-grab">{label}</div>
+          <div className="w-full h-full">{label}</div>
         )}
       </div>
 
@@ -121,7 +121,7 @@ function CustomNode({ id, data, style, isConnectable, updateNodeLabel, addNode, 
           </div>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-1" side="bottom" onOpenAutoFocus={(e) => e.preventDefault()}>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 nodrag">
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleEditClick}>
               <Pencil className="h-4 w-4" />
             </Button>
