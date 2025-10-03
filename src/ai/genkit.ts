@@ -1,6 +1,6 @@
 import {genkit, Plugin} from 'genkit';
 import {googleAI} from '@genkit-ai/google-genai';
-import {next} from '@genkit-ai/next';
+import next from '@genkit-ai/next';
 
 const genkitPlugin: Plugin<any> = {
   name: 'genkit',
