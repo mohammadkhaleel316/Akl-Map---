@@ -1,5 +1,5 @@
 
-import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown, Settings } from "lucide-react";
+import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
@@ -72,7 +72,6 @@ export default function AppHeader({ onExportImage, onExportPdf, onToggleToolbar,
             <Tooltip>
                 <TooltipTrigger asChild>
                 <Button variant="outline" size="sm" onClick={onToggleToolbar} disabled={isMapEmpty}>
-                    <Settings className="h-4 w-4 ml-1" />
                     الأدوات
                 </Button>
                 </TooltipTrigger>

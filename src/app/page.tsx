@@ -56,6 +56,9 @@ function Home() {
     if (nodes.length > 0 && !isToolbarOpen) {
       setToolbarOpen(true);
     }
+     if (nodes.length === 0 && isToolbarOpen) {
+      setToolbarOpen(false);
+    }
   }, [nodes.length, isToolbarOpen]);
 
   return (
@@ -81,7 +84,7 @@ function Home() {
                   nodeTypes={nodeTypes}
                 />
               )}
-               {isToolbarOpen && nodes.length > 0 && (
+               {isToolbarOpen && (
                 <Toolbar 
                     reactFlowInstance={reactFlowInstance}
                     onClose={() => setToolbarOpen(false)}
