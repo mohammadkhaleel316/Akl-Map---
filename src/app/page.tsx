@@ -57,6 +57,7 @@ function Home() {
        <AppHeader
         onExportImage={() => exportAsImage(reactFlowInstance, backgroundColor)}
         onExportPdf={() => exportAsPdf(reactFlowInstance, backgroundColor)}
+        isMapEmpty={nodes.length === 0}
       />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="border-l" collapsible="offcanvas">
@@ -85,7 +86,7 @@ function Home() {
                 <div className="relative w-full max-w-5xl h-full flex items-center justify-center">
                     
                      {/* Feature Cards */}
-                    <Card className="pointer-events-auto absolute top-[20%] left-[10%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform -rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20">
+                    <Card className="pointer-events-auto absolute top-[15%] left-[10%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform -rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20 hover:-rotate-1">
                         <CardHeader className="items-center pb-2">
                             <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-2">
                                 <Palette className="w-6 h-6 text-blue-600 dark:text-blue-400"/>
@@ -97,7 +98,7 @@ function Home() {
                         </CardContent>
                     </Card>
 
-                    <Card className="pointer-events-auto absolute top-[15%] right-[8%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-2 transition-transform duration-300 hover:scale-105 hover:z-20">
+                    <Card className="pointer-events-auto absolute top-[20%] right-[8%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-2 transition-transform duration-300 hover:scale-105 hover:z-20 hover:rotate-0">
                         <CardHeader className="items-center pb-2">
                             <div className="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-full mb-2">
                                 <WandSparkles className="w-6 h-6 text-yellow-600 dark:text-yellow-400"/>
@@ -109,7 +110,7 @@ function Home() {
                         </CardContent>
                     </Card>
                     
-                    <Card className="pointer-events-auto absolute bottom-[20%] left-[25%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20">
+                    <Card className="pointer-events-auto absolute bottom-[15%] left-[25%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20 hover:rotate-1">
                         <CardHeader className="items-center pb-2">
                              <div className="p-2 bg-green-100 dark:bg-green-900/50 rounded-full mb-2">
                                 <Download className="w-6 h-6 text-green-600 dark:text-green-400"/>
@@ -176,5 +177,3 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
-
-    
