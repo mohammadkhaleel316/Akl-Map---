@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import NodeToolbar  from './node-toolbar';
 import { useStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
+import { getTextColorForBackground } from '@/lib/color-utils';
 
 function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>) {
   const [isEditing, setIsEditing] = useState(false);
@@ -18,23 +19,14 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
   const nodeColor = data.color || '#ffffff';
   const nodeShape = data.shape || 'rectangle';
   
-  // Determine text and border color based on the node's background color
-  const Luma = (c: string) => {
-    const hex = c.substring(1);
-    const rgb = parseInt(hex, 16);
-    const r = (rgb >> 16) & 0xff;
-    const g = (rgb >> 8) & 0xff;
-    const b = (rgb >> 0) & 0xff;
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const textColor = Luma(nodeColor) > 128 ? 'black' : 'white';
+  const textColor = getTextColorForBackground(nodeColor);
 
   const nodeStyles = {
     backgroundColor: nodeColor,
     color: textColor,
     borderColor: selected ? 'hsl(var(--primary))' : (textColor === 'white' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.5)'),
     width: style?.width || 180,
-    height: style?.width || 180, // for circle and diamond
+    height: nodeShape === 'rectangle' ? (style?.minHeight || 'auto') : (style?.width || 180),
   };
 
   const shapeClasses = {
@@ -91,7 +83,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
         className={cn(
             "p-2 shadow-md border-2 flex items-center justify-center text-center transition-all",
             shapeClasses[nodeShape as keyof typeof shapeClasses],
-            nodeShape === 'diamond' && '!h-auto', // override height for diamond
+            nodeShape === 'diamond' && '!h-auto aspect-square', // Make diamond a square
         )}
         onDoubleClick={handleDoubleClick}
       >

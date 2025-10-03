@@ -93,6 +93,11 @@ type RFState = {
   generateMap: (data: { input: string, inputType: 'topic' | 'text' }) => Promise<void>;
 };
 
+const defaultEdgeStyle = {
+    stroke: '#000',
+    strokeWidth: 2,
+};
+
 export const useStore = create<RFState>((set, get) => ({
   nodes: [],
   edges: [],
@@ -185,10 +190,10 @@ export const useStore = create<RFState>((set, get) => ({
         color: parentNode.data.color,
         shape: parentNode.data.shape || 'rectangle',
       },
-      style: { width: parentNode.style?.width || 180 },
+      style: { width: parentNode.style?.width || 180, minHeight: 50 },
       position: {
         x: parentNode.position.x,
-        y: parentNode.position.y + 120,
+        y: parentNode.position.y + (parentNode.style?.height || 50) + 70,
       },
     };
 
@@ -197,7 +202,8 @@ export const useStore = create<RFState>((set, get) => ({
       source: parentNodeId,
       target: newNodeId,
       animated: true,
-      type: get().edges[0]?.type || 'default'
+      type: get().edges[0]?.type || 'default',
+      style: defaultEdgeStyle
     };
 
     set({ nodes: [...get().nodes, newNode], edges: [...get().edges, newEdge] });
@@ -224,7 +230,7 @@ export const useStore = create<RFState>((set, get) => ({
         const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithDefaults, result.edges);
         set({
             nodes: layoutedNodes,
-            edges: layoutedEdges.map(edge => ({ ...edge, animated: true })),
+            edges: layoutedEdges.map(edge => ({ ...edge, animated: true, style: defaultEdgeStyle })),
         });
       } else {
         throw new Error('لم يتمكن الذكاء الاصطناعي من إنشاء الخريطة. حاول مرة أخرى.');
@@ -237,4 +243,3 @@ export const useStore = create<RFState>((set, get) => ({
     }
   },
 }));
-
