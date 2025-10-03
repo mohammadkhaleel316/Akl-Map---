@@ -1,8 +1,9 @@
 
-import { BrainCircuit, PanelLeftOpen, PanelRightOpen } from "lucide-react";
+import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
+import { Separator } from "./ui/separator";
 
 type AppHeaderProps = {
   onToggleToolbar: () => void;
@@ -12,23 +13,22 @@ type AppHeaderProps = {
   isMapEmpty: boolean;
 };
 
-export default function AppHeader({ onToggleToolbar }: AppHeaderProps) {
+export default function AppHeader({ onToggleToolbar, onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
 
   const { open: isSidebarOpen, toggleSidebar } = useSidebar();
   
   return (
     <header className="grid grid-cols-3 h-16 items-center border-b px-4 shrink-0">
       <div className="flex items-center justify-start gap-2">
-        <TooltipProvider>
+         <TooltipProvider>
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-                {isSidebarOpen ? <PanelRightOpen /> : <PanelLeftOpen />}
-                <span className="sr-only">{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
+              <Button variant="ghost" onClick={onToggleToolbar}>
+                الأدوات
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</p>
+              <p>فتح/إغلاق شريط الأدوات</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
@@ -41,14 +41,40 @@ export default function AppHeader({ onToggleToolbar }: AppHeaderProps) {
       </div>
       <div className="flex items-center justify-end gap-2">
         <TooltipProvider>
-           <Tooltip>
+          <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" onClick={onToggleToolbar}>
-                الأدوات
+              <Button variant="outline" size="sm" onClick={onExportImage} disabled={isMapEmpty}>
+                <ImageDown className="h-4 w-4" />
+                <span className="hidden sm:inline ml-2">تصدير صورة</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>فتح/إغلاق شريط الأدوات</p>
+              <p>تصدير كملف PNG</p>
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="outline" size="sm" onClick={onExportPdf} disabled={isMapEmpty}>
+                <FileDown className="h-4 w-4" />
+                <span className="hidden sm:inline ml-2">تصدير PDF</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>تصدير كملف PDF</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <Separator orientation="vertical" className="h-6 mx-2" />
+
+           <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+                {isSidebarOpen ? <PanelRightOpen /> : <PanelLeftOpen />}
+                <span className="sr-only">{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
