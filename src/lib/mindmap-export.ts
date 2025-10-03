@@ -1,10 +1,11 @@
+
 'use client';
 import type { ReactFlowInstance } from '@xyflow/react';
 import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 
 
-export const exportAsImage = (reactFlowInstance: ReactFlowInstance | null) => {
+export const exportAsImage = (reactFlowInstance: ReactFlowInstance | null, backgroundColor: string) => {
   if (!reactFlowInstance) {
     return;
   }
@@ -14,8 +15,6 @@ export const exportAsImage = (reactFlowInstance: ReactFlowInstance | null) => {
     return;
   }
   
-  const backgroundColor = viewport.style.backgroundColor;
-
   toPng(viewport, { cacheBust: true, pixelRatio: 2, backgroundColor })
     .then((dataUrl) => {
       const a = document.createElement('a');
@@ -28,7 +27,7 @@ export const exportAsImage = (reactFlowInstance: ReactFlowInstance | null) => {
     });
 };
 
-export const exportAsPdf = (reactFlowInstance: ReactFlowInstance | null) => {
+export const exportAsPdf = (reactFlowInstance: ReactFlowInstance | null, backgroundColor: string) => {
   if (!reactFlowInstance) {
     return;
   }
@@ -38,8 +37,6 @@ export const exportAsPdf = (reactFlowInstance: ReactFlowInstance | null) => {
     return;
   }
   
-  const backgroundColor = viewport.style.backgroundColor;
-
   toPng(viewport, { cacheBust: true, pixelRatio: 2, backgroundColor })
     .then((dataUrl) => {
       const { width, height } = viewport.getBoundingClientRect();
@@ -55,3 +52,5 @@ export const exportAsPdf = (reactFlowInstance: ReactFlowInstance | null) => {
       console.error('Failed to export as PDF', err);
     });
 };
+
+    

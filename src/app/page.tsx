@@ -193,8 +193,8 @@ function Home() {
        <AppHeader
         isToolbarOpen={isToolbarOpen}
         onToggleToolbar={toggleToolbar}
-        onExportImage={() => exportAsImage(reactFlowInstance)}
-        onExportPdf={() => exportAsPdf(reactFlowInstance)}
+        onExportImage={() => exportAsImage(reactFlowInstance, backgroundColor)}
+        onExportPdf={() => exportAsPdf(reactFlowInstance, backgroundColor)}
         isMapEmpty={nodes.length === 0}
       />
       <main className="flex flex-1 overflow-hidden">
@@ -262,3 +262,5 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
+
+    

@@ -23,16 +23,15 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
   const [label, setLabel] = useState(data.label);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   
-  const textColor = getTextColorForBackground(backgroundColor);
+  const contrastingColor = getTextColorForBackground(backgroundColor);
   const nodeStyles = {
-    backgroundColor: textColor === 'white' ? 'rgba(0,0,0,0.3)' : 'rgba(255,255,255,0.7)',
-    color: textColor,
-    borderColor: textColor,
+    backgroundColor: contrastingColor === 'white' ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.7)',
+    color: backgroundColor,
+    borderColor: backgroundColor,
   };
-
-  const handleDoubleClick = () => {
-    setIsEditing(true);
-  };
+  const textAreaStyle = {
+    color: backgroundColor,
+  }
 
   const handleEditClick = (e: MouseEvent) => {
     e.stopPropagation();
@@ -82,7 +81,6 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
     <>
       <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="!bg-stone-400" />
       <div
-        onDoubleClick={handleDoubleClick}
         style={nodeStyles}
         className={cn(
             "px-4 py-2 shadow-md rounded-md border-2 w-full h-full flex items-center justify-center text-center backdrop-blur-sm",
@@ -98,10 +96,10 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
             onKeyDown={handleKeyDown}
             className="nodrag w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
             autoFocus
-            style={{ color: textColor }}
+            style={textAreaStyle}
           />
         ) : (
-          <div className="w-full h-full">{label}</div>
+          <div className="nodrag w-full h-full">{label}</div>
         )}
       </div>
 
@@ -135,3 +133,5 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
 }
 
 export default CustomNode;
+
+    
