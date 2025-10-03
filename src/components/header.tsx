@@ -38,11 +38,11 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
       
       <div className="flex items-center justify-center gap-1 flex-1 min-w-0">
         <BrainCircuit className="h-10 w-10 text-primary drop-shadow" />
-        <div className="flex flex-col items-start leading-none">
-          <h1 className="text-xl font-bold font-headline truncate">
+        <div className="flex flex-col items-start justify-center">
+          <h1 className="text-xl font-bold font-headline truncate leading-tight">
             Akl Map
           </h1>
-          <span className="text-xs font-bold text-muted-foreground">عقل ماب</span>
+          <span className="text-xs font-bold text-muted-foreground leading-tight -mt-0.5">عقل ماب</span>
         </div>
       </div>
 
