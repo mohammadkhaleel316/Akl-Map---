@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, KeyboardEvent } from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -27,7 +27,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
   }, [id, label, updateNodeLabel]);
 
   const onKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    (e: KeyboardEvent<HTMLTextAreaElement>) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         onBlur();
@@ -102,4 +102,3 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
 }
 
 export default CustomNode;
-
