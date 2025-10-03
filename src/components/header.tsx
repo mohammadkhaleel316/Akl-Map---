@@ -3,6 +3,8 @@ import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
+import { useStore } from "@/lib/store";
+import { cn } from "@/lib/utils";
 
 type AppHeaderProps = {
   onExportImage: () => void;
@@ -11,16 +13,16 @@ type AppHeaderProps = {
 };
 
 export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
-
+  const { nodes } = useStore();
   const { open, toggleSidebar } = useSidebar();
   
   return (
-    <header className="flex h-16 items-center justify-between border-b px-4 shrink-0">
+    <header className="flex h-16 items-center justify-between border-b px-4 shrink-0 z-20 bg-background/80 backdrop-blur-sm">
       <div className="flex items-center gap-2">
          <TooltipProvider>
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={toggleSidebar} className="md:hidden">
+              <Button variant="ghost" size="icon" onClick={toggleSidebar} className={cn(nodes.length === 0 && 'invisible')}>
                 {open ? <PanelRightOpen /> : <PanelLeftOpen />}
                 <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
               </Button>
@@ -30,10 +32,6 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
-         <Button variant="ghost" size="icon" onClick={toggleSidebar} className="hidden md:flex">
-            {open ? <PanelRightOpen /> : <PanelLeftOpen />}
-            <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
-        </Button>
       </div>
       
       <div className="flex items-center justify-center flex-1 min-w-0">
@@ -75,5 +73,3 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
     </header>
   );
 }
-
-    

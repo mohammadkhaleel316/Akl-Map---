@@ -3,7 +3,7 @@
 
 import type { ReactFlowInstance } from '@xyflow/react';
 import { ReactFlowProvider } from '@xyflow/react';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import AppHeader from '@/components/header';
 import InputSection from '@/components/mind-map/input-section';
 import MindMapCanvas from '@/components/mind-map/mind-map-canvas';
@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/sidebar';
 import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
-import { BrainCircuit, Palette, Share2, Sparkles } from 'lucide-react';
+import { Download, Palette, Sparkles } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { useToast } from '@/hooks/use-toast';
 
@@ -38,7 +38,6 @@ function Home() {
   }), []);
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
-    setOpen(false);
     try {
       await generateMap(data);
     } catch (error) {
@@ -52,7 +51,7 @@ function Home() {
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-background text-foreground">
+    <div className="flex flex-col h-screen w-screen bg-background text-foreground dot-pattern">
        <AppHeader
         isMapEmpty={nodes.length === 0}
         onExportImage={() => exportAsImage(reactFlowInstance, backgroundColor)}
@@ -67,7 +66,7 @@ function Home() {
 
         <div className="flex-1 relative h-full">
             <ReactFlowProvider>
-              {!isLoading && (
+              {(nodes.length > 0 || isLoading) && (
                 <MindMapCanvas
                   onInit={setReactFlowInstance}
                   nodeTypes={nodeTypes}
@@ -82,72 +81,63 @@ function Home() {
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none p-4">
-                <div className="relative w-full h-full flex items-center justify-center">
+                <div className="relative w-full max-w-5xl h-full flex items-center justify-center">
                     
-                    {/* Sticky Notes */}
-                    <Card className="absolute top-[15%] left-[10%] max-w-[150px] bg-yellow-200/90 text-yellow-900 shadow-xl transform -rotate-12 transition-all duration-300 hover:scale-110 hover:z-20 z-10">
+                    {/* Feature Cards */}
+                    <Card className="pointer-events-auto absolute top-[10%] left-[5%] w-full max-w-[240px] bg-card shadow-lg transform -rotate-3 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
                         <CardHeader className="items-center pb-2">
-                            <div className="p-2 bg-yellow-400/20 rounded-full mb-2">
-                                <Sparkles className="w-5 h-5 text-yellow-700"/>
+                            <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-2">
+                                <Palette className="w-5 h-5 text-blue-600 dark:text-blue-400"/>
                             </div>
-                            <CardTitle className="font-headline text-sm">إنشاء ذكي</CardTitle>
+                            <CardTitle className="font-headline text-base">تحكم إبداعي كامل</CardTitle>
                         </CardHeader>
-                        <CardContent className="text-center text-[11px] leading-tight px-3 pb-3">
-                            <p>
-                                فقط اكتب فكرتك أو الصق نصًا، وسيقوم الذكاء الاصطناعي بتحليلها وتنظيمها في خريطة ذهنية متكاملة.
-                            </p>
+                        <CardContent className="text-center text-xs leading-relaxed px-4 pb-4 text-muted-foreground">
+                             اسحب وأفلت العُقد، غيّر الألوان والأشكال، ونسّق الخطوط لتصميم خريطتك المثالية.
                         </CardContent>
                     </Card>
 
-                    <Card className="absolute top-[15%] right-[10%] max-w-[150px] bg-blue-200/90 text-blue-900 shadow-xl transform rotate-12 transition-all duration-300 hover:scale-110 hover:z-20 z-10">
+                    <Card className="pointer-events-auto absolute top-[15%] right-[8%] w-full max-w-[240px] bg-card shadow-lg transform rotate-2 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
                         <CardHeader className="items-center pb-2">
-                             <div className="p-2 bg-blue-400/20 rounded-full mb-2">
-                                <Palette className="w-5 h-5 text-blue-700"/>
+                             <div className="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-full mb-2">
+                                <Sparkles className="w-5 h-5 text-yellow-600 dark:text-yellow-400"/>
                             </div>
-                            <CardTitle className="font-headline text-sm">تخصيص إبداعي</CardTitle>
+                            <CardTitle className="font-headline text-base">هيكلة ذكية فورية</CardTitle>
                         </CardHeader>
-                        <CardContent className="text-center text-[11px] leading-tight px-3 pb-3">
-                            <p>
-                                تحكم كامل في شكل ومظهر خريطتك. غير الألوان، الأشكال، وأنماط الاتصال لتناسب رؤيتك.
-                            </p>
+                        <CardContent className="text-center text-xs leading-relaxed px-4 pb-4 text-muted-foreground">
+                            يقوم الذكاء الاصطناعي بتحليل فكرتك وتنظيمها تلقائيًا في هيكل منطقي ومتكامل.
                         </CardContent>
                     </Card>
                     
-                    <Card className="absolute bottom-[20%] right-[15%] max-w-[150px] bg-green-200/90 text-green-900 shadow-xl transform rotate-6 transition-all duration-300 hover:scale-110 hover:z-20 z-10">
+                    <Card className="pointer-events-auto absolute bottom-[15%] left-[20%] w-full max-w-[240px] bg-card shadow-lg transform rotate-3 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
                         <CardHeader className="items-center pb-2">
-                             <div className="p-2 bg-green-400/20 rounded-full mb-2">
-                                <Share2 className="w-5 h-5 text-green-700"/>
+                             <div className="p-2 bg-green-100 dark:bg-green-900/50 rounded-full mb-2">
+                                <Download className="w-5 h-5 text-green-600 dark:text-green-400"/>
                             </div>
-                            <CardTitle className="font-headline text-sm">تصدير ومشاركة</CardTitle>
+                            <CardTitle className="font-headline text-base">تصدير بجودة احترافية</CardTitle>
                         </CardHeader>
-                        <CardContent className="text-center text-[11px] leading-tight px-3 pb-3">
-                            <p>
-                                صدر خريطتك الذهنية كصورة PNG أو ملف PDF عالي الجودة بضغطة زر لمشاركتها مع فريقك.
-                            </p>
+                        <CardContent className="text-center text-xs leading-relaxed px-4 pb-4 text-muted-foreground">
+                            حمّل عملك النهائي كصورة PNG واضحة أو ملف PDF جاهز للطباعة.
                         </CardContent>
                     </Card>
 
-                    {/* Main Welcome Message */}
-                    <div className="text-center max-w-2xl mx-auto z-0">
-                        <BrainCircuit className="w-24 h-24 text-primary/30 mx-auto mb-4" />
+                    {/* Main Welcome Message & Input */}
+                    <div className="pointer-events-auto text-center max-w-xl mx-auto z-10 w-full">
                         <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
                             حوّل أفكارك إلى خرائط ذهنية مذهلة
                         </h1>
-                        <p className="text-lg md:text-xl text-muted-foreground">
-                            ابدأ بكتابة موضوع أو نص في الشريط الجانبي ودع الذكاء الاصطناعي يبدع لك.
-                        </p>
+                         <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} inlineLayout />
                     </div>
                 </div>
               </div>
             )}
             {isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-background/50 backdrop-blur-sm">
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-background/50 backdrop-blur-sm z-30">
                 <div className="flex flex-col items-center gap-4">
                   <div className="relative w-24 h-24">
-                      <BrainCircuit className="w-full h-full text-primary/20" />
+                      <svg className="w-full h-full text-primary/20" fill="none" viewBox="0 0 101 89" xmlns="http://www.w3.org/2000/svg"><path d="M42.5 28.5C42.5 21.0441 48.5441 15 56 15C63.4559 15 69.5 21.0441 69.5 28.5M42.5 28.5C42.5 35.9559 36.4559 42 29 42C21.5441 42 15.5 35.9559 15.5 28.5C15.5 21.0441 21.5441 15 29 15C36.4559 15 42.5 21.0441 42.5 28.5ZM42.5 28.5H69.5M69.5 28.5C69.5 35.9559 75.5441 42 83 42C90.4559 42 96.5 35.9559 96.5 28.5C96.5 21.0441 90.4559 15 83 15C75.5441 15 69.5 21.0441 69.5 28.5ZM29 42V54.5M29 54.5H19.5L14.75 64M29 54.5H38.5L43.25 64M83 42V54.5M83 54-5H73.5L68.75 64M83 54.5H92.5L97.25 64M56 15C56 8.5 50.5 3 44 3C37.5 3 32 8.5 32 15C32 21.5 37.5 27 44 27C50.5 27 56 21.5 56 15ZM56 28.5V47M56 47C56 59 46 63 46 63M56 47C56 59 66 63 66 63M46 63V71M46 71L41.5 86.5M46 71L50.5 86.5M66 63V71M66 71L61.5 86.5M66 71L70.5 86.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                       <div className="absolute inset-0 overflow-hidden">
                           <div className="h-full w-full bg-primary animate-pulse" style={{ clipPath: 'inset(100% 0 0 0)', animation: 'fill-up 2s ease-in-out infinite' }}>
-                             <BrainCircuit className="w-24 h-24 text-primary-foreground" />
+                             <svg className="w-full h-full text-primary-foreground" fill="none" viewBox="0 0 101 89" xmlns="http://www.w3.org/2000/svg"><path d="M42.5 28.5C42.5 21.0441 48.5441 15 56 15C63.4559 15 69.5 21.0441 69.5 28.5M42.5 28.5C42.5 35.9559 36.4559 42 29 42C21.5441 42 15.5 35.9559 15.5 28.5C15.5 21.0441 21.5441 15 29 15C36.4559 15 42.5 21.0441 42.5 28.5ZM42.5 28.5H69.5M69.5 28.5C69.5 35.9559 75.5441 42 83 42C90.4559 42 96.5 35.9559 96.5 28.5C96.5 21.0441 90.4559 15 83 15C75.5441 15 69.5 21.0441 69.5 28.5ZM29 42V54.5M29 54.5H19.5L14.75 64M29 54.5H38.5L43.25 64M83 42V54.5M83 54-5H73.5L68.75 64M83 54.5H92.5L97.25 64M56 15C56 8.5 50.5 3 44 3C37.5 3 32 8.5 32 15C32 21.5 37.5 27 44 27C50.5 27 56 21.5 56 15ZM56 28.5V47M56 47C56 59 46 63 46 63M56 47C56 59 66 63 66 63M46 63V71M46 71L41.5 86.5M46 71L50.5 86.5M66 63V71M66 71L61.5 86.5M66 71L70.5 86.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                           </div>
                       </div>
                   </div>
@@ -178,3 +168,5 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
+
+    

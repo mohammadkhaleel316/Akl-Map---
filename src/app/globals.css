@@ -1,9 +1,16 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
   font-family: theme('fontFamily.body');
+}
+
+.dot-pattern {
+    background-color: hsl(var(--background));
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 16px 16px;
 }
 
 @layer base {
@@ -45,7 +52,7 @@ body {
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+    --card: 224 71% 4%;
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
@@ -86,3 +93,5 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+    
