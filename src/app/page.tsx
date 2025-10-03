@@ -21,22 +21,66 @@ import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
-  if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
+  // If AI provided positions, use them.
+  if (nodes.every(node => node.position && (node.position.x !== 0 || node.position.y !== 0))) {
     return { nodes, edges };
   }
 
-  const nodeWidth = 180;
-  const nodeHeight = 50;
-  const nodesWithPositions = nodes.map((node, i) => ({
-    ...node,
-    position: {
-      x: (i % 5) * (nodeWidth + 60),
-      y: Math.floor(i / 5) * (nodeHeight + 60)
-    },
-  }));
+  // Fallback to auto-layout if no positions from AI
+  if (nodes.length === 0) return { nodes: [], edges: [] };
 
-  return { nodes: nodesWithPositions, edges };
+  const nodeMap = new Map(nodes.map(n => [n.id, n]));
+  const childrenMap = new Map<string, string[]>();
+  edges.forEach(edge => {
+    if (!childrenMap.has(edge.source)) childrenMap.set(edge.source, []);
+    childrenMap.get(edge.source)!.push(edge.target);
+  });
+  
+  const rootNode = nodes.find(n => !edges.some(e => e.target === n.id));
+  if (!rootNode) { // Fallback if no clear root is found
+      const { nodes: layoutedNodes } = getGridLayout(nodes);
+      return { nodes: layoutedNodes, edges };
+  }
+
+  const layout = (nodeId: string, x: number, y: number, level: number): Node[] => {
+    const node = nodeMap.get(nodeId);
+    if (!node) return [];
+
+    const layouted: Node[] = [{ ...node, position: { x, y } }];
+    const children = childrenMap.get(nodeId) || [];
+    const radius = 250 + level * 50;
+    const angleStep = children.length > 1 ? (2 * Math.PI) / children.length : 0;
+
+    children.forEach((childId, i) => {
+      const angle = angleStep * i - Math.PI / 2; // Start from top
+      const childX = x + radius * Math.cos(angle);
+      const childY = y + radius * Math.sin(angle);
+      layouted.push(...layout(childId, childX, childY, level + 1));
+    });
+
+    return layouted;
+  };
+  
+  const finalNodes = layout(rootNode.id, 0, 0, 0);
+  const finalNodeMap = new Map(finalNodes.map(n => [n.id, n]));
+  const allLayoutedNodes = nodes.map(n => finalNodeMap.get(n.id) || n);
+
+
+  return { nodes: allLayoutedNodes, edges };
 };
+
+const getGridLayout = (nodes: Node[]) => {
+    const nodeWidth = 180;
+    const nodeHeight = 50;
+    const nodesWithPositions = nodes.map((node, i) => ({
+      ...node,
+      position: {
+        x: (i % 5) * (nodeWidth + 60),
+        y: Math.floor(i / 5) * (nodeHeight + 60)
+      },
+    }));
+    return { nodes: nodesWithPositions };
+}
 
 function Home() {
   const [nodes, setNodes] = useState<Node[]>([]);
@@ -48,7 +92,7 @@ function Home() {
 
   const { toast } = useToast();
 
-  const updateNodeLabel = (nodeId: string, label: string) => {
+  const updateNodeLabel = useCallback((nodeId: string, label: string) => {
     setNodes((nds) =>
       nds.map((node) => {
         if (node.id === nodeId) {
@@ -57,12 +101,12 @@ function Home() {
         return node;
       })
     );
-  };
+  }, []);
   
   const deleteNode = useCallback((nodeId: string) => {
     setNodes(nds => nds.filter(node => node.id !== nodeId));
     setEdges(eds => eds.filter(edge => edge.source !== nodeId && edge.target !== nodeId));
-  }, [setNodes, setEdges]);
+  }, []);
 
   const addNode = useCallback((parentNodeId: string) => {
     const parentNode = nodes.find(node => node.id === parentNodeId);
@@ -90,7 +134,7 @@ function Home() {
   
     setNodes(nds => [...nds, newNode]);
     setEdges(eds => [...eds, newEdge]);
-  }, [nodes, setNodes, setEdges]);
+  }, [nodes]);
 
   const nodeTypes = useMemo(() => ({
       custom: (props: any) => (
@@ -102,17 +146,17 @@ function Home() {
         />
     ),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [addNode, deleteNode, updateNodeLabel]);
+  }), []);
 
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
-    [setNodes]
+    []
   );
   
   const onEdgesChange: OnEdgesChange = useCallback(
     (changes: EdgeChange[]) => setEdges((eds) => applyEdgeChanges(changes, eds)),
-    [setEdges]
+    []
   );
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
