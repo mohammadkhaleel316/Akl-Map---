@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/sidebar';
 import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
-import { Download, Palette, Sparkles, BrainCircuit } from 'lucide-react';
+import { Download, Palette, Sparkles, WandSparkles } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
@@ -41,6 +41,7 @@ function Home() {
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
     try {
       await generateMap(data);
+      setOpen(false); // Close sidebar on generation
     } catch (error) {
       console.error(error);
       toast({
@@ -81,52 +82,53 @@ function Home() {
                )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none p-4">
+              <div className="absolute inset-0 flex items-center justify-center p-4">
                 <div className="relative w-full max-w-5xl h-full flex items-center justify-center">
                     
-                    {/* Feature Cards */}
-                    <Card className="pointer-events-auto absolute top-[15%] left-[8%] w-full max-w-[200px] bg-card shadow-lg transform -rotate-3 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
-                        <CardHeader className="items-center pb-2">
-                            <div className="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-full mb-2">
-                                <Sparkles className="w-5 h-5 text-yellow-600 dark:text-yellow-400"/>
-                            </div>
-                            <CardTitle className="font-headline text-base">هيكلة ذكية فورية</CardTitle>
-                        </CardHeader>
-                        <CardContent className="text-center text-xs leading-relaxed px-4 pb-4 text-muted-foreground">
-                            يقوم الذكاء الاصطناعي بتحليل فكرتك وتنظيمها تلقائيًا في هيكل منطقي ومتكامل.
-                        </CardContent>
-                    </Card>
-
-                    <Card className="pointer-events-auto absolute top-[10%] right-[5%] w-full max-w-[200px] bg-card shadow-lg transform rotate-2 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
+                     {/* Feature Cards */}
+                    <Card className="pointer-events-auto absolute top-[20%] left-[10%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform -rotate-3 transition-transform duration-300 hover:-rotate-1 hover:scale-105 hover:z-20">
                         <CardHeader className="items-center pb-2">
                             <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-2">
-                                <Palette className="w-5 h-5 text-blue-600 dark:text-blue-400"/>
+                                <Palette className="w-6 h-6 text-blue-600 dark:text-blue-400"/>
                             </div>
-                            <CardTitle className="font-headline text-base">تحكم إبداعي كامل</CardTitle>
+                            <CardTitle className="font-headline text-lg text-center">تحكم إبداعي كامل</CardTitle>
                         </CardHeader>
-                        <CardContent className="text-center text-xs leading-relaxed px-4 pb-4 text-muted-foreground">
+                        <CardContent className="text-center text-sm leading-relaxed px-4 pb-4 text-muted-foreground">
                              اسحب وأفلت العُقد، غيّر الألوان والأشكال، ونسّق الخطوط لتصميم خريطتك المثالية.
                         </CardContent>
                     </Card>
-                    
-                    <Card className="pointer-events-auto absolute bottom-[15%] right-[20%] w-full max-w-[200px] bg-card shadow-lg transform rotate-3 transition-all duration-300 hover:rotate-0 hover:scale-105 hover:z-20">
+
+                    <Card className="pointer-events-auto absolute top-[15%] right-[8%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-2 transition-transform duration-300 hover:rotate-1 hover:scale-105 hover:z-20">
                         <CardHeader className="items-center pb-2">
-                             <div className="p-2 bg-green-100 dark:bg-green-900/50 rounded-full mb-2">
-                                <Download className="w-5 h-5 text-green-600 dark:text-green-400"/>
+                            <div className="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-full mb-2">
+                                <WandSparkles className="w-6 h-6 text-yellow-600 dark:text-yellow-400"/>
                             </div>
-                            <CardTitle className="font-headline text-base">تصدير بجودة احترافية</CardTitle>
+                            <CardTitle className="font-headline text-lg text-center">هيكلة ذكية فورية</CardTitle>
                         </CardHeader>
-                        <CardContent className="text-center text-xs leading-relaxed px-4 pb-4 text-muted-foreground">
-                            حمّل عملك النهائي كصورة PNG واضحة أو ملف PDF جاهز للطباعة.
+                        <CardContent className="text-center text-sm leading-relaxed px-4 pb-4 text-muted-foreground">
+                            يقوم الذكاء الاصطناعي بتحليل فكرتك وتنظيمها تلقائيًا في هيكل منطقي ومتكامل.
                         </CardContent>
                     </Card>
+                    
+                    <Card className="pointer-events-auto absolute bottom-[20%] left-[25%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-3 transition-transform duration-300 hover:rotate-1 hover:scale-105 hover:z-20">
+                        <CardHeader className="items-center pb-2">
+                             <div className="p-2 bg-green-100 dark:bg-green-900/50 rounded-full mb-2">
+                                <Download className="w-6 h-6 text-green-600 dark:text-green-400"/>
+                            </div>
+                            <CardTitle className="font-headline text-lg text-center">تصدير بجودة احترافية</CardTitle>
+                        </CardHeader>
+                        <CardContent className="text-center text-sm leading-relaxed px-4 pb-4 text-muted-foreground">
+                            حمّل عملك النهائي كصورة PNG واضحة أو ملف PDF جاهز للطباعة بجودة فائقة.
+                        </CardContent>
+                    </Card>
+
 
                     {/* Main Welcome Message & Input */}
                     <div className="pointer-events-auto text-center max-w-xl mx-auto z-10 w-full">
                         <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
                             حوّل أفكارك إلى خرائط ذهنية مذهلة
                         </h1>
-                        <p className="text-lg text-muted-foreground mb-8">
+                        <p className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
                             ابدأ بفكرة أو موضوع، أو الصق نصًا، ودع الذكاء الاصطناعي يبني لك خريطة ذهنية متكاملة في ثوانٍ.
                         </p>
                         <Button size="lg" className="font-bold" onClick={() => setOpen(true)}>
@@ -175,3 +177,5 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
+
+    
