@@ -1,7 +1,7 @@
 
 'use client';
 
-import { FileText, Image as ImageIcon, Maximize, Minimize, Expand, Lock, Unlock } from 'lucide-react';
+import { FileText, Image as ImageIcon, Plus, Minus, Expand, Lock, Unlock } from 'lucide-react';
 import type { ReactFlowInstance } from '@xyflow/react';
 
 import { Button } from '@/components/ui/button';
@@ -50,7 +50,7 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" onClick={onZoomIn} disabled={isDisabled}>
-                <Maximize className="h-5 w-5" />
+                <Plus className="h-5 w-5" />
                 <span className="sr-only">تكبير</span>
               </Button>
             </TooltipTrigger>
@@ -62,7 +62,7 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" onClick={onZoomOut} disabled={isDisabled}>
-                <Minimize className="h-5 w-5" />
+                <Minus className="h-5 w-5" />
                 <span className="sr-only">تصغير</span>
               </Button>
             </TooltipTrigger>
