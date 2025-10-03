@@ -65,7 +65,7 @@ function Home() {
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground dot-pattern">
-       <AppHeader onExportImage={handleExportImage} onExportPdf={handleExportPdf} />
+       <AppHeader onExportImage={handleExportImage} onExportPdf={handleExportPdf} isMapEmpty={nodes.length === 0} />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
@@ -88,8 +88,8 @@ function Home() {
                )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center p-4">
-                <div className="relative w-full max-w-5xl h-full flex items-center justify-center">
+              <div className="absolute inset-0 flex justify-center p-4 pt-20">
+                <div className="relative w-full max-w-5xl h-full">
                     
                      {/* Feature Cards */}
                     <Card className="pointer-events-auto absolute top-[5%] left-[2%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform -rotate-3 transition-transform duration-300 hover:scale-105 hover:z-20 hover:-rotate-1">
@@ -130,7 +130,7 @@ function Home() {
 
 
                     {/* Main Welcome Message & Input */}
-                    <div className="pointer-events-auto text-center max-w-xl mx-auto z-10 w-full">
+                    <div className="pointer-events-auto text-center max-w-xl mx-auto z-10 w-full pt-16">
                         <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
                             حوّل أفكارك إلى خرائط ذهنية مذهلة
                         </h1>
