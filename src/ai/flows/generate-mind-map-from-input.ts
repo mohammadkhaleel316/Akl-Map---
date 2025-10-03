@@ -62,12 +62,12 @@ const prompt = ai.definePrompt({
       }
     ]
   }
-  \n  {% if inputType === 'topic' %}
+  \n  {{#if (eq inputType 'topic')}}
   The input is a topic: {{{input}}}.
-  {% else %}
+  {{else}}
   The input is a text: {{{input}}}.
   Analyze the text, extract the main idea and sub-ideas, and organize them into a mind map structure.
-  {% endif %}`,
+  {{/if}}`,
 });
 
 const generateMindMapFromInputFlow = ai.defineFlow(
