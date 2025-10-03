@@ -54,25 +54,44 @@ function Home() {
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => {
-      const selectChange = changes.find(change => change.type === 'select' && change.selected);
-      if (selectChange) {
-        const nodeId = (selectChange as { id: string }).id;
-        setSelectedNode(nodes.find(node => node.id === nodeId) || null);
-      } else if (changes.some(change => change.type === 'select' && !change.selected)) {
-        setSelectedNode(null);
-      }
-      
-      const positionChange = changes.find(change => change.type === 'position');
-      if (positionChange && selectedNode) {
-          const newPosition = (positionChange as {position: XYPosition}).position;
-          if (newPosition) {
-            setSelectedNode(prev => prev ? {...prev, position: newPosition} : null);
+      setNodes((currentNodes) => {
+        const nextNodes = applyNodeChanges(changes, currentNodes);
+  
+        const selectionChange = changes.find(
+          (change) => change.type === 'select'
+        );
+  
+        if (selectionChange) {
+          if (selectionChange.selected) {
+            const node = nextNodes.find((n) => n.id === selectionChange.id);
+            setSelectedNode(node || null);
+          } else if (selectedNode?.id === selectionChange.id) {
+            // Deselecting the currently selected node
+            const anyOtherNodeSelected = changes.some(
+              (c) => c.type === 'select' && c.id !== selectionChange.id && c.selected
+            );
+            if (!anyOtherNodeSelected) {
+              setSelectedNode(null);
+            }
           }
-      }
-
-      setNodes((nds) => applyNodeChanges(changes, nds));
+        } else {
+            // If there's a position change on the selected node, update its state
+            const positionChange = changes.find(
+              (change) =>
+                change.type === 'position' &&
+                change.id === selectedNode?.id &&
+                'position' in change &&
+                change.position
+            );
+    
+            if (positionChange && 'position' in positionChange && positionChange.position) {
+                setSelectedNode((sn) => (sn ? { ...sn, position: positionChange.position! } : null));
+            }
+        }
+        return nextNodes;
+      });
     },
-    [setNodes, nodes, selectedNode]
+    [setNodes, selectedNode]
   );
   
   const onEdgesChange: OnEdgesChange = useCallback(
@@ -144,18 +163,20 @@ function Home() {
   const toggleToolbar = () => setToolbarOpen(prev => !prev);
   const onToggleLock = () => setIsLocked((prev) => !prev);
 
+  const onPaneClick = () => {
+    setSelectedNode(null);
+    const changes: NodeChange[] = nodes.filter(n => n.selected).map(n => ({ type: 'select', id: n.id, selected: false }));
+    onNodesChange(changes);
+  };
+
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
-      <AppHeader
+       <AppHeader
         reactFlowInstance={reactFlowInstance}
         hasNodes={nodes.length > 0}
         onToggleToolbar={toggleToolbar}
-      >
-        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
-          <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
-        </Button>
-      </AppHeader>
+        isToolbarOpen={isToolbarOpen}
+      />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
@@ -171,7 +192,7 @@ function Home() {
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
                 onInit={setReactFlowInstance}
-                onPaneClick={() => setSelectedNode(null)}
+                onPaneClick={onPaneClick}
                 isLocked={isLocked}
               />
                {isToolbarOpen && (
@@ -223,3 +244,5 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
+
+    

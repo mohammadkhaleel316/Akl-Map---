@@ -18,7 +18,7 @@ type NodeToolbarProps = {
 };
 
 export default function NodeToolbar({ node, onDelete, onAdd }: NodeToolbarProps) {
-  if (!node.selected || !node.position) {
+  if (!node.position) {
     return null;
   }
   
@@ -61,3 +61,5 @@ export default function NodeToolbar({ node, onDelete, onAdd }: NodeToolbarProps)
     </div>
   );
 }
+
+    
