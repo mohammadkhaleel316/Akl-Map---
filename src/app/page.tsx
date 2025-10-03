@@ -54,11 +54,7 @@ function Home() {
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground dot-pattern">
-       <AppHeader
-        onExportImage={() => exportAsImage(reactFlowInstance, backgroundColor)}
-        onExportPdf={() => exportAsPdf(reactFlowInstance, backgroundColor)}
-        isMapEmpty={nodes.length === 0}
-      />
+       <AppHeader/>
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
