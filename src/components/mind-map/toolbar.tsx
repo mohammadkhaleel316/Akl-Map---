@@ -65,7 +65,43 @@ export default function Toolbar({
   return (
     <div className="absolute top-4 left-4 z-10">
       <TooltipProvider>
-        <div className="flex items-center gap-1 rounded-lg bg-card border p-1 shadow-lg">
+        <div className="grid grid-cols-4 gap-1 rounded-lg bg-card border p-1 shadow-lg">
+          
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={onZoomIn} disabled={isDisabled} className="h-8 w-8">
+                <ZoomIn className="h-4 w-4" />
+                <span className="sr-only">تكبير</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              <p>تكبير</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={onZoomOut} disabled={isDisabled} className="h-8 w-8">
+                <ZoomOut className="h-4 w-4" />
+                <span className="sr-only">تصغير</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              <p>تصغير</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={onFitView} disabled={isDisabled} className="h-8 w-8">
+                <Expand className="h-4 w-4" />
+                <span className="sr-only">ملائمة الشاشة</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              <p>ملائمة الشاشة</p>
+            </TooltipContent>
+          </Tooltip>
           
           <Tooltip>
             <TooltipTrigger asChild>
@@ -126,46 +162,6 @@ export default function Toolbar({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <div className="w-px h-6 bg-border mx-1"></div>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onZoomIn} disabled={isDisabled} className="h-8 w-8">
-                <ZoomIn className="h-4 w-4" />
-                <span className="sr-only">تكبير</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              <p>تكبير</p>
-            </TooltipContent>
-          </Tooltip>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onZoomOut} disabled={isDisabled} className="h-8 w-8">
-                <ZoomOut className="h-4 w-4" />
-                <span className="sr-only">تصغير</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              <p>تصغير</p>
-            </TooltipContent>
-          </Tooltip>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onFitView} disabled={isDisabled} className="h-8 w-8">
-                <Expand className="h-4 w-4" />
-                <span className="sr-only">ملائمة الشاشة</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              <p>ملائمة الشاشة</p>
-            </TooltipContent>
-          </Tooltip>
-
-          <div className="w-px h-6 bg-border mx-1"></div>
-
           <Tooltip>
             <TooltipTrigger asChild>
               <div className="relative h-8 w-8 flex items-center justify-center rounded-md hover:bg-accent">
@@ -185,6 +181,7 @@ export default function Toolbar({
               <p>لون الخلفية</p>
             </TooltipContent>
           </Tooltip>
+
         </div>
       </TooltipProvider>
     </div>
