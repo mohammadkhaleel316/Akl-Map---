@@ -1,6 +1,6 @@
 'use client';
 
-import { FileJson, FileText, Image as ImageIcon, Maximize, Minimize, Expand } from 'lucide-react';
+import { FileText, Image as ImageIcon, Maximize, Minimize, Expand } from 'lucide-react';
 import type { ReactFlowInstance } from '@xyflow/react';
 
 import { Button } from '@/components/ui/button';
@@ -10,16 +10,13 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { exportAsJson, exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
+import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 
 type ToolbarProps = {
   reactFlowInstance: ReactFlowInstance | null;
 };
 
 export default function Toolbar({ reactFlowInstance }: ToolbarProps) {
-  const onJsonExport = () => {
-    exportAsJson(reactFlowInstance);
-  };
 
   const onImageExport = () => {
     exportAsImage(reactFlowInstance);
@@ -84,18 +81,6 @@ export default function Toolbar({ reactFlowInstance }: ToolbarProps) {
           </Tooltip>
 
           <div className="h-6 w-px bg-border mx-1"></div>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onJsonExport} disabled={isDisabled}>
-                <FileJson className="h-5 w-5" />
-                <span className="sr-only">تصدير كـ JSON</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              <p>تصدير كـ JSON</p>
-            </TooltipContent>
-          </Tooltip>
 
           <Tooltip>
             <TooltipTrigger asChild>

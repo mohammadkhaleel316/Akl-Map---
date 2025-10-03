@@ -4,25 +4,6 @@ import { toPng } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 
 
-export const exportAsJson = (reactFlowInstance: ReactFlowInstance | null) => {
-  if (!reactFlowInstance) {
-    return;
-  }
-
-  const flow = reactFlowInstance.toObject();
-  const jsonString = JSON.stringify(flow, null, 2);
-  const blob = new Blob([jsonString], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'akl-map.json';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-};
-
 export const exportAsImage = (reactFlowInstance: ReactFlowInstance | null) => {
   if (!reactFlowInstance) {
     return;
