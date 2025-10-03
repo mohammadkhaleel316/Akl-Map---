@@ -1,6 +1,5 @@
 
 'use client';
-import { useState, useEffect } from "react";
 import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
@@ -27,10 +26,9 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
                 size="icon" 
                 onClick={toggleSidebar}
                 className={cn(
-                    !open && 'relative'
+                  !open && "animate-pulse bg-primary/20"
                 )}
                >
-                 {!open && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/50 opacity-75"></span>}
                 {open ? <PanelRightOpen /> : <PanelLeftOpen />}
                 <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
               </Button>
@@ -81,5 +79,6 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
     </header>
   );
 }
+
 
 
