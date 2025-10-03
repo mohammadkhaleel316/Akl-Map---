@@ -8,11 +8,10 @@ import { Separator } from "./ui/separator";
 type AppHeaderProps = {
   onExportImage: () => void;
   onExportPdf: () => void;
-  onToggleToolbar: () => void;
   isMapEmpty: boolean;
 };
 
-export default function AppHeader({ onExportImage, onExportPdf, onToggleToolbar, isMapEmpty }: AppHeaderProps) {
+export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: AppHeaderProps) {
 
   const { open: isSidebarOpen, toggleSidebar } = useSidebar();
   
@@ -62,21 +61,6 @@ export default function AppHeader({ onExportImage, onExportPdf, onToggleToolbar,
                 </TooltipTrigger>
                 <TooltipContent>
                 <p>تصدير كملف PDF</p>
-                </TooltipContent>
-            </Tooltip>
-            </TooltipProvider>
-
-            <Separator orientation="vertical" className="h-6 mx-2 hidden sm:block" />
-            
-            <TooltipProvider>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button variant="outline" size="sm" onClick={onToggleToolbar} disabled={isMapEmpty}>
-                    الأدوات
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                <p>إظهار/إخفاء الأدوات</p>
                 </TooltipContent>
             </Tooltip>
             </TooltipProvider>

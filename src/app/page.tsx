@@ -30,7 +30,6 @@ function Home() {
   const { toast } = useToast();
 
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
-  const [isToolbarOpen, setToolbarOpen] = useState(false);
 
   // useMemo is essential here to prevent re-renders of the whole canvas
   const nodeTypes = useMemo(() => ({
@@ -50,16 +49,6 @@ function Home() {
     }
   };
   
-  const toggleToolbar = () => setToolbarOpen(prev => !prev);
-  
-  useEffect(() => {
-    if (nodes.length > 0 && !isToolbarOpen) {
-      setToolbarOpen(true);
-    }
-     if (nodes.length === 0 && isToolbarOpen) {
-      setToolbarOpen(false);
-    }
-  }, [nodes.length, isToolbarOpen]);
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
@@ -67,7 +56,6 @@ function Home() {
         isMapEmpty={nodes.length === 0}
         onExportImage={() => exportAsImage(reactFlowInstance, backgroundColor)}
         onExportPdf={() => exportAsPdf(reactFlowInstance, backgroundColor)}
-        onToggleToolbar={toggleToolbar}
       />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
@@ -84,7 +72,7 @@ function Home() {
                   nodeTypes={nodeTypes}
                 />
               )}
-               {isToolbarOpen && (
+               {nodes.length > 0 && !isLoading && (
                 <Toolbar 
                     reactFlowInstance={reactFlowInstance}
                 />

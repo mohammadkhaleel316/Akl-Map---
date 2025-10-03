@@ -65,16 +65,16 @@ export default function Toolbar({
   return (
     <div className="absolute top-4 left-4 z-10">
       <TooltipProvider>
-        <div className="flex flex-col items-center gap-2 rounded-lg bg-card border p-2 shadow-lg relative">
+        <div className="flex items-center gap-1 rounded-lg bg-card border p-1 shadow-lg">
           
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={toggleLock}>
-                {isLocked ? <Lock className="h-5 w-5" /> : <Unlock className="h-5 w-5" />}
+              <Button variant="ghost" size="icon" onClick={toggleLock} className="h-8 w-8">
+                {isLocked ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
                 <span className="sr-only">{isLocked ? 'فتح القفل' : 'قفل'}</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>{isLocked ? 'فتح القفل' : 'قفل الحركة'}</p>
             </TooltipContent>
           </Tooltip>
@@ -83,17 +83,17 @@ export default function Toolbar({
             <Tooltip>
               <TooltipTrigger asChild>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" disabled={isDisabled}>
-                    <Shapes className="h-5 w-5" />
+                  <Button variant="ghost" size="icon" disabled={isDisabled} className="h-8 w-8">
+                    <Shapes className="h-4 w-4" />
                     <span className="sr-only">تغيير شكل العقد</span>
                   </Button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
-              <TooltipContent side="right">
+              <TooltipContent side="bottom">
                 <p>تغيير شكل العقد</p>
               </TooltipContent>
             </Tooltip>
-            <DropdownMenuContent side="right">
+            <DropdownMenuContent side="bottom">
               <DropdownMenuItem onClick={() => setAllNodesShape('rectangle')}>مستطيل</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllNodesShape('circle')}>دائرة</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllNodesShape('diamond')}>معين</DropdownMenuItem>
@@ -104,17 +104,17 @@ export default function Toolbar({
             <Tooltip>
               <TooltipTrigger asChild>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" disabled={isDisabled}>
-                    <Share2 className="h-5 w-5" />
+                  <Button variant="ghost" size="icon" disabled={isDisabled} className="h-8 w-8">
+                    <Share2 className="h-4 w-4" />
                     <span className="sr-only">تغيير نمط الخطوط</span>
                   </Button>
                 </DropdownMenuTrigger>              
               </TooltipTrigger>
-              <TooltipContent side="right">
+              <TooltipContent side="bottom">
                 <p>تغيير نمط الخطوط</p>
               </TooltipContent>
             </Tooltip>
-            <DropdownMenuContent side="right">
+            <DropdownMenuContent side="bottom">
               <DropdownMenuItem onClick={() => setAllEdgesType('default')}>منحني (Bezier)</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllEdgesType('straight')}>مستقيم</DropdownMenuItem>
               <DropdownMenuItem onClick={() => setAllEdgesType('step')}>متدرج</DropdownMenuItem>
@@ -126,51 +126,51 @@ export default function Toolbar({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <div className="w-full h-px bg-border my-1"></div>
+          <div className="w-px h-6 bg-border mx-1"></div>
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onZoomIn} disabled={isDisabled}>
-                <ZoomIn className="h-5 w-5" />
+              <Button variant="ghost" size="icon" onClick={onZoomIn} disabled={isDisabled} className="h-8 w-8">
+                <ZoomIn className="h-4 w-4" />
                 <span className="sr-only">تكبير</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>تكبير</p>
             </TooltipContent>
           </Tooltip>
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onZoomOut} disabled={isDisabled}>
-                <ZoomOut className="h-5 w-5" />
+              <Button variant="ghost" size="icon" onClick={onZoomOut} disabled={isDisabled} className="h-8 w-8">
+                <ZoomOut className="h-4 w-4" />
                 <span className="sr-only">تصغير</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>تصغير</p>
             </TooltipContent>
           </Tooltip>
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onFitView} disabled={isDisabled}>
-                <Expand className="h-5 w-5" />
+              <Button variant="ghost" size="icon" onClick={onFitView} disabled={isDisabled} className="h-8 w-8">
+                <Expand className="h-4 w-4" />
                 <span className="sr-only">ملائمة الشاشة</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>ملائمة الشاشة</p>
             </TooltipContent>
           </Tooltip>
 
-          <div className="w-full h-px bg-border my-1"></div>
+          <div className="w-px h-6 bg-border mx-1"></div>
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <div className="relative p-2 rounded-md hover:bg-accent">
+              <div className="relative h-8 w-8 flex items-center justify-center rounded-md hover:bg-accent">
                 <label htmlFor="bg-color-picker" className="cursor-pointer">
-                  <Palette className="h-5 w-5" />
+                  <Palette className="h-4 w-4" />
                   <input
                     id="bg-color-picker"
                     type="color"
@@ -181,7 +181,7 @@ export default function Toolbar({
                 </label>
               </div>
             </TooltipTrigger>
-            <TooltipContent side="right">
+            <TooltipContent side="bottom">
               <p>لون الخلفية</p>
             </TooltipContent>
           </Tooltip>
