@@ -62,17 +62,12 @@ const prompt = ai.definePrompt({
       }
     ]
   }
-  \n  {{#if (eq inputType 'topic')}}
-  The input is a topic: {{{input}}}.
-  {{else}}
-  The input is a text: {{{input}}}.
-  Analyze the text, extract the main idea and sub-ideas, and organize them into a mind map structure.
-  {{/if}}`,
-  template: {
-    helpers: {
-        eq: (a: any, b: any) => a === b,
-    },
-  },
+  
+  The input type is '{{{inputType}}}'. The input is: '{{{input}}}'.
+  
+  If the input type is 'text', analyze the text, extract the main idea and sub-ideas, and organize them into a mind map structure.
+  If the input type is 'topic', generate a mind map based on that topic.
+  `,
 });
 
 
