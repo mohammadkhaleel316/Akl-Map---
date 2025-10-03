@@ -65,7 +65,7 @@ function Home() {
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground dot-pattern">
-       <AppHeader onExportImage={handleExportImage} onExportPdf={handleExportPdf} isMapEmpty={nodes.length === 0} />
+       <AppHeader onExportImage={handleExportImage} onExportPdf={handleExportPdf} />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
@@ -104,7 +104,7 @@ function Home() {
                         </CardContent>
                     </Card>
 
-                    <Card className="pointer-events-auto absolute top-[10%] right-[2%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-2 transition-transform duration-300 hover:scale-105 hover:z-20 hover:rotate-0">
+                    <Card className="pointer-events-auto absolute top-[5%] right-[2%] w-full max-w-[220px] bg-card/80 backdrop-blur-sm shadow-lg transform rotate-2 transition-transform duration-300 hover:scale-105 hover:z-20 hover:rotate-0">
                         <CardHeader className="items-center pb-2">
                             <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-2">
                                 <Palette className="w-6 h-6 text-blue-600 dark:text-blue-400"/>
