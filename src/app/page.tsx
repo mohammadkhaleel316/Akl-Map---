@@ -54,7 +54,6 @@ function Home() {
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => {
-      // Update selectedNode when a node is selected or its position changes
       const selectChange = changes.find(change => change.type === 'select' && change.selected);
       if (selectChange) {
         const nodeId = (selectChange as { id: string }).id;
@@ -116,6 +115,31 @@ function Home() {
     setEdges(eds => eds.filter(edge => edge.source !== nodeId && edge.target !== nodeId));
     setSelectedNode(null);
   };
+
+  const addNode = (parentNodeId: string) => {
+    const parentNode = nodes.find(node => node.id === parentNodeId);
+    if (!parentNode || !parentNode.position) return;
+  
+    const newNodeId = `${Date.now()}`;
+    const newNode: Node = {
+      id: newNodeId,
+      data: { label: 'عقدة جديدة' },
+      position: {
+        x: parentNode.position.x,
+        y: parentNode.position.y + 100, 
+      },
+    };
+  
+    const newEdge: Edge = {
+      id: `e${parentNodeId}-${newNodeId}`,
+      source: parentNodeId,
+      target: newNodeId,
+      animated: true,
+    };
+  
+    setNodes(nds => [...nds, newNode]);
+    setEdges(eds => [...eds, newEdge]);
+  };
   
   const toggleToolbar = () => setToolbarOpen(prev => !prev);
   const onToggleLock = () => setIsLocked((prev) => !prev);
@@ -127,12 +151,8 @@ function Home() {
         hasNodes={nodes.length > 0}
       >
         <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
+          {open ? <PanelRightOpen /> : <PanelLeftOpen />}
           <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
-        </Button>
-        <Button variant="ghost" size="icon" onClick={toggleToolbar}>
-          <Wrench className="h-5 w-5" />
-          <span className="sr-only">إظهار شريط الأدوات</span>
         </Button>
       </AppHeader>
       <main className="flex flex-1 overflow-hidden">
@@ -171,6 +191,7 @@ function Home() {
                 <NodeToolbar
                   node={selectedNode}
                   onDelete={() => deleteNode(selectedNode.id)}
+                  onAdd={() => addNode(selectedNode.id)}
                 />
                )}
             </ReactFlowProvider>

@@ -2,7 +2,7 @@
 'use client';
 
 import type { Node } from '@xyflow/react';
-import { Trash2 } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Tooltip,
@@ -14,9 +14,10 @@ import {
 type NodeToolbarProps = {
   node: Node;
   onDelete: () => void;
+  onAdd: () => void;
 };
 
-export default function NodeToolbar({ node, onDelete }: NodeToolbarProps) {
+export default function NodeToolbar({ node, onDelete, onAdd }: NodeToolbarProps) {
   if (!node.selected || !node.position) {
     return null;
   }
@@ -33,6 +34,17 @@ export default function NodeToolbar({ node, onDelete }: NodeToolbarProps) {
     <div style={style} className="nodrag nopan">
       <TooltipProvider>
         <div className="flex items-center gap-1 rounded-lg bg-card border p-1 shadow-lg">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onAdd}>
+                <Plus className="h-4 w-4" />
+                <span className="sr-only">إضافة عقدة</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="top">
+              <p>إضافة عقدة</p>
+            </TooltipContent>
+          </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onDelete}>

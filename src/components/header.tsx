@@ -1,4 +1,4 @@
-import { FileText, Image as ImageIcon } from "lucide-react";
+import { FileText, Image as ImageIcon, Wrench } from "lucide-react";
 import Logo from "./logo";
 import type { ReactFlowInstance } from "@xyflow/react";
 import { exportAsImage, exportAsPdf } from "@/lib/mindmap-export";
