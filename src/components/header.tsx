@@ -29,7 +29,7 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
                   !open && "animate-pulse bg-primary/20"
                 )}
                >
-                {open ? <PanelRightOpen /> : <PanelLeftOpen />}
+                {open ? <PanelRightOpen className="text-primary"/> : <PanelLeftOpen className="text-primary"/>}
                 <span className="sr-only">{open ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
               </Button>
             </TooltipTrigger>
@@ -79,6 +79,3 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
     </header>
   );
 }
-
-
-
