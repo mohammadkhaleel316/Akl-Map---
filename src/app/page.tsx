@@ -46,7 +46,7 @@ const SidebarToggle = () => {
         <Button 
             variant="ghost" 
             size="icon"
-            className="absolute top-1/2 -translate-y-1/2 left-full z-20 bg-background hover:bg-muted rounded-l-none rounded-r-md border-l-0 border"
+            className="absolute top-1/2 -translate-y-1/2 -left-10 z-20 bg-background hover:bg-muted rounded-r-none rounded-l-md border-r-0 border"
             onClick={toggleSidebar}
         >
             {open ? <PanelLeftClose /> : <PanelLeftOpen />}
