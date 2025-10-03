@@ -66,7 +66,7 @@ export default function Toolbar({
     <div className="absolute top-4 left-4 z-10">
       <TooltipProvider>
         <div className="flex flex-col items-center gap-2 rounded-lg bg-card border p-2 shadow-lg relative">
-
+          
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" onClick={toggleLock}>
