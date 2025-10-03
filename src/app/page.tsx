@@ -71,6 +71,7 @@ function Home() {
                 <MindMapCanvas
                   onInit={setReactFlowInstance}
                   nodeTypes={nodeTypes}
+                  minZoom={0.1}
                 />
               )}
                {nodes.length > 0 && !isLoading && (
