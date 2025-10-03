@@ -46,7 +46,7 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
   return (
     <div className="absolute top-4 left-4 z-10">
       <TooltipProvider>
-        <div className="flex items-center gap-2 rounded-lg bg-card border p-2 shadow-lg">
+        <div className="flex flex-col items-center gap-2 rounded-lg bg-card border p-2 shadow-lg">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" onClick={onZoomIn} disabled={isDisabled}>
@@ -54,7 +54,7 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
                 <span className="sr-only">تكبير</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent side="right">
               <p>تكبير</p>
             </TooltipContent>
           </Tooltip>
@@ -66,7 +66,7 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
                 <span className="sr-only">تصغير</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent side="right">
               <p>تصغير</p>
             </TooltipContent>
           </Tooltip>
@@ -78,12 +78,12 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
                 <span className="sr-only">ملائمة الشاشة</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent side="right">
               <p>ملائمة الشاشة</p>
             </TooltipContent>
           </Tooltip>
 
-          <div className="h-6 w-px bg-border mx-1"></div>
+          <div className="w-6 h-px bg-border my-1"></div>
           
           <Tooltip>
             <TooltipTrigger asChild>
@@ -92,12 +92,12 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
                 <span className="sr-only">{isLocked ? 'إلغاء القفل' : 'قفل'}</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent side="right">
               <p>{isLocked ? 'إلغاء قفل التعديل' : 'قفل التعديل'}</p>
             </TooltipContent>
           </Tooltip>
 
-          <div className="h-6 w-px bg-border mx-1"></div>
+          <div className="w-6 h-px bg-border my-1"></div>
 
           <Tooltip>
             <TooltipTrigger asChild>
@@ -106,7 +106,7 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
                 <span className="sr-only">تصدير كـ PNG</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent side="right">
               <p>تصدير كـ PNG</p>
             </TooltipContent>
           </Tooltip>
@@ -118,7 +118,7 @@ export default function Toolbar({ reactFlowInstance, isLocked, onLockToggle }: T
                 <span className="sr-only">تصدير كـ PDF</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="bottom">
+            <TooltipContent side="right">
               <p>تصدير كـ PDF</p>
             </TooltipContent>
           </Tooltip>
