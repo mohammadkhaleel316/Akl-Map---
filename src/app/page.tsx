@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/sidebar';
 import { ReactFlowProvider } from '@xyflow/react';
 import { Button } from '@/components/ui/button';
-import { PanelRightOpen, PanelRightClose } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
@@ -46,10 +46,10 @@ const SidebarToggle = () => {
         <Button 
             variant="ghost" 
             size="icon"
-            className="absolute top-1/2 -translate-y-1/2 right-full z-20 bg-background hover:bg-muted rounded-r-none rounded-l-md border-r-0 border"
+            className="absolute top-1/2 -translate-y-1/2 left-full z-20 bg-background hover:bg-muted rounded-l-none rounded-r-md border-l-0 border"
             onClick={toggleSidebar}
         >
-            {open ? <PanelRightClose /> : <PanelRightOpen />}
+            {open ? <PanelLeftClose /> : <PanelLeftOpen />}
         </Button>
     )
 }
@@ -157,6 +157,6 @@ const HomePageWrapper = () => (
     <SidebarProvider defaultOpen={true}>
         <Home />
     </SidebarProvider>
-)
+);
 
 export default HomePageWrapper;
