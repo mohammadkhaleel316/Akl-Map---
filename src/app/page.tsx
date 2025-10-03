@@ -87,7 +87,7 @@ function Home() {
                {isToolbarOpen && (
                 <Toolbar 
                     reactFlowInstance={reactFlowInstance}
-                    onClose={() => setToolbarOpen(false)}
+                    onClose={toggleToolbar}
                 />
                )}
             </ReactFlowProvider>
