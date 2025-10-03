@@ -26,19 +26,20 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
     color: textColor,
     borderColor: selected ? 'hsl(var(--primary))' : (textColor === 'white' ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.5)'),
     width: style?.width || 180,
+    minHeight: style?.minHeight || 'auto',
     height: nodeShape === 'rectangle' ? (style?.minHeight || 'auto') : (style?.width || 180),
   };
 
   const shapeClasses = {
       rectangle: 'rounded-md',
       circle: 'rounded-full',
-      diamond: 'transform rotate-45',
+      diamond: 'transform rotate-45 scale-[0.707]',
   }
 
   const innerShapeClasses = {
       rectangle: '',
       circle: '',
-      diamond: 'transform -rotate-45',
+      diamond: 'transform -rotate-45 scale-[1.414]',
   }
 
   const textAreaStyle = {
@@ -83,7 +84,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
         className={cn(
             "p-2 shadow-md border-2 flex items-center justify-center text-center transition-all",
             shapeClasses[nodeShape as keyof typeof shapeClasses],
-            nodeShape === 'diamond' && '!h-auto aspect-square', // Make diamond a square
+            nodeShape !== 'rectangle' && 'aspect-square'
         )}
         onDoubleClick={handleDoubleClick}
       >
@@ -100,7 +101,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
                 style={textAreaStyle}
             />
             ) : (
-            <div className="w-full h-full p-2">{label}</div>
+            <div className="w-full h-full p-2 flex items-center justify-center">{label}</div>
             )}
         </div>
       </div>
