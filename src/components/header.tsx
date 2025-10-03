@@ -1,26 +1,26 @@
-import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
+import { PanelLeftOpen, PanelRightOpen, Wrench } from "lucide-react";
 import Logo from "./logo";
 import { useSidebar } from "./ui/sidebar";
 import { Button } from "./ui/button";
 
-export default function AppHeader() {
+type AppHeaderProps = {
+  onToggleToolbar: () => void;
+};
+
+export default function AppHeader({ onToggleToolbar }: AppHeaderProps) {
   const { open, toggleSidebar } = useSidebar();
   
   return (
     <header className="grid grid-cols-3 h-16 items-center border-b px-4 shrink-0">
-      <div className="flex items-center justify-start">
-        {!open && (
-           <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-             <PanelRightOpen />
-             <span className="sr-only">Open sidebar</span>
-           </Button>
-        )}
-        {open && (
-           <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-             <PanelLeftOpen />
-             <span className="sr-only">Close sidebar</span>
-           </Button>
-        )}
+      <div className="flex items-center justify-start gap-2">
+        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+          {open ? <PanelLeftOpen /> : <PanelRightOpen />}
+          <span className="sr-only">{open ? 'Close' : 'Open'} sidebar</span>
+        </Button>
+        <Button variant="ghost" size="icon" onClick={onToggleToolbar}>
+            <Wrench />
+            <span className="sr-only">Toggle Toolbar</span>
+        </Button>
       </div>
       <div className="flex items-center justify-center gap-3">
         <Logo className="h-8 w-8 text-primary" />

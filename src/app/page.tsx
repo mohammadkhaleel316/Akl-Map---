@@ -41,6 +41,7 @@ function Home() {
   const [edges, setEdges] = useState<Edge[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
+  const [isToolbarVisible, setIsToolbarVisible] = useState(false);
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const { toast } = useToast();
   const { setOpen } = useSidebar();
@@ -84,7 +85,7 @@ function Home() {
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
-      <AppHeader />
+      <AppHeader onToggleToolbar={() => setIsToolbarVisible(v => !v)} />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
@@ -102,7 +103,9 @@ function Home() {
                 onInit={setReactFlowInstance}
                 isLocked={isLocked}
               />
-                <Toolbar reactFlowInstance={reactFlowInstance} isLocked={isLocked} onLockToggle={() => setIsLocked(l => !l)} />
+              {isToolbarVisible && (
+                 <Toolbar reactFlowInstance={reactFlowInstance} isLocked={isLocked} onLockToggle={() => setIsLocked(l => !l)} />
+              )}
             </ReactFlowProvider>
             {nodes.length === 0 && !isLoading && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
