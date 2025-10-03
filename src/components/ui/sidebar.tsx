@@ -137,7 +137,7 @@ const SidebarProvider = React.forwardRef<
           <div
             style={
               {
-                "--sidebar-width": SIDEBAR_WIDTH,
+                "--sidebar-width": "22rem",
                 "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
                 ...style,
               } as React.CSSProperties
@@ -203,7 +203,7 @@ const Sidebar = React.forwardRef<
             className="w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
             style={
               {
-                "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+                "--sidebar-width": "18rem",
               } as React.CSSProperties
             }
             side={side}
@@ -215,17 +215,13 @@ const Sidebar = React.forwardRef<
       )
     }
 
-    if (!open) {
-      return null;
-    }
-
     return (
       <div
         ref={ref}
         className={cn(
-          "group peer hidden md:block text-sidebar-foreground",
+          "group peer text-sidebar-foreground",
           "h-full transition-all duration-200 ease-in-out",
-           open ? "w-[--sidebar-width]" : "w-0",
+           open ? "w-[--sidebar-width] md:block" : "w-0 hidden",
            className
         )}
         data-state={state}
@@ -749,3 +745,5 @@ export {
   SidebarTrigger,
   useSidebar,
 }
+
+    

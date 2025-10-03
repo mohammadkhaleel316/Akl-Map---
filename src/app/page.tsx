@@ -61,7 +61,7 @@ function Home() {
         onExportPdf={() => exportAsPdf(reactFlowInstance, backgroundColor)}
       />
       <main className="flex flex-1 overflow-hidden">
-        <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
+        <Sidebar side="right" className="w-full border-l" collapsible="offcanvas">
             <SidebarContent className="p-4">
               <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
             </SidebarContent>
@@ -131,5 +131,7 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
+
+    
 
     
