@@ -13,6 +13,7 @@ import {
   SidebarProvider,
   Sidebar,
   SidebarContent,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
@@ -28,6 +29,7 @@ function Home() {
     generateMap
   } = useStore();
   const { toast } = useToast();
+  const { setOpen } = useSidebar();
 
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
 
@@ -38,6 +40,7 @@ function Home() {
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
     try {
+      setOpen(false);
       await generateMap(data);
     } catch (error) {
       console.error(error);
