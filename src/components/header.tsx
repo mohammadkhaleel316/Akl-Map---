@@ -1,5 +1,5 @@
 
-import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown, Settings } from "lucide-react";
+import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
@@ -37,7 +37,7 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
       </div>
       
       <div className="flex items-center justify-center gap-2 flex-1 min-w-0">
-        <BrainCircuit className="h-9 w-9 text-primary" />
+        <BrainCircuit className="h-10 w-10 text-primary drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]" />
         <div className="flex flex-col items-start leading-none">
           <h1 className="text-xl font-bold font-headline truncate">
             Akl Map
