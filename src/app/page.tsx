@@ -18,6 +18,7 @@ import CustomNode from '@/components/mind-map/custom-node';
 import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
 import { BrainCircuit } from 'lucide-react';
 import { useStore } from '@/lib/store';
+import { useToast } from '@/hooks/use-toast';
 
 function Home() {
   const { 
@@ -29,6 +30,7 @@ function Home() {
     setBackgroundColor,
     generateMap
   } = useStore();
+  const { toast } = useToast();
 
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const [isToolbarOpen, setToolbarOpen] = useState(false);
@@ -38,7 +40,16 @@ function Home() {
   }), []);
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
-    await generateMap(data);
+    try {
+      await generateMap(data);
+    } catch (error) {
+      console.error(error);
+      toast({
+        variant: 'destructive',
+        title: 'حدث خطأ',
+        description: error instanceof Error ? error.message : 'An unknown error occurred.',
+      });
+    }
   };
   
   const toggleToolbar = () => setToolbarOpen(prev => !prev);
@@ -128,5 +139,3 @@ const HomePageWrapper = () => (
 );
 
 export default HomePageWrapper;
-
-    

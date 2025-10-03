@@ -12,7 +12,6 @@ import {
   applyEdgeChanges,
 } from '@xyflow/react';
 import { generateMindMapFromInput } from '@/ai/flows/generate-mind-map-from-input';
-import { useToast } from '@/hooks/use-toast';
 
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
@@ -205,13 +204,8 @@ export const useStore = create<RFState>((set, get) => ({
         throw new Error('لم يتمكن الذكاء الاصطناعي من إنشاء الخريطة. حاول مرة أخرى.');
       }
     } catch (error) {
-        const { toast } = useToast();
         console.error(error);
-        toast({
-            variant: 'destructive',
-            title: 'حدث خطأ',
-            description: error instanceof Error ? error.message : 'An unknown error occurred.',
-        });
+        throw error; // Re-throw the error to be caught by the component
     } finally {
       set({ isLoading: false });
     }
