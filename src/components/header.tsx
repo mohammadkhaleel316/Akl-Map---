@@ -11,14 +11,9 @@ export default function AppHeader() {
           Akl Map <span className="text-base font-normal text-muted-foreground">| عقل ماب</span>
         </h1>
       </div>
-      <div className="md:hidden">
+      <div>
         <SidebarTrigger />
       </div>
-      {open && (
-        <div className="hidden md:block">
-            <SidebarTrigger />
-        </div>
-      )}
     </header>
   );
 }

@@ -98,11 +98,11 @@ export default function Home() {
   };
 
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={true}>
       <div className="flex flex-col h-screen w-screen bg-background text-foreground">
         <AppHeader />
         <main className="flex flex-1 overflow-hidden">
-          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
+          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="icon">
             <SidebarContent className="p-4">
               <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
             </SidebarContent>
@@ -119,7 +119,6 @@ export default function Home() {
                 />
                  <Toolbar reactFlowInstance={reactFlowInstance} />
               </ReactFlowProvider>
-              <SidebarToggle />
               {nodes.length === 0 && !isLoading && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <Card className="max-w-md text-center bg-background/80 backdrop-blur-sm">
