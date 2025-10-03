@@ -18,6 +18,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
   
   const nodeColor = data.color || '#ffffff';
   const nodeShape = data.shape || 'rectangle';
+  const fontSize = data.fontSize || 14;
   
   const textColor = getTextColorForBackground(nodeColor);
 
@@ -28,6 +29,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
     width: style?.width || 180,
     minHeight: style?.minHeight || 'auto',
     height: nodeShape === 'circle' || nodeShape === 'diamond' ? (style?.width || 180) : 'auto',
+    fontSize: `${fontSize}px`,
   };
 
   const shapeClasses = {
@@ -48,6 +50,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>
 
   const textAreaStyle = {
     color: textColor,
+    fontSize: `${fontSize}px`,
   }
 
   const handleDoubleClick = () => {

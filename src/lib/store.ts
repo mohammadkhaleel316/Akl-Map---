@@ -37,10 +37,10 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     const getSubtreeHeight = (id: string): number => {
         const childIds = childrenMap.get(id) || [];
         if (childIds.length === 0) return 120; // Height for a single node
-        return childIds.map(getSubtreeHeight).reduce((sum, h) => sum + h, 0);
+        return childIds.map(childId => getSubtreeHeight(childId)).reduce((sum, h) => sum + h, 0);
     };
 
-    const layout = (nodeId: string, x: number, y: number, level = 0, parentY = 0) => {
+    const layout = (nodeId: string, x: number, y: number, level = 0) => {
         const node = nodeMap.get(nodeId);
         if (!node || processedNodes.has(nodeId)) return;
         processedNodes.add(nodeId);
@@ -57,19 +57,12 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
             children.forEach((childId) => {
                 const childSubtreeHeight = getSubtreeHeight(childId);
                 const childY = currentY + childSubtreeHeight / 2;
-                layout(childId, nodeX + 250, childY, level + 1, nodeY);
+                layout(childId, nodeX + 250, childY, level + 1);
                 currentY += childSubtreeHeight;
             });
-            const firstChild = layoutedNodes.find(n => n.id === children[0]);
-            const lastChild = layoutedNodes.find(n => n.id === children[children.length - 1]);
-            
-            if (firstChild && firstChild.position && lastChild && lastChild.position) {
-                 nodeY = (firstChild.position.y + lastChild.position.y) / 2;
-            } else {
-                 const childPositions = children.map(cid => layoutedNodes.find(n => n.id === cid)?.position.y || 0).filter(p => p !== 0);
-                 if(childPositions.length > 0) {
-                    nodeY = (Math.min(...childPositions) + Math.max(...childPositions)) / 2;
-                 }
+            const childPositions = children.map(cid => layoutedNodes.find(n => n.id === cid)?.position.y || 0).filter(p => p !== 0);
+            if(childPositions.length > 0) {
+                nodeY = (Math.min(...childPositions) + Math.max(...childPositions)) / 2;
             }
         }
         
@@ -81,7 +74,6 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
         layout(root.id, 0, (totalHeight / 2) + (index * (totalHeight + 100)));
     });
     
-    // Position any remaining orphan nodes
     nodes.forEach(node => {
       if (!processedNodes.has(node.id)) {
            layoutedNodes.push({
@@ -108,6 +100,7 @@ type RFState = {
   updateNodeLabel: (nodeId: string, label: string) => void;
   updateNodeColor: (nodeId: string, color: string) => void;
   updateNodeSize: (nodeId: string, increment: number) => void;
+  updateNodeFontSize: (nodeId: string, increment: number) => void;
   setAllNodesShape: (shape: string) => void;
   setAllEdgesType: (type: 'default' | 'straight' | 'step' | 'smoothstep') => void;
   toggleAllEdgesAnimation: (animated: boolean) => void;
@@ -178,6 +171,18 @@ export const useStore = create<RFState>((set, get) => ({
       }),
     });
   },
+  updateNodeFontSize: (nodeId, increment) => {
+    set({
+        nodes: get().nodes.map((node) => {
+            if (node.id === nodeId) {
+                const currentSize = node.data.fontSize || 14;
+                const newSize = Math.max(8, currentSize + increment); // Set a min size of 8px
+                return { ...node, data: { ...node.data, fontSize: newSize } };
+            }
+            return node;
+        }),
+    });
+  },
     setAllNodesShape: (shape: string) => {
         set({
         nodes: get().nodes.map((node) => ({
@@ -214,6 +219,7 @@ export const useStore = create<RFState>((set, get) => ({
         label: 'عقدة جديدة',
         color: parentNode.data.color,
         shape: parentNode.data.shape || 'rectangle',
+        fontSize: parentNode.data.fontSize || 14,
       },
       style: { width: parentNode.style?.width || 180, minHeight: 50 },
       position: {
@@ -250,7 +256,7 @@ export const useStore = create<RFState>((set, get) => ({
           ...node,
           type: 'custom',
           style: { width: 180, minHeight: 50 },
-          data: { ...node.data, color: '#ffffff', shape: 'rectangle' }
+          data: { ...node.data, color: '#ffffff', shape: 'rectangle', fontSize: 14 }
         }));
         const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(nodesWithDefaults, result.edges);
         set({
