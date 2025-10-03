@@ -8,7 +8,14 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Button } from '@/components/ui/button';
 import { Plus, Trash2 } from 'lucide-react';
 
-function CustomNode({ id, data, isConnectable }: NodeProps) {
+interface CustomNodeProps extends NodeProps {
+    updateNodeLabel: (nodeId: string, label: string) => void;
+    addNode: (parentNodeId: string) => void;
+    deleteNode: (nodeId: string) => void;
+}
+
+
+function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteNode }: CustomNodeProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [label, setLabel] = useState(data.label);
 
@@ -18,8 +25,8 @@ function CustomNode({ id, data, isConnectable }: NodeProps) {
 
   const onBlur = useCallback(() => {
     setIsEditing(false);
-    data.updateNodeLabel(id, label);
-  }, [id, label, data]);
+    updateNodeLabel(id, label);
+  }, [id, label, updateNodeLabel]);
 
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -65,10 +72,10 @@ function CustomNode({ id, data, isConnectable }: NodeProps) {
         </PopoverTrigger>
         <PopoverContent className="w-auto p-1" side="bottom">
           <div className="flex items-center gap-1">
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => data.addNode(id)}>
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => addNode(id)}>
               <Plus className="h-4 w-4" />
             </Button>
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => data.deleteNode(id)}>
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => deleteNode(id)}>
               <Trash2 className="h-4 w-4 text-destructive" />
             </Button>
           </div>

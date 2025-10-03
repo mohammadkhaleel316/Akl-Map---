@@ -17,6 +17,8 @@ import {
   SidebarContent,
 } from '@/components/ui/sidebar';
 import CustomNode from '@/components/mind-map/custom-node';
+import { exportAsImage, exportAsPdf } from '@/lib/mindmap-export';
+
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
@@ -57,12 +59,12 @@ function Home() {
     );
   };
   
-  const deleteNode = (nodeId: string) => {
+  const deleteNode = useCallback((nodeId: string) => {
     setNodes(nds => nds.filter(node => node.id !== nodeId));
     setEdges(eds => eds.filter(edge => edge.source !== nodeId && edge.target !== nodeId));
-  };
+  }, [setNodes, setEdges]);
 
-  const addNode = (parentNodeId: string) => {
+  const addNode = useCallback((parentNodeId: string) => {
     const parentNode = nodes.find(node => node.id === parentNodeId);
     if (!parentNode || !parentNode.position) return;
   
@@ -88,12 +90,19 @@ function Home() {
   
     setNodes(nds => [...nds, newNode]);
     setEdges(eds => [...eds, newEdge]);
-  };
+  }, [nodes, setNodes, setEdges]);
 
   const nodeTypes = useMemo(() => ({
-      custom: (props: any) => <CustomNode {...props} data={{ ...props.data, updateNodeLabel, addNode, deleteNode }} />,
+      custom: (props: any) => (
+        <CustomNode
+            {...props}
+            updateNodeLabel={updateNodeLabel}
+            addNode={addNode}
+            deleteNode={deleteNode}
+        />
+    ),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), []);
+  }), [addNode, deleteNode]);
 
 
   const onNodesChange: OnNodesChange = useCallback(
@@ -139,8 +148,11 @@ function Home() {
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
        <AppHeader
-        onToggleToolbar={toggleToolbar}
         isToolbarOpen={isToolbarOpen}
+        onToggleToolbar={toggleToolbar}
+        onExportImage={() => exportAsImage(reactFlowInstance)}
+        onExportPdf={() => exportAsPdf(reactFlowInstance)}
+        isMapEmpty={nodes.length === 0}
       />
       <main className="flex flex-1 overflow-hidden">
         <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
