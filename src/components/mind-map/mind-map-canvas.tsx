@@ -3,7 +3,6 @@
 import '@xyflow/react/dist/style.css';
 import {
   Background,
-  Controls,
   MiniMap,
   ReactFlow,
   useNodesState,
@@ -84,7 +83,6 @@ export default function MindMapCanvas({
       proOptions={{ hideAttribution: true }}
       nodeOrigin={[0.5, 0.5]}
     >
-      <Controls />
       <MiniMap />
       <Background variant="dots" gap={12} size={1} />
     </ReactFlow>

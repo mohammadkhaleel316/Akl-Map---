@@ -15,7 +15,9 @@ import {
   SidebarInset,
   SidebarContent,
   SidebarHeader,
+  SidebarRail,
 } from '@/components/ui/sidebar';
+import { Controls } from '@xyflow/react';
 
 // A simple grid layout function as a fallback if the AI doesn't provide positions
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
@@ -74,7 +76,8 @@ export default function Home() {
       <div className="flex flex-col h-screen w-screen bg-background text-foreground">
         <AppHeader />
         <main className="flex flex-1 overflow-hidden">
-          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="icon">
+          <Sidebar side="right" className="w-full max-w-sm border-l" collapsible="offcanvas">
+            <SidebarRail />
             <SidebarContent className="p-4">
               <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
             </SidebarContent>
@@ -88,6 +91,7 @@ export default function Home() {
                 setEdges={setEdges}
                 setReactFlowInstance={setReactFlowInstance}
               />
+              <Controls className="absolute top-4 right-4 z-10" />
               {nodes.length === 0 && !isLoading && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <Card className="max-w-md text-center bg-background/80 backdrop-blur-sm">
