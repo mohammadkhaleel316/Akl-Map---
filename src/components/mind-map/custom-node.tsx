@@ -18,6 +18,7 @@ interface CustomNodeProps extends NodeProps {
 function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteNode }: CustomNodeProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [label, setLabel] = useState(data.label);
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
   const onBlur = useCallback(() => {
     setIsEditing(false);
@@ -33,6 +34,11 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
     },
     [onBlur]
   );
+  
+  const handleEditClick = () => {
+    setIsEditing(true);
+    setIsPopoverOpen(false);
+  };
 
   return (
     <>
@@ -54,7 +60,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
         )}
       </div>
 
-      <Popover>
+      <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
         <PopoverTrigger asChild>
           <div className="nodrag nopan">
             <Handle
@@ -67,7 +73,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
         </PopoverTrigger>
         <PopoverContent className="w-auto p-1" side="bottom">
           <div className="flex items-center gap-1">
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setIsEditing(true)}>
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleEditClick}>
               <Pencil className="h-4 w-4" />
             </Button>
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => addNode(id)}>
