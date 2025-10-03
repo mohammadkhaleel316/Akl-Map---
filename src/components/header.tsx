@@ -1,5 +1,5 @@
 
-import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown } from "lucide-react";
+import { BrainCircuit, PanelLeftOpen, PanelRightOpen, ImageDown, FileDown, Settings } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
@@ -36,11 +36,14 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
         </Button>
       </div>
       
-      <div className="flex items-center justify-center gap-1 flex-1 min-w-0">
-        <BrainCircuit className="h-8 w-8 sm:h-9 sm:w-9 text-primary" />
-        <h1 className="text-lg sm:text-xl font-bold font-headline truncate">
-          Akl Map <span className="hidden sm:inline text-base font-normal text-muted-foreground">| عقل ماب</span>
-        </h1>
+      <div className="flex items-center justify-center gap-2 flex-1 min-w-0">
+        <BrainCircuit className="h-9 w-9 text-primary" />
+        <div className="flex flex-col items-start leading-none">
+          <h1 className="text-xl font-bold font-headline truncate">
+            Akl Map
+          </h1>
+          <span className="text-xs font-bold text-muted-foreground">عقل ماب</span>
+        </div>
       </div>
 
       <div className="flex items-center justify-end gap-2">
@@ -48,8 +51,8 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="outline" size="sm" onClick={onExportImage} disabled={isMapEmpty}>
-                <ImageDown className="h-4 w-4" />
-                <span className="hidden sm:inline ml-2">تصدير صورة</span>
+                <ImageDown className="h-4 w-4 sm:hidden" />
+                <span className="hidden sm:inline">تصدير صورة</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -59,8 +62,8 @@ export default function AppHeader({ onExportImage, onExportPdf, isMapEmpty }: Ap
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="outline" size="sm" onClick={onExportPdf} disabled={isMapEmpty}>
-                <FileDown className="h-4 w-4" />
-                <span className="hidden sm:inline ml-2">تصدير PDF</span>
+                <FileDown className="h-4 w-4 sm:hidden" />
+                <span className="hidden sm:inline">تصدير PDF</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
