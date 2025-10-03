@@ -45,7 +45,7 @@ const prompt = ai.definePrompt({
   name: 'generateMindMapPrompt',
   input: {schema: GenerateMindMapInputSchema},
   output: {schema: GenerateMindMapOutputSchema},
-  prompt: `You are an expert in creating mind maps. Create a detailed mind map structure based on the following input. Return the output exclusively in JSON format with 'nodes' and 'edges' keys, compatible with the React Flow library.\n\n  {
+  prompt: `You are an expert in creating mind maps. Create a detailed mind map structure based on the following input. Return the output exclusively in JSON format with 'nodes' and 'edges' keys, compatible with the React Flow library. Make sure to include positions for each node to create a visually appealing layout.\n\nHere is an example of the desired JSON structure:\n  {
     "nodes": [
       {
         "id": "1",
