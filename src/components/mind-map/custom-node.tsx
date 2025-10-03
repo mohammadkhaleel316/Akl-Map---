@@ -6,7 +6,7 @@ import { Handle, Position, NodeProps } from '@xyflow/react';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, Pencil } from 'lucide-react';
 
 interface CustomNodeProps extends NodeProps {
     updateNodeLabel: (nodeId: string, label: string) => void;
@@ -16,11 +16,26 @@ interface CustomNodeProps extends NodeProps {
 
 function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteNode }: CustomNodeProps) {
   const [isEditing, setIsEditing] = useState(false);
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [label, setLabel] = useState(data.label);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const handleDoubleClick = () => {
+  const handleEditClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsPopoverOpen(false);
     setIsEditing(true);
+  };
+
+  const handleAddClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    addNode(id);
+    setIsPopoverOpen(false);
+  };
+
+  const handleDeleteClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    deleteNode(id);
+    setIsPopoverOpen(false);
   };
 
   const handleBlur = () => {
@@ -33,16 +48,6 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
         e.preventDefault();
         handleBlur();
       }
-  };
-  
-  const handleAddClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    addNode(id);
-  };
-
-  const handleDeleteClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    deleteNode(id);
   };
 
   useEffect(() => {
@@ -62,7 +67,6 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
       <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="!bg-stone-400" />
       <div
         className="px-4 py-2 shadow-md rounded-md border-2 border-stone-400 bg-card w-full h-full flex items-center justify-center text-center"
-        onDoubleClick={handleDoubleClick}
       >
         {isEditing ? (
           <Textarea
@@ -79,7 +83,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
         )}
       </div>
 
-      <Popover>
+      <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
         <PopoverTrigger asChild>
           <div className="nodrag nopan absolute -bottom-[7px] left-1/2 -translate-x-1/2 w-4 h-4 flex items-center justify-center cursor-pointer">
             <Handle
@@ -90,8 +94,11 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
             />
           </div>
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-1" side="bottom">
+        <PopoverContent className="w-auto p-1" side="bottom" onOpenAutoFocus={(e) => e.preventDefault()}>
           <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleEditClick}>
+              <Pencil className="h-4 w-4" />
+            </Button>
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleAddClick}>
               <Plus className="h-4 w-4" />
             </Button>
