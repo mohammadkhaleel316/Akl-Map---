@@ -65,6 +65,7 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
             onBlur={onBlur}
             onKeyDown={onKeyDown}
             className="w-full p-0 m-0 text-center bg-transparent border-none resize-none focus-visible:ring-0"
+            autoFocus
           />
         ) : (
           <div className="text-center">{label}</div>
@@ -73,14 +74,14 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
 
       <Popover>
         <PopoverTrigger asChild>
-          <div className="nodrag nopan">
+          <button className="nodrag nopan absolute -bottom-[7px] left-1/2 -translate-x-1/2 w-4 h-4 flex items-center justify-center cursor-pointer">
             <Handle
               type="source"
               position={Position.Bottom}
               isConnectable={isConnectable}
-              className="!w-3 !h-3 !bg-black cursor-pointer hover:!bg-gray-700"
+              className="!w-3 !h-3 !bg-black hover:!bg-gray-700 !relative !transform-none !top-auto !left-auto"
             />
-          </div>
+          </button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-1" side="bottom">
           <div className="flex items-center gap-1">
@@ -98,3 +99,4 @@ function CustomNode({ id, data, isConnectable, updateNodeLabel, addNode, deleteN
 }
 
 export default CustomNode;
+
