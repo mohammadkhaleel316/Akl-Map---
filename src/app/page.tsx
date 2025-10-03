@@ -1,3 +1,105 @@
+'use client';
+
+import type { Edge, Node, ReactFlowInstance } from '@xyflow/react';
+import { useState } from 'react';
+import { generateMindMapFromInput } from '@/ai/flows/generate-mind-map-from-input';
+import AppHeader from '@/components/header';
+import InputSection from '@/components/mind-map/input-section';
+import MindMapCanvas from '@/components/mind-map/mind-map-canvas';
+import Toolbar from '@/components/mind-map/toolbar';
+import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent } from '@/components/ui/card';
+
+// A simple grid layout function as a fallback if the AI doesn't provide positions
+const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
+  if (nodes.every(node => node.position)) {
+    return { nodes, edges };
+  }
+
+  const nodeWidth = 180;
+  const nodeHeight = 50;
+  const nodesWithPositions = nodes.map((node, i) => ({
+    ...node,
+    position: { 
+      x: (i % 5) * (nodeWidth + 60), 
+      y: Math.floor(i / 5) * (nodeHeight + 60) 
+    },
+  }));
+  
+  return { nodes: nodesWithPositions, edges };
+};
+
 export default function Home() {
-  return <></>;
+  const [nodes, setNodes] = useState<Node[]>([]);
+  const [edges, setEdges] = useState<Edge[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
+  const { toast } = useToast();
+
+  const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
+    setIsLoading(true);
+    setNodes([]);
+    setEdges([]);
+    
+    try {
+      const result = await generateMindMapFromInput(data);
+      if (result.nodes && result.edges) {
+        const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedNodes(result.nodes, result.edges);
+        setNodes(layoutedNodes);
+        setEdges(layoutedEdges.map(edge => ({...edge, animated: true})));
+      } else {
+        throw new Error('لم يتمكن الذكاء الاصطناعي من إنشاء الخريطة. حاول مرة أخرى.');
+      }
+    } catch (error) {
+      console.error(error);
+      toast({
+        variant: 'destructive',
+        title: 'حدث خطأ',
+        description: error instanceof Error ? error.message : 'An unknown error occurred.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex flex-col h-screen w-screen bg-background text-foreground">
+      <AppHeader />
+      <main className="flex flex-1 overflow-hidden">
+        <aside className="w-full max-w-sm border-l p-4 bg-card overflow-y-auto">
+          <InputSection onGenerate={handleGenerateMap} isLoading={isLoading} />
+        </aside>
+        <div className="flex-1 relative">
+          <MindMapCanvas
+            nodes={nodes}
+            edges={edges}
+            setNodes={setNodes}
+            setEdges={setEdges}
+            setReactFlowInstance={setReactFlowInstance}
+          />
+          {nodes.length === 0 && !isLoading && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <Card className="max-w-md text-center bg-background/80 backdrop-blur-sm">
+                <CardContent className="p-6">
+                  <h2 className="text-2xl font-headline font-bold mb-2">مرحباً بك في Akl Map</h2>
+                  <p className="text-muted-foreground">
+                    حوّل أفكارك إلى خرائط ذهنية مذهلة. ابدأ بكتابة موضوع أو نص في الشريط الجانبي.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+           {isLoading && (
+             <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-background/50">
+                <div className="flex flex-col items-center gap-4">
+                  <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                  <p className="font-headline text-lg">...الذكاء الاصطناعي يفكر</p>
+                </div>
+            </div>
+           )}
+          <Toolbar reactFlowInstance={reactFlowInstance} />
+        </div>
+      </main>
+    </div>
+  );
 }
