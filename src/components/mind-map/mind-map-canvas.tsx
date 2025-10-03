@@ -38,6 +38,7 @@ export default function MindMapCanvas({
       elementsSelectable={!isLocked}
       panOnDrag={!isLocked}
       nodeTypes={nodeTypes}
+      minZoom={0.1}
     >
       <Background variant="dots" gap={12} size={1} />
     </ReactFlow>
