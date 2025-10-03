@@ -15,7 +15,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
   DropdownMenuSeparator,
   DropdownMenuCheckboxItem,
 } from '@/components/ui/dropdown-menu';
@@ -35,7 +34,7 @@ export default function Toolbar({
       toggleLock, 
       backgroundColor, 
       setBackgroundColor,
-      cycleNodeShape,
+      setAllNodesShape,
       setAllEdgesType,
       toggleAllEdgesAnimation,
       edges
@@ -115,17 +114,28 @@ export default function Toolbar({
             </TooltipContent>
           </Tooltip>
           
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={cycleNodeShape} disabled={isDisabled} className="h-8 w-8">
-                <Shapes className="h-4 w-4" />
-                <span className="sr-only">تغيير شكل العقد</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              <p>تغيير شكل العقد</p>
-            </TooltipContent>
-          </Tooltip>
+          <DropdownMenu>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" disabled={isDisabled} className="h-8 w-8">
+                    <Shapes className="h-4 w-4" />
+                    <span className="sr-only">تغيير شكل العقد</span>
+                    </Button>
+                </DropdownMenuTrigger>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                <p>تغيير شكل العقد</p>
+                </TooltipContent>
+            </Tooltip>
+            <DropdownMenuContent side="bottom">
+                <DropdownMenuItem onClick={() => setAllNodesShape('rectangle')}>مستطيل</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setAllNodesShape('circle')}>دائرة</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setAllNodesShape('diamond')}>معين</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setAllNodesShape('pill')}>بيضاوي</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setAllNodesShape('parallelogram')}>متوازي أضلاع</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           <DropdownMenu>
             <Tooltip>

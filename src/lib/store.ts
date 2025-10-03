@@ -30,18 +30,17 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
     });
 
     const roots = nodes.filter(n => !parentMap.has(n.id));
-
     const layoutedNodes: Node[] = [];
     const processedNodes = new Set<string>();
 
-    const getSubtreeWidth = (id: string): number => {
+    const getSubtreeHeight = (id: string): number => {
         const children = childrenMap.get(id) || [];
         if (children.length === 0) {
-            return 220; // Base width for a leaf node
+            return 120; // Base height for a leaf node
         }
         const randomFactor = 0.9 + Math.random() * 0.2; // between 0.9 and 1.1
-        const childrenWidth = children.map(getSubtreeWidth).reduce((sum, w) => sum + w, 0);
-        return Math.max(childrenWidth * randomFactor, 220);
+        const childrenHeight = children.map(getSubtreeHeight).reduce((sum, h) => sum + h, 0);
+        return Math.max(childrenHeight * randomFactor, 120);
     };
 
     const layout = (nodeId: string, x: number, y: number, level = 0) => {
@@ -51,39 +50,31 @@ const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges:
 
         const children = childrenMap.get(nodeId) || [];
         const totalChildren = children.length;
-
-        const ySpacing = level === 0 ? 180 : 150;
-        let nodeX = x;
+        
+        const xSpacing = level === 0 ? 250 : 200; 
         const nodeY = y;
-
+        const nodeX = x;
+        
         if (totalChildren > 0) {
-            const subtreeWidth = getSubtreeWidth(nodeId);
-            let currentX = x - subtreeWidth / 2;
+            const subtreeHeight = getSubtreeHeight(nodeId);
+            let currentY = y - subtreeHeight / 2;
 
             children.forEach((childId) => {
-                const childSubtreeWidth = getSubtreeWidth(childId);
-                const childX = currentX + childSubtreeWidth / 2;
-                layout(childId, childX, nodeY + ySpacing, level + 1);
-                currentX += childSubtreeWidth;
+                const childSubtreeHeight = getSubtreeHeight(childId);
+                const childY = currentY + childSubtreeHeight / 2;
+                layout(childId, nodeX + xSpacing, childY, level + 1);
+                currentY += childSubtreeHeight;
             });
-
-            const childPositions = children
-                .map(cid => layoutedNodes.find(n => n.id === cid)?.position.x)
-                .filter((p): p is number => p !== undefined);
-
-            if (childPositions.length > 0) {
-                nodeX = (Math.min(...childPositions) + Math.max(...childPositions)) / 2;
-            }
         }
-
+        
         layoutedNodes.push({ ...node, position: { x: nodeX, y: nodeY } });
     };
 
-    let totalXOffset = 0;
+    let totalYOffset = 0;
     roots.forEach((root) => {
-        const subtreeWidth = getSubtreeWidth(root.id);
-        layout(root.id, totalXOffset + subtreeWidth / 2, 0);
-        totalXOffset += subtreeWidth + 150;
+        const subtreeHeight = getSubtreeHeight(root.id);
+        layout(root.id, 0, totalYOffset + subtreeHeight / 2);
+        totalYOffset += subtreeHeight + 100;
     });
 
     nodes.forEach(node => {
@@ -113,7 +104,7 @@ type RFState = {
   updateNodeColor: (nodeId: string, color: string) => void;
   updateNodeFontSize: (nodeId: string, increment: number) => void;
   updateNodeRotation: (nodeId: string, increment: number) => void;
-  cycleNodeShape: () => void;
+  setAllNodesShape: (shape: 'rectangle' | 'circle' | 'diamond' | 'pill' | 'parallelogram') => void;
   setAllEdgesType: (type: 'default' | 'straight' | 'step' | 'smoothstep') => void;
   toggleAllEdgesAnimation: (animated: boolean) => void;
   addNode: (parentNodeId: string) => void;
@@ -127,10 +118,6 @@ const defaultEdgeStyle = {
     stroke: '#6b7280',
     strokeWidth: 2,
 };
-
-const availableShapes = ['rectangle', 'circle', 'diamond', 'pill', 'parallelogram'];
-let currentShapeIndex = 0;
-
 
 export const useStore = create<RFState>((set, get) => ({
   nodes: [],
@@ -194,13 +181,11 @@ export const useStore = create<RFState>((set, get) => ({
       }),
     });
   },
-  cycleNodeShape: () => {
-    currentShapeIndex = (currentShapeIndex + 1) % availableShapes.length;
-    const nextShape = availableShapes[currentShapeIndex];
+  setAllNodesShape: (shape) => {
     set({
         nodes: get().nodes.map((node) => ({
             ...node,
-            data: { ...node.data, shape: nextShape },
+            data: { ...node.data, shape: shape },
         })),
     });
   },
@@ -264,8 +249,6 @@ export const useStore = create<RFState>((set, get) => ({
   generateMap: async (data) => {
     set({ isLoading: true, nodes: [], edges: [] });
     try {
-      // Reset shape index on new map generation
-      currentShapeIndex = 0; 
       const result = await generateMindMapFromInput(data);
       if (result.nodes && result.edges) {
         const nodesWithDefaults = result.nodes.map(node => ({
@@ -290,3 +273,4 @@ export const useStore = create<RFState>((set, get) => ({
     }
   },
 }));
+
