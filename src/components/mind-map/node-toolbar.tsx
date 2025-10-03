@@ -4,27 +4,21 @@
 import { Button } from '@/components/ui/button';
 import { Plus, Trash2, Pencil, Palette, Minus } from 'lucide-react';
 import { MouseEvent } from 'react';
+import { useStore } from '@/lib/store';
 
 type NodeToolbarProps = {
   nodeId: string;
   onEdit: () => void;
-  onAdd: () => void;
-  onDelete: () => void;
-  onColorChange: (color: string) => void;
-  onSizeChange: (increment: number) => void;
   currentColor: string;
 };
 
 export default function NodeToolbar({
   nodeId,
   onEdit,
-  onAdd,
-  onDelete,
-  onColorChange,
-  onSizeChange,
   currentColor,
 }: NodeToolbarProps) {
     
+  const { addNode, deleteNode, updateNodeColor, updateNodeSize } = useStore();
   const stopPropagation = (e: MouseEvent) => e.stopPropagation();
 
   return (
@@ -37,7 +31,7 @@ export default function NodeToolbar({
       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onEdit}>
         <Pencil className="h-4 w-4" />
       </Button>
-      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onAdd}>
+      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => addNode(nodeId)}>
         <Plus className="h-4 w-4" />
       </Button>
       <div className="relative">
@@ -48,17 +42,17 @@ export default function NodeToolbar({
           id={`color-picker-${nodeId}`}
           type="color"
           defaultValue={currentColor}
-          onChange={(e) => onColorChange(e.target.value)}
+          onChange={(e) => updateNodeColor(nodeId, e.target.value)}
           className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
         />
       </div>
-      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onSizeChange(20)}>
+      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateNodeSize(nodeId, 20)}>
         <Plus className="h-4 w-4" />
       </Button>
-      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onSizeChange(-20)}>
+      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateNodeSize(nodeId, -20)}>
         <Minus className="h-4 w-4" />
       </Button>
-      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onDelete}>
+      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => deleteNode(nodeId)}>
         <Trash2 className="h-4 w-4 text-destructive" />
       </Button>
     </div>

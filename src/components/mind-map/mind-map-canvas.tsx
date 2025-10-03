@@ -5,38 +5,23 @@ import '@xyflow/react/dist/style.css';
 import {
   Background,
   ReactFlow,
-  type Edge,
-  type Node,
   type ReactFlowInstance,
-  type OnNodesChange,
-  type OnEdgesChange,
   type NodeTypes,
 } from '@xyflow/react';
 import type { Dispatch, SetStateAction } from 'react';
+import { useStore } from '@/lib/store';
+
 
 type MindMapCanvasProps = {
-  nodes: Node[];
-  edges: Edge[];
-  onNodesChange: OnNodesChange;
-  onEdgesChange: OnEdgesChange;
   onInit: Dispatch<SetStateAction<ReactFlowInstance | null>>;
-  onPaneClick?: () => void;
-  isLocked: boolean;
   nodeTypes?: NodeTypes;
-  backgroundColor: string;
 };
 
 export default function MindMapCanvas({
-  nodes,
-  edges,
-  onNodesChange,
-  onEdgesChange,
   onInit,
-  onPaneClick,
-  isLocked,
   nodeTypes,
-  backgroundColor,
 }: MindMapCanvasProps) {
+  const { nodes, edges, onNodesChange, onEdgesChange, isLocked, backgroundColor } = useStore();
 
   return (
     <ReactFlow
@@ -45,7 +30,6 @@ export default function MindMapCanvas({
       onNodesChange={onNodesChange}
       onEdgesChange={onEdgesChange}
       onInit={onInit}
-      onPaneClick={onPaneClick}
       fitView
       fitViewOptions={{ padding: 0.2 }}
       style={{ backgroundColor }}

@@ -1,38 +1,31 @@
 
 'use client';
 
-import { useState, KeyboardEvent, useEffect, useRef, MouseEvent } from 'react';
+import { useState, KeyboardEvent, useEffect, useRef } from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
 import { Textarea } from '@/components/ui/textarea';
-import { getTextColorForBackground } from '@/lib/color-utils';
-import  NodeToolbar  from './node-toolbar';
+import NodeToolbar  from './node-toolbar';
+import { useStore } from '@/lib/store';
 
-interface CustomNodeData {
-    label: string;
-    color: string;
-    updateNodeLabel: (nodeId: string, label: string) => void;
-    addNode: (parentNodeId: string) => void;
-    deleteNode: (nodeId: string) => void;
-    updateNodeColor: (nodeId: string, color: string) => void;
-    updateNodeSize: (nodeId: string, increment: number) => void;
-}
-
-
-function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<CustomNodeData>) {
+function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<any>) {
   const [isEditing, setIsEditing] = useState(false);
   const [label, setLabel] = useState(data.label);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   
-  const { 
-    updateNodeLabel,
-    addNode,
-    deleteNode,
-    updateNodeColor,
-    updateNodeSize 
-  } = data;
+  const { updateNodeLabel } = useStore();
   
   const nodeColor = data.color || '#ffffff';
-  const textColor = getTextColorForBackground(nodeColor);
+  
+  // Determine text and border color based on the node's background color
+  const Luma = (c: string) => {
+    const hex = c.substring(1);
+    const rgb = parseInt(hex, 16);
+    const r = (rgb >> 16) & 0xff;
+    const g = (rgb >> 8) & 0xff;
+    const b = (rgb >> 0) & 0xff;
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const textColor = Luma(nodeColor) > 128 ? 'black' : 'white';
 
   const nodeStyles = {
     backgroundColor: nodeColor,
@@ -50,7 +43,7 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<Cust
 
   const handleBlur = () => {
     setIsEditing(false);
-    if (label.trim() !== data.label && updateNodeLabel) {
+    if (label.trim() !== data.label) {
         updateNodeLabel(id, label);
     }
   };
@@ -103,10 +96,6 @@ function CustomNode({ id, data, style, isConnectable, selected }: NodeProps<Cust
         <NodeToolbar
           nodeId={id}
           onEdit={() => setIsEditing(true)}
-          onAdd={() => addNode && addNode(id)}
-          onDelete={() => deleteNode && deleteNode(id)}
-          onColorChange={(color) => updateNodeColor && updateNodeColor(id, color)}
-          onSizeChange={(increment) => updateNodeSize && updateNodeSize(id, increment)}
           currentColor={nodeColor}
         />
       )}
