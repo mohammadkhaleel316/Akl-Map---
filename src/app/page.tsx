@@ -1,7 +1,7 @@
 
 'use client';
 
-import type { Edge, Node, OnEdgesChange, OnNodesChange, ReactFlowInstance, NodeChange, EdgeChange, XYPosition } from '@xyflow/react';
+import type { Edge, Node, OnEdgesChange, OnNodesChange, ReactFlowInstance, NodeChange, EdgeChange } from '@xyflow/react';
 import { applyEdgeChanges, applyNodeChanges, ReactFlowProvider } from '@xyflow/react';
 import { useCallback, useState, useMemo } from 'react';
 import { generateMindMapFromInput } from '@/ai/flows/generate-mind-map-from-input';
@@ -15,13 +15,8 @@ import {
   SidebarProvider,
   Sidebar,
   SidebarContent,
-  useSidebar,
 } from '@/components/ui/sidebar';
-import NodeToolbar from '@/components/mind-map/node-toolbar';
-import { Button } from '@/components/ui/button';
-import { PanelLeftOpen, PanelRightOpen, Wrench } from 'lucide-react';
 import CustomNode from '@/components/mind-map/custom-node';
-
 
 const getLayoutedNodes = (nodes: Node[], edges: Edge[]): { nodes: Node[], edges: Edge[] } => {
   if (nodes.every(node => node.position && node.position.x !== 0 && node.position.y !== 0)) {
@@ -46,14 +41,11 @@ function Home() {
   const [edges, setEdges] = useState<Edge[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
-  const [selectedNode, setSelectedNode] = useState<Node | null>(null);
   const [isToolbarOpen, setToolbarOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
 
-
   const { toast } = useToast();
-  const { open, toggleSidebar } = useSidebar();
-  
+
   const updateNodeLabel = (nodeId: string, label: string) => {
     setNodes((nds) =>
       nds.map((node) => {
@@ -65,67 +57,57 @@ function Home() {
     );
   };
   
+  const deleteNode = (nodeId: string) => {
+    setNodes(nds => nds.filter(node => node.id !== nodeId));
+    setEdges(eds => eds.filter(edge => edge.source !== nodeId && edge.target !== nodeId));
+  };
+
+  const addNode = (parentNodeId: string) => {
+    const parentNode = nodes.find(node => node.id === parentNodeId);
+    if (!parentNode || !parentNode.position) return;
+  
+    const newNodeId = `${Date.now()}`;
+    const newNode: Node = {
+      id: newNodeId,
+      type: 'custom',
+      data: { 
+        label: 'عقدة جديدة',
+      },
+      position: {
+        x: parentNode.position.x,
+        y: parentNode.position.y + 100, 
+      },
+    };
+  
+    const newEdge: Edge = {
+      id: `e${parentNodeId}-${newNodeId}`,
+      source: parentNodeId,
+      target: newNodeId,
+      animated: true,
+    };
+  
+    setNodes(nds => [...nds, newNode]);
+    setEdges(eds => [...eds, newEdge]);
+  };
+
   const nodeTypes = useMemo(() => ({
-      custom: (props: any) => <CustomNode {...props} data={{ ...props.data, updateNodeLabel }} />,
+      custom: (props: any) => <CustomNode {...props} data={{ ...props.data, updateNodeLabel, addNode, deleteNode }} />,
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }), []);
 
 
   const onNodesChange: OnNodesChange = useCallback(
-    (changes) => {
-      setNodes((currentNodes) => {
-        const nextNodes = applyNodeChanges(changes, currentNodes);
-  
-        const selectionChange = changes.find(
-          (change) => change.type === 'select'
-        );
-
-        if (selectionChange) {
-           const nodeId = selectionChange.id;
-           const isSelecting = selectionChange.selected;
-   
-           if (isSelecting) {
-             const node = nextNodes.find((n) => n.id === nodeId);
-             setSelectedNode(node || null);
-           } else if (selectedNode?.id === nodeId) {
-             // Deselecting the currently selected node
-             const anyOtherNodeSelected = nextNodes.some(
-               (n) => n.selected
-             );
-             if (!anyOtherNodeSelected) {
-               setSelectedNode(null);
-             }
-           }
-        }
-    
-        const positionChange = changes.find(
-          (change) =>
-            change.type === 'position' &&
-            change.id === selectedNode?.id &&
-            'position' in change &&
-            change.position
-        );
-
-        if (positionChange && 'position' in positionChange && positionChange.position) {
-            setSelectedNode((sn) => (sn ? { ...sn, position: positionChange.position! } : null));
-        }
-
-        return nextNodes;
-      });
-    },
-    [setNodes, selectedNode]
+    (changes) => setNodes((nds) => applyNodeChanges(changes, nds)),
+    [setNodes]
   );
   
   const onEdgesChange: OnEdgesChange = useCallback(
-    (changes: EdgeChange[]) => {
-      setEdges((eds) => applyEdgeChanges(changes, eds));
-    },
+    (changes: EdgeChange[]) => setEdges((eds) => applyEdgeChanges(changes, eds)),
     [setEdges]
   );
 
   const handleGenerateMap = async (data: { input: string; inputType: 'topic' | 'text' }) => {
     setIsLoading(true);
-    toggleSidebar();
-    setSelectedNode(null);
     setNodes([]);
     setEdges([]);
 
@@ -151,52 +133,12 @@ function Home() {
     }
   };
   
-  const deleteNode = (nodeId: string) => {
-    setNodes(nds => nds.filter(node => node.id !== nodeId));
-    setEdges(eds => eds.filter(edge => edge.source !== nodeId && edge.target !== nodeId));
-    setSelectedNode(null);
-  };
-
-  const addNode = (parentNodeId: string) => {
-    const parentNode = nodes.find(node => node.id === parentNodeId);
-    if (!parentNode || !parentNode.position) return;
-  
-    const newNodeId = `${Date.now()}`;
-    const newNode: Node = {
-      id: newNodeId,
-      type: 'custom',
-      data: { label: 'عقدة جديدة' },
-      position: {
-        x: parentNode.position.x,
-        y: parentNode.position.y + 100, 
-      },
-    };
-  
-    const newEdge: Edge = {
-      id: `e${parentNodeId}-${newNodeId}`,
-      source: parentNodeId,
-      target: newNodeId,
-      animated: true,
-    };
-  
-    setNodes(nds => [...nds, newNode]);
-    setEdges(eds => [...eds, newEdge]);
-  };
-  
   const toggleToolbar = () => setToolbarOpen(prev => !prev);
   const onToggleLock = () => setIsLocked((prev) => !prev);
-
-  const onPaneClick = () => {
-    setSelectedNode(null);
-    const changes: NodeChange[] = nodes.filter(n => n.selected).map(n => ({ type: 'select', id: n.id, selected: false }));
-    onNodesChange(changes);
-  };
 
   return (
     <div className="flex flex-col h-screen w-screen bg-background text-foreground">
        <AppHeader
-        reactFlowInstance={reactFlowInstance}
-        hasNodes={nodes.length > 0}
         onToggleToolbar={toggleToolbar}
         isToolbarOpen={isToolbarOpen}
       />
@@ -215,7 +157,6 @@ function Home() {
                 onNodesChange={onNodesChange}
                 onEdgesChange={onEdgesChange}
                 onInit={setReactFlowInstance}
-                onPaneClick={onPaneClick}
                 isLocked={isLocked}
                 nodeTypes={nodeTypes}
               />
@@ -225,13 +166,6 @@ function Home() {
                     onClose={toggleToolbar}
                     onToggleLock={onToggleLock}
                     isLocked={isLocked}
-                />
-               )}
-               {selectedNode && !isLocked && (
-                <NodeToolbar
-                  node={selectedNode}
-                  onDelete={() => deleteNode(selectedNode.id)}
-                  onAdd={() => addNode(selectedNode.id)}
                 />
                )}
             </ReactFlowProvider>

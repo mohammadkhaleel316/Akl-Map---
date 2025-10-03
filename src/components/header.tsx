@@ -1,27 +1,16 @@
 
 import { FileText, Image as ImageIcon, Wrench, PanelLeftOpen, PanelRightOpen } from "lucide-react";
 import Logo from "./logo";
-import type { ReactFlowInstance } from "@xyflow/react";
-import { exportAsImage, exportAsPdf } from "@/lib/mindmap-export";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import { Button } from "./ui/button";
 import { useSidebar } from "./ui/sidebar";
 
 type AppHeaderProps = {
-  reactFlowInstance: ReactFlowInstance | null;
-  hasNodes: boolean;
   onToggleToolbar: () => void;
   isToolbarOpen: boolean;
 };
 
-export default function AppHeader({ reactFlowInstance, hasNodes, onToggleToolbar }: AppHeaderProps) {
-  const onImageExport = () => {
-    exportAsImage(reactFlowInstance);
-  };
-
-  const onPdfExport = () => {
-    exportAsPdf(reactFlowInstance);
-  };
+export default function AppHeader({ onToggleToolbar }: AppHeaderProps) {
 
   const { open: isSidebarOpen, toggleSidebar } = useSidebar();
   
@@ -31,13 +20,13 @@ export default function AppHeader({ reactFlowInstance, hasNodes, onToggleToolbar
         <TooltipProvider>
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={toggleSidebar}>
-                {isSidebarOpen ? <PanelRightOpen /> : <PanelLeftOpen />}
-                <span className="sr-only">{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
+              <Button variant="ghost" size="icon" onClick={onToggleToolbar}>
+                <Wrench className="h-5 w-5" />
+                <span className="sr-only">إظهار شريط الأدوات</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</p>
+              <p>شريط الأدوات</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
@@ -52,35 +41,13 @@ export default function AppHeader({ reactFlowInstance, hasNodes, onToggleToolbar
         <TooltipProvider>
            <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onImageExport} disabled={!hasNodes}>
-                <ImageIcon className="h-5 w-5" />
-                <span className="sr-only">تصدير كـ PNG</span>
+              <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+                {isSidebarOpen ? <PanelRightOpen /> : <PanelLeftOpen />}
+                <span className="sr-only">{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>تصدير كـ PNG</p>
-            </TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onPdfExport} disabled={!hasNodes}>
-                <FileText className="h-5 w-5" />
-                <span className="sr-only">تصدير كـ PDF</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>تصدير كـ PDF</p>
-            </TooltipContent>
-          </Tooltip>
-           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" onClick={onToggleToolbar}>
-                <Wrench className="h-5 w-5" />
-                <span className="sr-only">إظهار شريط الأدوات</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>شريط الأدوات</p>
+              <p>{isSidebarOpen ? 'إغلاق' : 'فتح'} الشريط الجانبي</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
@@ -88,5 +55,3 @@ export default function AppHeader({ reactFlowInstance, hasNodes, onToggleToolbar
     </header>
   );
 }
-
-    

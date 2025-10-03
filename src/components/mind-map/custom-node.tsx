@@ -4,6 +4,9 @@
 import { useState, useCallback } from 'react';
 import { Handle, Position, NodeProps } from '@xyflow/react';
 import { Textarea } from '@/components/ui/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Button } from '@/components/ui/button';
+import { Plus, Trash2 } from 'lucide-react';
 
 function CustomNode({ id, data, isConnectable }: NodeProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -48,7 +51,29 @@ function CustomNode({ id, data, isConnectable }: NodeProps) {
           <div className="text-center">{label}</div>
         )}
       </div>
-      <Handle type="source" position={Position.Bottom} isConnectable={isConnectable} />
+
+      <Popover>
+        <PopoverTrigger asChild>
+          <div className="nodrag nopan">
+            <Handle
+              type="source"
+              position={Position.Bottom}
+              isConnectable={isConnectable}
+              className="!w-4 !h-4 !bg-primary cursor-pointer hover:!bg-accent"
+            />
+          </div>
+        </PopoverTrigger>
+        <PopoverContent className="w-auto p-1" side="bottom">
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => data.addNode(id)}>
+              <Plus className="h-4 w-4" />
+            </Button>
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => data.deleteNode(id)}>
+              <Trash2 className="h-4 w-4 text-destructive" />
+            </Button>
+          </div>
+        </PopoverContent>
+      </Popover>
     </>
   );
 }
