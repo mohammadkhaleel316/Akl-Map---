@@ -128,7 +128,7 @@ function Home() {
 
 
                   {/* Main Welcome Message & Input */}
-                  <div className="absolute inset-0 flex justify-center pt-40 pointer-events-none">
+                  <div className="absolute inset-0 flex justify-center pt-40">
                     <div className="pointer-events-auto text-center max-w-lg mx-auto z-10 w-full relative">
                         <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary">
                             حوّل أفكارك إلى خرائط ذهنية مذهلة
