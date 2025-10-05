@@ -21,6 +21,15 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
      <meta name="google-site-verification" content="6GPV4lFr85QtsMhX8z50tVjYN-xc6KQWyvDjYRxsla0" />
       </head>
+      <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CZL0J7YWCR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CZL0J7YWCR');
+</script>
       <body className="font-body antialiased">
         {children}
         <Toaster />
