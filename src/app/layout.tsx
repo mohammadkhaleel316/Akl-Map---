@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Akl Map | خريطة العقل',
+  title: 'Akl Map | عقل ماب',
   description: 'Generate beautiful and interactive mind maps from your ideas using AI.',
 };
 
